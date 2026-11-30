@@ -1,55 +1,55 @@
 ---
 type: guideline
-title: Working Group Reporting Template
-description: Standardized monthly reporting template, delivery timeline rules, and
-  pull request review workflow for AAIF working groups reporting to the Technical
-  Committee.
-resource: https://github.com/aaif/wg-security-and-privacy/blob/3a3d0ef5367e0beb6aafa56908ae277a73f133e0/reporting/AGENTS.md
+title: Working Group Monthly Reporting Template
+description: Standardized operational reporting schema, pull request conventions,
+  review schedules, and section specifications for monthly AAIF Technical Committee
+  reports.
+resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/template.md
 tags:
+- aaif
 - guidelines
-- reporting
 - governance
+- reporting
 - technical-committee
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T09:41:02.786572+00:00'
+  at: '2026-11-30T10:25:31.663784+00:00'
 sources:
-- id: evt-wg-security-and-privacy-file-33d3ff4f1e08-f33f7a28
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/3a3d0ef5367e0beb6aafa56908ae277a73f133e0/reporting/AGENTS.md
+- id: evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2
+  resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/template.md
   author: Alex Frazer
-  last_modified: '2026-07-21T10:11:53-04:00'
-- id: evt-wg-security-and-privacy-file-9677055e316b-27369ef5
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/3a3d0ef5367e0beb6aafa56908ae277a73f133e0/reporting/TEMPLATE.md
+  last_modified: '2026-10-26T11:07:46-04:00'
+- id: evt-working-group-chairs-file-b41d2241e043-0366462a
+  resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/SKILL.md
   author: Alex Frazer
-  last_modified: '2026-07-21T10:11:53-04:00'
-- id: evt-wg-security-and-privacy-file-a17a580f85c2-2e81780d
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/3a3d0ef5367e0beb6aafa56908ae277a73f133e0/reporting/2026-06-report.md
-  author: Alex Frazer
-  last_modified: '2026-07-21T10:11:53-04:00'
+  last_modified: '2026-10-26T11:07:46-04:00'
 ---
 
 # Overview
-The Working Group Reporting Template defines the canonical structure, delivery cadence, and pull request review workflow for monthly updates submitted by AAIF working groups to the [Technical Committee](../governance/technical-committee.md) [^evt-wg-security-and-privacy-file-33d3ff4f1e08-f33f7a28]. The process provides consistent visibility into charter success metrics, deliverable status, ecosystem engagements, risks, and explicit decision asks requiring committee intervention [^evt-wg-security-and-privacy-file-33d3ff4f1e08-f33f7a28] [^evt-wg-security-and-privacy-file-9677055e316b-27369ef5].
+The Working Group Monthly Reporting Template standardizes how AAIF Technical Working Groups report monthly progress, risks, and governance requests to the [Technical Committee](../governance/technical-committee.md)[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2]. Preserved under `reporting/TEMPLATE.md` and instantiated at `reporting/YYYY-MM-report.md`, the template ensures asynchronous, scannable oversight of charter deliverables across the foundation[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2][^evt-working-group-chairs-file-b41d2241e043-0366462a].
 
-# Cadence and Deadlines
-Working groups submit monthly reports subject to the following rules [^evt-wg-security-and-privacy-file-33d3ff4f1e08-f33f7a28]:
-- **Submission Deadline**: Reports are due by the last business day of the reporting calendar month [^evt-wg-security-and-privacy-file-33d3ff4f1e08-f33f7a28].
-- **Review Window**: The Technical Committee review window closes seven calendar days following submission [^evt-wg-security-and-privacy-file-33d3ff4f1e08-f33f7a28].
-- **Merge Criteria**: The report pull request is merged once the Technical Committee signs off or when the seven-day review window closes without outstanding questions [^evt-wg-security-and-privacy-file-33d3ff4f1e08-f33f7a28].
-- **File Naming and Indexing**: Reports are saved as `reporting/YYYY-MM-report.md` and indexed at the top of the reporting `README.md` table in reverse chronological order [^evt-wg-security-and-privacy-file-33d3ff4f1e08-f33f7a28].
+# Architecture / Specification
+The reporting specification defines strict intake metadata, schedule constraints, and report sections[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2]:
 
-# Specification and Required Sections
-Monthly reports adhere to `reporting/TEMPLATE.md` and must include [^evt-wg-security-and-privacy-file-9677055e316b-27369ef5]:
-- **Metadata Header**: Working group name, reporting period (`Month YYYY`), active chairs, and submission date (`YYYY-MM-DD`) [^evt-wg-security-and-privacy-file-9677055e316b-27369ef5].
-- **Summary**: A two-to-three sentence executive summary highlighting key progress and operational shifts during the period [^evt-wg-security-and-privacy-file-9677055e316b-27369ef5].
-- **Progress Against Objectives**: Deliverables committed or advanced, explicitly referenced against chartered objectives [^evt-wg-security-and-privacy-file-9677055e316b-27369ef5].
-- **Ecosystem Highlights**: External engagement and activities with bodies such as OWASP, AARM, or MCP ACS, or marked "None this month" [^evt-wg-security-and-privacy-file-33d3ff4f1e08-f33f7a28] [^evt-wg-security-and-privacy-file-9677055e316b-27369ef5].
-- **Blockers and Risks**: Active capacity constraints, dependencies, or delivery risks [^evt-wg-security-and-privacy-file-9677055e316b-27369ef5].
-- **Decisions Needed from the TC**: Explicit, actionable requests requiring formal committee guidance or approval [^evt-wg-security-and-privacy-file-9677055e316b-27369ef5].
-- **Next Month's Focus**: Top two to three technical and organizational priorities [^evt-wg-security-and-privacy-file-9677055e316b-27369ef5].
-- **Metrics / Links**: Status against charter KPIs—Adoption, Quality, Community, and Timeliness—with supporting PRs, meeting notes, and repository links [^evt-wg-security-and-privacy-file-33d3ff4f1e08-f33f7a28] [^evt-wg-security-and-privacy-file-a17a580f85c2-2e81780d].
+## Operational Workflow & PR Conventions
+- **File Location:** Copied to `reporting/YYYY-MM-report.md` (case-sensitive, e.g., `reporting/2026-06-report.md`)[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+- **PR Title Format:** Pull requests must be titled exactly `[Report] <YYYY-MM>` (e.g., `[Report] 2026-06`)[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+- **Labeling:** PRs must be tagged with the `monthly-report` label[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+- **Submission Timing & Review Window:** Reports are due by the last business day of the reporting month. The TC review window closes 7 calendar days after submission, after which the PR may be merged upon TC sign-off or window closure[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
 
-[^evt-wg-security-and-privacy-file-33d3ff4f1e08-f33f7a28]: https://github.com/aaif/wg-security-and-privacy/blob/3a3d0ef5367e0beb6aafa56908ae277a73f133e0/reporting/AGENTS.md
-[^evt-wg-security-and-privacy-file-9677055e316b-27369ef5]: https://github.com/aaif/wg-security-and-privacy/blob/3a3d0ef5367e0beb6aafa56908ae277a73f133e0/reporting/TEMPLATE.md
-[^evt-wg-security-and-privacy-file-a17a580f85c2-2e81780d]: https://github.com/aaif/wg-security-and-privacy/blob/3a3d0ef5367e0beb6aafa56908ae277a73f133e0/reporting/2026-06-report.md
+## Report Sections
+1. **Frontmatter Metadata:** Identifies working group name, reporting period, chair names and affiliations, and submission date[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+2. **Summary:** 2–3 sentences capturing the month at a glance[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+3. **Progress Against Objectives:** Evaluates prior month focus items and maps achievements to charter deliverables or milestones. Highlights any material change in scope, schedule, or ownership[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+4. **Ecosystem Highlights:** Summarizes cross-organizational engagements (e.g., OWASP, AARM, MCP ACS) or specifies "None this month"[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+5. **Blockers and Risks:** Documents operational dependencies, external risks, and blockers affecting deliverables[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+6. **Decisions Needed from the TC:** Explicit asks stating the required decision, proposed action, and response deadline to facilitate async review in the PR[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+7. **Next Month's Focus:** The top 2–3 priorities for the forthcoming month[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+8. **Metrics / Links:** Permalinks to merged PRs, closed issues, releases, and dashboards; unmeasured indicators must state "Not tracked" rather than estimated values[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+
+# Lifecycle History
+Maintained under the `aaif/working-group-chairs` repository alongside automation tooling such as [aaif-wg-monthly-report](../skills/aaif-wg-monthly-report.md) to harmonize governance intake across AAIF working groups[^evt-working-group-chairs-file-b41d2241e043-0366462a][^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+
+[^evt-working-group-chairs-file-b41d2241e043-0366462a]: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/SKILL.md
+[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2]: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/template.md

@@ -1,36 +1,41 @@
 ---
 type: working-group
 title: Attestation and Evidence Working Group
-description: Cross-cutting AAIF working group establishing decentralized standards,
-  evidence classes, and witness mechanisms for agent verification.
-resource: https://github.com/aaif/wg-observability-and-traceability/blob/81dc934a316e97895677257cdc0977f5c3498ea2/meeting-minutes/2026-10-28.md
+description: Cross-cutting AAIF working group establishing standards, evidence classes,
+  and witness models for independent verification of agent behavior.
+resource: https://github.com/aaif/wg-security-and-privacy/blob/dae0a06fe4da39524d05fdc6cd7a63acf60f3c64/meeting-notes/2026-10-27.md
 tags:
-- working-group
 - attestation
 - evidence
-- governance
+- working-group
 - verification
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:29:46.624102+00:00'
+  at: '2026-11-30T10:28:52.597540+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f
-  resource: https://github.com/aaif/wg-observability-and-traceability/blob/81dc934a316e97895677257cdc0977f5c3498ea2/meeting-minutes/2026-10-28.md
-  author: Pavan Sudheendra
-  last_modified: '2026-10-29T02:42:30+00:00'
+- id: evt-wg-security-and-privacy-file-faf61688d774-51e9e85a
+  resource: https://github.com/aaif/wg-security-and-privacy/blob/dae0a06fe4da39524d05fdc6cd7a63acf60f3c64/meeting-notes/2026-10-27.md
+  author: Marc Molas Carol
+  last_modified: '2026-11-01T19:18:57-05:00'
 ---
 
 # Overview
-The Attestation and Evidence Working Group is a cross-cutting AAIF body establishing vendor-neutral standards, evidence models, and witness architectures to verify agent provenance, authority, and runtime actions.[^evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f] It provides foundational verification mechanisms that bridge telemetry traces, identity assertions, and compliance audits.[^evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f]
+The Attestation and Evidence Working Group establishes vendor-neutral standards, evidence taxonomies, and cryptographic verification frameworks for agent runtime behavior [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a]. The working group addresses how autonomous agent execution trails, context graphs, and action records can be witnessed, anchored, and independently reconciled against operational claims.
 
 # Architecture / Specification
-The group focuses on resolving verification gaps across multi-agent environments:
-- **Interim Working Group Trial**: Operating under a 90-day trial initiated in late 2026 to evaluate whether the initiative should transition into a permanent working group, workstream, or cross-working group under the [Technical Committee](../governance/technical-committee.md).[^evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f]
-- **Cross-Group Coordination**: Collaborating with [Observability and Traceability](../working-groups/observability-and-traceability.md) and [Security and Privacy](../working-groups/security-and-privacy.md) to integrate tamper-evident logging and signed evidence structures into operational harnesses.[^evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f]
-- **Proof of Control and Verification**: Partnering with industry groups and projects to develop attestation models for autonomous agent decision-making and cross-domain action validity.[^evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f]
+The group's technical scope intersects several core AAIF initiatives:
+- **Runtime Attestation and Replayability**: Evaluating architectures such as CIGAR (Context Intelligence Graph Agentic Runtime) and the Agent Action Capsule, which generate Merkle trees of execution states to guarantee replayability and immutability [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a].
+- **Decentralized Anchoring**: Integrating decentralized consensus networks and standards (such as HCS-27) for trustless Merkle root anchoring without centralized point-of-failure risks [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a].
+- **Cross-Cutting Witness Models**: Defining evidence classes across quality, safety, security, and identity, coordinating closely with [../working-groups/observability-and-traceability.md](../working-groups/observability-and-traceability.md) and [../working-groups/security-and-privacy.md](../working-groups/security-and-privacy.md) [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a].
 
 # Lifecycle History
-Formed as an interim working group undergoing a 90-day evaluation period as reported to the Observability and Traceability Working Group on October 28, 2026, aimed at formulating long-term recommendations for the Technical Committee.[^evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f]
+In late October 2026, AAIF leadership approved a 90-day pilot for the Attestation and Verification working group to define its operational scope and structural integration across foundation bodies [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a]. A foundational proposal combining CIGAR, the Agent Action Capsule, and Trace was staged to formalize agent behavior verification [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a].
 
-[^evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f]: https://github.com/aaif/wg-observability-and-traceability/blob/81dc934a316e97895677257cdc0977f5c3498ea2/meeting-minutes/2026-10-28.md
+# References
+- [../standards/evidence-record-spec.md](../standards/evidence-record-spec.md)
+- [../patterns/attested-isolated-runtime.md](../patterns/attested-isolated-runtime.md)
+- [../working-groups/security-and-privacy.md](../working-groups/security-and-privacy.md)
+- [../working-groups/observability-and-traceability.md](../working-groups/observability-and-traceability.md)
+
+[^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a]: https://github.com/aaif/wg-security-and-privacy/blob/dae0a06fe4da39524d05fdc6cd7a63acf60f3c64/meeting-notes/2026-10-27.md

@@ -1,55 +1,43 @@
 ---
 type: pattern
 title: Bounded Convergence Loop
-description: Iterative workflow pattern safely executing agent attempts within strict
-  budget, scope, and deterministic acceptance gates.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/patterns/bounded-convergence-loop.md
+description: Iterative workflow pattern safely executing agent task attempts within
+  strict budget, scope, and deterministic acceptance gates.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/patterns/bounded-convergence-loop.md
 tags:
 - workflows
-- patterns
-- remediation
+- convergence
 - iteration
-- governance
+- guardrails
+- reference-architectures
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T09:53:05.393482+00:00'
+  at: '2026-11-30T10:31:43.911070+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/patterns/bounded-convergence-loop.md
+- id: evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/patterns/bounded-convergence-loop.md
   author: Mario Zagar
-  last_modified: '2026-08-28T22:42:47-04:00'
-- id: evt-wg-workflows-and-process-integration-pr-26
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/26
-  author: mzagar
-  last_modified: '2026-08-29T02:42:47+00:00'
+  last_modified: '2026-11-05T08:39:35-08:00'
 ---
 
 # Overview
-The Bounded Convergence Loop is a workflow orchestration pattern that enables an agent to iterate on a bounded task until an external deterministic acceptance condition is met, or until declared resource limits terminate execution[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]. It addresses tasks that cannot reliably be resolved in a single step—such as lint errors, type corrections, dependency upgrades, or documentation fixes—without granting the probabilistic model open-ended authority or self-certification privileges[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0].
+The Bounded Convergence Loop pattern provides a structured execution cycle for agent-assisted business tasks that require iterative diagnosis and refinement, such as lint fixes, dependency updates, or documentation repairs [^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]. Rather than granting an agent open-ended retries or allowing it to self-certify completion, the pattern restricts iteration through explicit task scoping, hard retry budgets, and external deterministic evaluation [^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8].
 
-This pattern is primarily utilized in [Bounded Autonomous Remediation](../architectures/bounded-autonomous-remediation.md) and relies on close composition with the [Deterministic Acceptance Gate](deterministic-acceptance-gate.md), [Proposal/Execution Split](proposal-execution-split.md), and [Durable Wait](durable-wait.md)[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0].
+The pattern is a foundational component of [Bounded Autonomous Remediation](../architectures/bounded-autonomous-remediation.md) and integrates closely with [Deterministic Acceptance Gate](deterministic-acceptance-gate.md), [Proposal/Execution Split](proposal-execution-split.md), and [Durable Wait](durable-wait.md) [^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8].
 
 # Architecture / Specification
-The workflow engine orchestrates candidate generation while strictly isolating the evaluation and effect boundaries[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]:
-1. **Task Admission:** An explicitly bounded task with pre-declared scope and capabilities is admitted.
-2. **Agent Attempt:** The agent attempts work using only granted tools and constrained context.
-3. **Deterministic Evaluation:** A deterministic acceptance gate independently tests candidate output against explicit criteria and scope boundaries.
-4. **Retry Arbitration:** If the gate rejects the candidate, the workflow verifies configured retry budgets (iteration counts, wall-clock time, or cost caps). If budgets remain, another attempt is permitted; otherwise, the loop halts, fails, or escalates.
-5. **Controlled Effect:** Once accepted, execution exits to apply the change through controlled mechanisms.
+Under this pattern, an enclosing workflow engine admits a bounded task and provides the agent only with permitted capabilities and scope [^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]. After each attempt, a deterministic gate evaluates the candidate result. If accepted and scope-valid, execution proceeds to controlled effects; if rejected, retries are permitted only if declared retry bounds (iteration counts, time, and financial cost limits) remain unexhausted [^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]. When criteria are exhausted or violated, the loop halts, abstains, or escalates [^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8].
 
-## Invariants
-Implementations must enforce seven core invariants[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]:
-- Scope, allowed capabilities, and acceptance criteria must be fixed before loop initiation.
-- Agents cannot declare convergence; deterministic verification must evaluate every attempt.
-- Every retry is bound by declared budgets (mandatory iteration limit, plus time or cost limits).
-- Attempt counts, gate evaluation payloads, and terminal reasons must be logged in an audit trail.
-- A gate failure can only lead to bounded retries, escalation, abstention, or recorded failure.
-- Passing changes that violate declared task scope must not proceed to protected effects.
-- Restarts must resume from persisted state without resetting iteration counters or budgets.
+Core invariants governing the pattern include [^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]:
+- Scope, permissions, and acceptance rules are fixed before loop initiation.
+- Convergence cannot be declared by the agent; an independent gate must verify every attempt.
+- Each retry consumes an explicit budget comprising iteration limits and time or cost constraints.
+- Attempt counts, gate outcomes, and terminal decision reasons are recorded in an audit log.
+- Gate failures lead exclusively to bounded retries, escalation, or recorded failures—never unbounded execution loops.
+- Workflow restarts must recover persisted state, preventing budget resets or unrecorded replay attempts.
 
 # Lifecycle History
-Introduced and merged into `wg-workflows-and-process-integration` as part of the bounded autonomous remediation reference architecture pull request[^evt-wg-workflows-and-process-integration-pr-26].
+Developed and merged as an authoritative pattern by the Workflows and Process Integration Working Group [^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8].
 
-[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/patterns/bounded-convergence-loop.md
-[^evt-wg-workflows-and-process-integration-pr-26]: https://github.com/aaif/wg-workflows-and-process-integration/pull/26
+[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/patterns/bounded-convergence-loop.md

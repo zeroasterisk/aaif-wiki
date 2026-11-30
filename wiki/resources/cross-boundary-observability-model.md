@@ -1,39 +1,38 @@
 ---
 type: resource
-title: Cross-Boundary Observability Model
+title: Cross-Boundary Observability Model for Agentic Systems
 description: Analytical coordination framework structuring agent observability across
-  foundational binary encodings, OS kernel tracing, hardware accelerators, network
-  protocols, and agent runtimes.
-resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/README.md
+  LLM primitives, protocol boundaries, and infrastructure layers.
+resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/working-documents/cross-boundary-observability-model.md
 tags:
 - observability
-- tracing
-- architecture
 - telemetry
+- boundaries
+- architecture
+- wg-observability-and-traceability
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:18:52.085211+00:00'
+  at: '2026-11-30T10:14:16.803793+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-file-69d00b3de313-cc8ae721
-  resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/README.md
-  author: Matthew Khouzam
-  last_modified: '2026-10-07T07:18:15+01:00'
+- id: evt-wg-observability-and-traceability-file-566afac466bc-889ed18a
+  resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/working-documents/cross-boundary-observability-model.md
+  author: Pavan Sudheendra
+  last_modified: '2026-10-06T04:07:46+01:00'
 ---
 
 # Overview
-The Cross-Boundary Observability Model provides a structured bottom-up framework for evaluating observability, profiling, and tracing mechanisms across the full agentic AI execution stack[^evt-wg-observability-and-traceability-file-69d00b3de313-cc8ae721]. Developed by the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md), the framework bridges low-level hardware counters and kernel execution states with high-level agent runtime telemetry and decision logging.
+The Cross-Boundary Observability Model is a coordination framework created by the Observability & Traceability Working Group to analyze telemetry coverage and identify interoperability gaps across disparate agent execution boundaries [^evt-wg-observability-and-traceability-file-566afac466bc-889ed18a]. Rather than proposing a competing telemetry protocol, the model serves as an analytical map to evaluate existing standards and prioritize upstream contributions [^evt-wg-observability-and-traceability-file-566afac466bc-889ed18a].
+
+Agentic systems span heterogeneous boundaries where individual monitoring tools frequently operate in isolation. This fragmented visibility obscures end-to-end execution chains, creating critical operational blind spots in task delegation, context propagation, cryptographic provenance, protocol error negotiation, and responsibility tracking [^evt-wg-observability-and-traceability-file-566afac466bc-889ed18a].
 
 # Architecture / Specification
-The model organizes observability into five distinct, bottom-up operational layers[^evt-wg-observability-and-traceability-file-69d00b3de313-cc8ae721]:
-
-1. **Layer 01: Foundations**: Establishes binary trace encodings and comparative assessment frameworks, including self-describing trace formats like the [Common Trace Format](common-trace-format.md), comparative Linux tracing baselines via [Linux Tracing Comparison](linux-tracing-comparison.md), and multi-format trace correlation engines like [Trace Compass](trace-compass.md).
-2. **Layer 02: Kernel Tracing**: Captures operating system execution, function calls, and hardware performance counters via [FTrace](ftrace.md), [Linux perf](linux-perf.md), and [LTTng](lttng-kernel.md), while tracking driver instrumentation through [Linux Driver Tracing](linux-driver-tracing.md), guest timestamp distortion via [Virtualization Tracing](virtualization-tracing.md), scheduler CFS throttling via [Container Orchestration Tracing](container-orchestration-tracing.md), and runtime syscall detection through [Sysdig](sysdig.md) and [Falco](falco.md).
-3. **Layer 03: Hardware Accelerators**: Instruments GPU kernel dispatches, tensor core utilization, host-to-device memory transfers, and framework-to-hardware correlation across accelerator vendor toolchains.
-4. **Layer 04: Network**: Monitors network protocol interactions, packet capture, and wire-level agent-to-agent mediation.
-5. **Layer 05: AI Agent Observability**: Captures agent runtime state transitions, LLM request/response spans, prompt context windows, and behavioral product analytics emitted directly by agent frameworks.
+The model structures observability analysis into three distinct architectural layers [^evt-wg-observability-and-traceability-file-566afac466bc-889ed18a]:
+- **LLM Primitive Layer**: Encompasses core execution constructs, specifically [agents](../taxonomy/subagent.md), [skills](../taxonomy/skill.md), [tools](../taxonomy/tool.md), [models](../taxonomy/model.md), and [context](../taxonomy/context.md) or memory systems.
+- **Protocol Boundary Layer**: Maps cross-system interaction semantics, including discovery, capability negotiation, request/response cycles, [delegation](../taxonomy/mandate.md), streaming, cancellation, and error handling over transports like MCP, [Agent-to-Agent](../taxonomy/agent-to-agent.md) (A2A), and HTTP streaming.
+- **Infrastructure Boundary Layer**: Spans hosting environments, intermediaries like [agent gateways](../resources/agentgateway.md), execution runtimes, networks, and backing compute infrastructure.
 
 # Lifecycle History
-The architecture assessments catalog and five-layer narrative structure were documented to standardize technology assessments and provide a unified evaluation lens across system layers[^evt-wg-observability-and-traceability-file-69d00b3de313-cc8ae721].
+Developed within [wg-observability-and-traceability](../working-groups/observability-and-traceability.md) as a working coordination artifact supporting the AAIF Gap Analysis work package [^evt-wg-observability-and-traceability-file-566afac466bc-889ed18a].
 
-[^evt-wg-observability-and-traceability-file-69d00b3de313-cc8ae721]: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/README.md
+[^evt-wg-observability-and-traceability-file-566afac466bc-889ed18a]: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/working-documents/cross-boundary-observability-model.md

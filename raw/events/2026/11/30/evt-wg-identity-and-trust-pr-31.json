@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-identity-and-trust-pr-31",
+  "source_type": "pull_request",
+  "lifecycle": "closed",
+  "repository": "aaif/wg-identity-and-trust",
+  "reference_id": "PR#31",
+  "title": "agenda: Round 2 records - baseline mapping and a case-record schema",
+  "timestamp": "2026-11-30T04:50:02Z",
+  "author": "wlad232",
+  "url": "https://github.com/aaif/wg-identity-and-trust/pull/31",
+  "summary": "Adds one entry to the presentation queue in `AGENDA.md`, following the process described in the file header: a topic, an owner, the desired outcome and the artifact.\n\n**What the slot would cover.** (1) The baseline mapping for the Radiolaria reference release against the ten appe...",
+  "pointers": [],
+  "inline_text": "Adds one entry to the presentation queue in `AGENDA.md`, following the process described in the file header: a topic, an owner, the desired outcome and the artifact.\n\n**What the slot would cover.** (1) The baseline mapping for the Radiolaria reference release against the ten appendix cases in #22, with the file paths that support each cell and the cases the baseline cannot answer. (2) A proposed machine-readable record shape for Round 2 (`case-record.schema.json`, a dependency-free validator, two illustrative examples), encoding §7 of the terms draft 0.2: start event, status version and age, declared bound, refusal reason, in-flight policy and outcome, evidence digest, residual.\n\n**Desired outcome.** Design feedback on the record shape; if the group finds it useful, a documented decision that the Round 2 records use it. I am willing to maintain it and to check incoming records against it.\n\n**Artifacts.** Mapping, replay bundle and schema: https://github.com/wlad232/aaif-round2-baseline . Discussion on #13.\n\nVlad Kostitsyn / Alakris.\n\nPrepared with DeepSeek Harness.",
+  "labels": []
+}

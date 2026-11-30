@@ -1,34 +1,53 @@
 ---
 type: skill
-title: aaif-backup
+title: AAIF Backup Skill
 description: Operational backup skill generating immutable, timestamped snapshots
-  of AAIF Google Drive and local files prior to state mutations.
-resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-backup/SKILL.md
+  of AAIF Google Drive and local operational files under strict PII controls.
+resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/backups/README.md
 tags:
 - skills
-- operations
 - backups
+- security
 - community-events
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:22:46.900652+00:00'
+  at: '2026-11-30T10:21:10.229109+00:00'
 sources:
-- id: evt-community-events-file-91fd6707275c-36b98c09
-  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-backup/SKILL.md
+- id: evt-community-events-file-f922f666d0ff-e2dbe3f7
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/backups/README.md
   author: Rahul Parundekar
-  last_modified: '2026-10-11T08:19:56-07:00'
+  last_modified: '2026-10-11T08:48:58-07:00'
+- id: evt-community-events-file-a54ff182c7e8-2d5d5bf6
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/AGENTS.md
+  author: Rahul Parundekar
+  last_modified: '2026-10-11T08:48:58-07:00'
+- id: evt-community-events-pr-60
+  resource: https://github.com/aaif/community-events/pull/60
+  author: rparundekar
+  last_modified: '2026-10-11T15:58:20+00:00'
 ---
 
 # Overview
-`aaif-backup` is an operational agent skill designed to capture versioned, immutable snapshots of critical AAIF operational data prior to high-risk administrative mutations.[^evt-community-events-file-91fd6707275c-36b98c09] By default, it targets the AAIF Community Intake Ops spreadsheet, writing point-in-time archives to local storage without overwriting past backups.[^evt-community-events-file-91fd6707275c-36b98c09]
+`aaif-backup` is an operational agent skill in the AAIF community events suite designed to capture immutable, versioned snapshots of operational files, including the central Community Intake Ops spreadsheet and chapter-specific Google Drive assets[^evt-community-events-file-f922f666d0ff-e2dbe3f7].
 
 # Architecture / Specification
-- **Immutable Versioning**: Every snapshot is saved under `<dest>/<slug>/<UTC-timestamp>.<ext>`, ensuring a non-destructive audit history for diffing or rolling back records.[^evt-community-events-file-91fd6707275c-36b98c09] Existing backups are never overwritten.
-- **Drive and Local Target Support**: The skill accepts local files directly or Google Drive file IDs. Google Drive native files are exported to standardized Office formats (`application/vnd.google-apps.spreadsheet` to `.xlsx`, Docs to `.docx`, Slides to `.pptx`).[^evt-community-events-file-91fd6707275c-36b98c09]
-- **Tooling Constraints**: Drive file operations must strictly utilize the `gws` CLI driven by Python; headless document converters like LibreOffice or `soffice` are banned to preserve native OOXML parts and brand typography.[^evt-community-events-file-91fd6707275c-36b98c09]
-- **Pre-execution Verification**: Remote backups require authenticated Google Workspace sessions validated via `gws`, verified before execution alongside [AAIF Check Setup](../skills/aaif-check-setup.md).[^evt-community-events-file-91fd6707275c-36b98c09]
+The skill enforces backup isolation, immutability, and security across execution environments:
 
-Related operational patterns include [Clean Data](../skills/aaif-clean-data.md) and [Community Event Operations](../skills/community-event-operations.md).
+- **Storage Layout and Portability**: When executed inside a local repository checkout, backups are written to `backups/<slug>/<UTC-timestamp>.<ext>`[^evt-community-events-file-f922f666d0ff-e2dbe3f7]. When executed from an installed desktop plugin harness (such as Goose or Claude Desktop), writes are routed outside the current working directory to the system application data directory (e.g., `~/Library/Application Support/AAIF/backups/` on macOS)[^evt-community-events-file-f922f666d0ff-e2dbe3f7][^evt-community-events-pr-60].
+- **Immutability and Non-Destructive Storage**: Each backup operation generates a newly created, immutable timestamped file without overwriting existing snapshots, maintaining an auditable chronological record[^evt-community-events-file-f922f666d0ff-e2dbe3f7]. Backup directories are created with restrictive permissions (`0700`)[^evt-community-events-pr-60].
+- **PII Containment and Git Isolation**: All backup directories and resulting binary artifacts (`.xlsx`, `.docx`, `.pptx`) are strictly git-ignored to prevent personally identifiable information (PII) from entering version control[^evt-community-events-file-a54ff182c7e8-2d5d5bf6][^evt-community-events-file-f922f666d0ff-e2dbe3f7].
+- **Manual Restoration Protocol**: Restoring backups is an explicit, manual process. For complex multi-tab spreadsheets such as the Community Intake Ops sheet, restoration is performed by selective value recovery rather than overwriting the entire workbook to preserve formulas and conditional formatting[^evt-community-events-file-f922f666d0ff-e2dbe3f7].
 
-[^evt-community-events-file-91fd6707275c-36b98c09]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-backup/SKILL.md
+# Lifecycle History
+Developed in `aaif/community-events`. Updated in PR #60 to isolate file output paths via `aaif_events.datadir`, enforce 0700 file system permissions, and support `.git`-less installed plugin runtime environments[^evt-community-events-pr-60].
+
+# References
+- `backups/README.md`
+- `skills/aaif-backup/SKILL.md`
+- `../guidelines/agent-plugin-portability.md`
+- `../skills/community-event-operations.md`
+
+[^evt-community-events-file-a54ff182c7e8-2d5d5bf6]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/AGENTS.md
+[^evt-community-events-file-f922f666d0ff-e2dbe3f7]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/backups/README.md
+[^evt-community-events-pr-60]: https://github.com/aaif/community-events/pull/60

@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-aaif-dallas-community-file-2ac4893aa049-06fec77f",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/aaif-dallas-community",
+  "reference_id": "docs/content-management.md",
+  "title": "content-management.md",
+  "timestamp": "2026-11-23T05:22:51-06:00",
+  "author": "Govindaraj Palanisamy",
+  "url": "https://github.com/aaif/aaif-dallas-community/blob/24ebb2a684859fb75ac4f040d07a4e99aa7ce52f/docs/content-management.md",
+  "summary": "sponsor logo and levels are adde and updated the contents to ensure bettter content management",
+  "pointers": [
+    {
+      "repo": "aaif-dallas-community",
+      "commit_sha": "24ebb2a684859fb75ac4f040d07a4e99aa7ce52f",
+      "path": "docs/content-management.md",
+      "blob_sha": "06fec77f69e6ada60986c82aff5f783fce223463",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

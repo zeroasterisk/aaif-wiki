@@ -1,48 +1,43 @@
 ---
 type: guideline
 title: Reference Architecture Validation Guide
-description: Operational framework and evaluation taxonomy classifying reference architecture
-  candidate fit into Validated, Partial, No fit, and Candidate statuses.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/35
+description: Operational criteria and procedures for evaluating reference architecture
+  fit against real-world use cases using empirical inventory evidence.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/docs/ra-use-case-validation-guide.md
 tags:
 - guideline
-- workflows
-- reference-architectures
+- reference-architecture
 - validation
+- use-cases
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T09:57:30.857051+00:00'
+  at: '2026-11-30T09:56:25.422677+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-pr-35
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/35
-  author: mzagar
-  last_modified: '2026-09-15T20:19:55+00:00'
-- id: evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/AGENTS.md
+- id: evt-wg-workflows-and-process-integration-file-c88ec331f2fd-2adc5f64
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/docs/ra-use-case-validation-guide.md
   author: Mario Zagar
   last_modified: '2026-09-15T16:19:55-04:00'
 ---
 
 # Overview
-The Reference Architecture Validation Guide provides contributors and working group members with a standardized process to evaluate candidate reference architectures against concrete enterprise use cases [^evt-wg-workflows-and-process-integration-pr-35]. Governed by the [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md), this framework prevents speculative architectures by requiring documented evidence from real-world practitioner deployments [^evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30].
+The Reference Architecture Validation Guide defines the standard procedure for evaluating whether a reference architecture (RA) fits a specific real-world use case documented in the foundation's use case catalog [^evt-wg-workflows-and-process-integration-file-c88ec331f2fd-2adc5f64]. The framework provides criteria for human contributors and automated agents to assess architectural boundaries, job alignment, and control surfaces [^evt-wg-workflows-and-process-integration-file-c88ec331f2fd-2adc5f64].
 
 # Architecture / Specification
-### Classification Tiers
-Validation evaluations assign one of four structured status labels to a reference architecture against a specific use case [^evt-wg-workflows-and-process-integration-pr-35]:
-- **Validated**: The reference architecture completely satisfies the operational, boundary, and capability requirements of the use case without architectural modification.
-- **Partial**: The architecture satisfies substantial portions of the job but exhibits minor gaps, unmodeled steps, or auxiliary constraints.
-- **No fit**: Fundamental mismatches exist in the authority model, autonomy boundary, or effect reversibility (e.g., applying autonomous loops to irreversible high-impact actions).
-- **Candidate**: A promising deployment scenario proposed for review that is still awaiting complete operational evidence or inventory verification.
+## Scope and Purpose of Validation
+Validation assesses whether a target use case shares the fundamental job and critical boundaries that an RA was designed to solve [^evt-wg-workflows-and-process-integration-file-c88ec331f2fd-2adc5f64]:
+- A **`Validated`** status confirms architectural fit; it does not require an existing implementation to already incorporate every technical control (e.g., specific retry configs, hash verification, or idempotency keys) specified by the RA [^evt-wg-workflows-and-process-integration-file-c88ec331f2fd-2adc5f64].
+- RAs define the necessary controls for safe execution; validation must not fail an assessment solely because an implementation currently lacks a control that the RA itself prescribes [^evt-wg-workflows-and-process-integration-file-c88ec331f2fd-2adc5f64].
 
-### Contribution Rules
-In accordance with contributor instructions and working group guidelines [^evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30]:
-- Scenarios validate architectures; domain-specific examples must not be mistaken for the generic architecture name.
-- Evaluations must rely strictly on supplied empirical evidence rather than hypothetical agent capabilities.
-- Validation records are submitted as structured pull requests or issues adhering to standard templates.
+## Evidentiary Standards
+- Evidence must be drawn directly from entries in the Use Case Inventory (`../resources/agentic-use-case-inventory.md`) and their primary sources [^evt-wg-workflows-and-process-integration-file-c88ec331f2fd-2adc5f64].
+- Illustrative examples embedded within reference architecture specifications do not constitute independent validation evidence [^evt-wg-workflows-and-process-integration-file-c88ec331f2fd-2adc5f64].
+- Existing inventory classifications (such as approval gates, workflow pattern designations, and exception escalation paths) serve as admissible evidence, even if narrative documentation lacks full implementation specifics [^evt-wg-workflows-and-process-integration-file-c88ec331f2fd-2adc5f64].
 
-# Lifecycle History
-- Formulated during RA Workstream Sync #6 and adopted via PR #35 in the Workflows and Process Integration Working Group [^evt-wg-workflows-and-process-integration-pr-35].
+## Validation Procedure
+Evaluations follow a three-step protocol [^evt-wg-workflows-and-process-integration-file-c88ec331f2fd-2adc5f64]:
+1. Review the RA's purpose, checklist criteria, architectural boundaries, exit states, and guarantees against the target use case.
+2. Formulate two or three concise binary checks testing whether the RA solves the primary job, enforces the necessary boundary, and addresses key failure/escalation paths.
+3. Document findings concisely with no more than two bullet points each for matched capabilities and unresolved unknowns, submitting via an Issue or PR.
 
-[^evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/AGENTS.md
-[^evt-wg-workflows-and-process-integration-pr-35]: https://github.com/aaif/wg-workflows-and-process-integration/pull/35
+[^evt-wg-workflows-and-process-integration-file-c88ec331f2fd-2adc5f64]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/docs/ra-use-case-validation-guide.md

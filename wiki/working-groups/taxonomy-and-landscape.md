@@ -1,47 +1,44 @@
 ---
 type: working-group
-title: Taxonomy and Landscape Workstream
-description: Cross-cutting AAIF workstream standardizing agentic AI vocabulary, managing
-  Domain Editor reviews, and cataloging ecosystem technologies.
-resource: https://github.com/aaif/ws-taxonomy-landscape/blob/5f21b431705d64821bd86c74c23b7fafbc8a768b/reporting/README.md
+title: Taxonomy & Landscape Workstream
+description: Cross-cutting AAIF workstream curating a unified agentic AI vocabulary
+  and ecosystem landscape across all Technical Working Groups.
+resource: https://github.com/aaif/ws-taxonomy-landscape/blob/719905a88f11ab6846080313dfe4b8c423411235/charter/charter.md
 tags:
 - aaif
-- taxonomy
-- landscape
 - governance
 - working-group
+- taxonomy
+- landscape
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:28:23.795944+00:00'
+  at: '2026-11-30T10:25:31.663784+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-file-440eb159591a-19b34556
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/5f21b431705d64821bd86c74c23b7fafbc8a768b/reporting/README.md
-  author: Junjie Bu
-  last_modified: '2026-10-19T09:43:19-07:00'
-- id: evt-ws-taxonomy-landscape-file-60f28464dd94-f4687b4a
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/5f21b431705d64821bd86c74c23b7fafbc8a768b/reporting/2026-09-report.md
-  author: Gala Malbasic
-  last_modified: '2026-10-19T09:43:19-07:00'
+- id: evt-ws-taxonomy-landscape-file-b41aaf03f7ac-e6083ea5
+  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/719905a88f11ab6846080313dfe4b8c423411235/charter/charter.md
+  author: leonardog
+  last_modified: '2026-10-26T08:52:39-07:00'
+- id: evt-ws-taxonomy-landscape-file-a54ff182c7e8-65b1abe3
+  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/719905a88f11ab6846080313dfe4b8c423411235/AGENTS.md
+  author: leonardog
+  last_modified: '2026-10-26T08:52:39-07:00'
 ---
 
 # Overview
-The Taxonomy and Landscape Workstream (WS Taxonomy & Landscape) is a cross-cutting Agentic AI Foundation initiative tasked with curating a common, rigorous vocabulary across all technical working groups and maintaining an ecosystem landscape of agentic technologies.[^evt-ws-taxonomy-landscape-file-440eb159591a-19b34556] The workstream is co-chaired by Junjie Bu (Google) and Gala Malbasic (Bloomberg).[^evt-ws-taxonomy-landscape-file-60f28464dd94-f4687b4a]
+The Taxonomy & Landscape Workstream (`ws-taxonomy-landscape`) operates as the cross-cutting horizontal architectural bridge uniting the Agentic AI Foundation's vertical Technical Working Groups into a cohesive, shared conceptual vocabulary and ecosystem map[^evt-ws-taxonomy-landscape-file-b41aaf03f7ac-e6083ea5]. Chaired by Junjie Bu (Google) and Gala Malbasic (Bloomberg), the workstream was formally chartered on June 21, 2026, to eliminate siloed, conflicting terminology (such as divergent interpretations of *Agent*, *Attestation*, or *Autonomy*) and prevent duplicate ecosystem research across vertical domains[^evt-ws-taxonomy-landscape-file-b41aaf03f7ac-e6083ea5][^evt-ws-taxonomy-landscape-file-a54ff182c7e8-65b1abe3].
 
-# Operational Model and Review Governance
-The workstream operates through nominated Domain Editors representing individual AAIF working groups.[^evt-ws-taxonomy-landscape-file-60f28464dd94-f4687b4a] Domain Editors submit candidate terms originating in their respective working groups, draft definitions in alignment with their domains, and conduct formal peer reviews.[^evt-ws-taxonomy-landscape-file-60f28464dd94-f4687b4a]
+# Architecture / Specification
+The workstream operates under strict architectural and governance guardrails designed to respect domain sovereignty across vertical working groups[^evt-ws-taxonomy-landscape-file-a54ff182c7e8-65b1abe3]:
 
-Under the merge governance approved in September 2026:
-- **Asynchronous Merges:** Definition pull requests merge asynchronously once two Domain Editors approve and all active review comments are resolved.[^evt-ws-taxonomy-landscape-file-60f28464dd94-f4687b4a]
-- **Live Votes:** Synchronous voting sessions are reserved exclusively for contested terms or unresolved disputes.[^evt-ws-taxonomy-landscape-file-60f28464dd94-f4687b4a]
-- **Ready for Review Milestone:** Pull requests that have completed preliminary intake and group review are assigned to a structured milestone to insulate reviewers from unsolicited or AI-generated submissions.[^evt-ws-taxonomy-landscape-file-60f28464dd94-f4687b4a]
-
-# Deliverables and Status
-- **Taxonomy:** As of September 2026, 8 core definitions have merged (including terms covering human oversight and identity fundamentals), with dozens more undergoing cross-working-group review across Observability, Workflows, Security, and Commerce domains.[^evt-ws-taxonomy-landscape-file-60f28464dd94-f4687b4a]
-- **Landscape:** Work on the technology landscape deliverable was formally paused in September 2026 to focus full bandwidth on resolving the core taxonomy, pending the establishment of neutral inclusion criteria approved by the Technical Committee (`../governance/technical-committee.md`).[^evt-ws-taxonomy-landscape-file-60f28464dd94-f4687b4a]
+- **Horizontal Index Principle (Consolidation over Creation):** The workstream does not author specialized domain definitions or execution protocols from scratch. Instead, it ingests, standardizes, and harmonizes glossaries supplied by vertical Technical Working Groups into a centralized SKOS-Lite index (`taxonomy/taxonomy.json`)[^evt-ws-taxonomy-landscape-file-b41aaf03f7ac-e6083ea5][^evt-ws-taxonomy-landscape-file-a54ff182c7e8-65b1abe3]. Specialized domain payloads—such as regulatory compliance whitepapers or wire protocol schemas—remain strictly under vertical WG ownership[^evt-ws-taxonomy-landscape-file-b41aaf03f7ac-e6083ea5].
+- **Federated Domain Editor Model:** Curation is steered by nominated working group delegates ("Domain Editors") who represent vertical WGs in weekly synchronization calls and pull request reviews, ensuring terminology is never altered or admitted in isolation[^evt-ws-taxonomy-landscape-file-b41aaf03f7ac-e6083ea5][^evt-ws-taxonomy-landscape-file-a54ff182c7e8-65b1abe3].
+- **Paired Contrast Disambiguation Protocol:** When cross-cutting terms intersect or resemble look-alike concepts (such as [Skill](../taxonomy/skill.md) vs. [Tool](../taxonomy/tool.md)), the workstream prohibits folding them into ambiguous shared notes. True synonyms are placed in an `aliases` array, whereas adjacent contrasting concepts require explicit counterpart disambiguation in definitions and bidirectional SKOS links via `relatedTerms` or `contrastsWith`[^evt-ws-taxonomy-landscape-file-a54ff182c7e8-65b1abe3].
+- **Anti-Erasure Guardrails:** No existing term may be deleted or collapsed into an alias without explicit written sign-off from the owning working group's Domain Editor[^evt-ws-taxonomy-landscape-file-a54ff182c7e8-65b1abe3].
+- **Success Metrics (KPIs):** Progress is evaluated against falsifiable indicators: automated citation counts across AAIF specifications, corporate contribution diversity (no single vendor authoring $> 50\%$ of entries), ecosystem breadth ($\\ge 10$ reviewed terms per active WG), and arbitration velocity ensuring cross-WG disputes resolve within a quarterly cycle[^evt-ws-taxonomy-landscape-file-a54ff182c7e8-65b1abe3].
 
 # Lifecycle History
-Formed in mid-2026, the workstream established initial schemas and intake pipelines in June 2026, initiated systematic backlog reviews in July and August, and established its asynchronous two-editor approval standard in September 2026.[^evt-ws-taxonomy-landscape-file-440eb159591a-19b34556][^evt-ws-taxonomy-landscape-file-60f28464dd94-f4687b4a]
+The workstream charter was approved on June 21, 2026, establishing weekly 30-minute meetings and cross-workstream coordination via `ws-taxonomy-landscape@lists.aaif.io` and the `#ws-taxonomy-landscape` Discord channel[^evt-ws-taxonomy-landscape-file-b41aaf03f7ac-e6083ea5]. In July 2026, the workstream adopted an agile phased rollout admitting terms first while deferring broader hierarchical classification and full definitions to prevent premature structural rigidity[^evt-ws-taxonomy-landscape-file-a54ff182c7e8-65b1abe3].
 
-[^evt-ws-taxonomy-landscape-file-440eb159591a-19b34556]: https://github.com/aaif/ws-taxonomy-landscape/blob/5f21b431705d64821bd86c74c23b7fafbc8a768b/reporting/README.md
-[^evt-ws-taxonomy-landscape-file-60f28464dd94-f4687b4a]: https://github.com/aaif/ws-taxonomy-landscape/blob/5f21b431705d64821bd86c74c23b7fafbc8a768b/reporting/2026-09-report.md
+[^evt-ws-taxonomy-landscape-file-a54ff182c7e8-65b1abe3]: https://github.com/aaif/ws-taxonomy-landscape/blob/719905a88f11ab6846080313dfe4b8c423411235/AGENTS.md
+[^evt-ws-taxonomy-landscape-file-b41aaf03f7ac-e6083ea5]: https://github.com/aaif/ws-taxonomy-landscape/blob/719905a88f11ab6846080313dfe4b8c423411235/charter/charter.md

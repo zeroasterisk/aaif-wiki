@@ -1,40 +1,54 @@
 ---
 type: skill
-title: Community Event Operations Toolkit
-description: Standardized agent skill suite and portable plugin runtime managing AAIF
-  chapter provisioning, estate synchronization, event planning, and communications.
-resource: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/README.md
+title: Community Event Operations
+description: Procedural agent skill suite and validation toolchain executing AAIF
+  chapter provisioning, estate synchronization, and data hygiene.
+resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/AGENTS.md
 tags:
-- aaif
-- skill
-- community
-- operations
+- skills
 - events
-- goose
+- operations
+- community
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:35:22.654393+00:00'
+  at: '2026-11-30T10:21:10.229109+00:00'
 sources:
-- id: evt-community-events-file-b33563055168-23a10754
-  resource: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/README.md
+- id: evt-community-events-file-a54ff182c7e8-2d5d5bf6
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/AGENTS.md
   author: Rahul Parundekar
-  last_modified: '2026-11-03T22:44:51-08:00'
+  last_modified: '2026-10-11T08:48:58-07:00'
+- id: evt-community-events-file-d236c244f6dc-0c36b708
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-create-chapter/SKILL.md
+  author: Rahul Parundekar
+  last_modified: '2026-10-11T08:48:58-07:00'
+- id: evt-community-events-pr-60
+  resource: https://github.com/aaif/community-events/pull/60
+  author: rparundekar
+  last_modified: '2026-10-11T15:58:20+00:00'
 ---
 
 # Overview
-The Community Event Operations Toolkit provides packaged agent skills and operational workflows instructing AI assistants—specifically [Goose](../resources/goose.md) or Claude Desktop—how to execute Agentic AI Foundation community operations using AAIF templates, Google Drive folders, Slack workspaces, and Luma calendars [^evt-community-events-file-b33563055168-23a10754]. The toolkit executes administrative, content generation, and chapter lifecycle tasks via plain-English instructions without requiring command-line programming from organizers [^evt-community-events-file-b33563055168-23a10754].
+Community Event Operations is a suite of agent skills and operational toolchains supporting the lifecycle of AAIF regional chapters, event tracker provisioning, data synchronization, and privacy-compliant estate audits[^evt-community-events-file-a54ff182c7e8-2d5d5bf6][^evt-community-events-pr-60].
 
 # Architecture / Specification
-The toolkit coordinates multiple specialized operational routines across three primary capability domains [^evt-community-events-file-b33563055168-23a10754]:
-- **Event Communications and Copywriting**: Drafts launch announcements, Luma descriptions, six-slide LinkedIn carousel narratives, speaker invitations, speaker bios, day-of-event presentation slides, RSVP attendee reminders, and post-event recaps. Attendee-facing communications automatically enforce compliance by embedding AAIF [Code of Conduct](../policies/code-of-conduct.md) and Privacy Policy disclosures [^evt-community-events-file-b33563055168-23a10754].
-- **Event Planning and Milestone Tracking**: Schedules chapter events in Google Drive Event Trackers, auto-calculates backward milestone due dates based on the event target date, reschedules cascading tasks upon date revisions, and aggregates RSVP counts and overdue tasks without mutating upstream systems [^evt-community-events-file-b33563055168-23a10754].
-- **Chapter Provisioning and Estate Management**: Reviews pending community intake queues, audits data hygiene (normalizing capitalization, LinkedIn profile formats, and city records), executes full estate synchronization (`aaif-sync`) auditing Drive, Slack, and Luma assets, and handles automated chapter or online series provisioning via template cloning [^evt-community-events-file-b33563055168-23a10754].
+The suite is packaged as a portable agent plugin designed for execution across local repository checkouts, Goose, and Claude Desktop[^evt-community-events-pr-60]. Its core operational components include:
 
-# Lifecycle and Safeguards
-The toolkit operates under a strict [Human-Approval Gate](../patterns/human-approval-gate.md) paradigm to guarantee operational safety [^evt-community-events-file-b33563055168-23a10754]:
-- **Approval Checkpoints**: The assistant must explicitly confirm with the operator before executing changes that mutate public state or affect external stakeholders [^evt-community-events-file-b33563055168-23a10754].
-- **Intake Triage Boundary**: While the toolkit aggregates applicant summaries and drafts responses, admissions and acceptance decisions remain strictly with authorized human organizers [^evt-community-events-file-b33563055168-23a10754].
-- **Read-Only Inspection**: Health auditing routines (such as Slack topology checks and RSVP status reports) execute purely read-only data extraction [^evt-community-events-file-b33563055168-23a10754].
+- **Provisioning and Content Generation**: Skills including `aaif-create-chapter`, `aaif-create-event`, and `aaif-dayof-slides` generate and rebrand chapter deliverables across Google Workspace services using native APIs and OOXML manipulation[^evt-community-events-file-d236c244f6dc-0c36b708].
+- **Estate Synchronization and Ingestion**: The `aaif-sync` and `aaif-clean-data` pipelines synchronize regional chapter CRMs with centralized Google Sheets and triage incoming participant requests[^evt-community-events-pr-60].
+- **Strict PII Protection**: Because the toolkit operates on real organizer and attendee records (e.g., Slack directories and CRM sheets), operational scripts strictly forbid committing PII to git[^evt-community-events-file-a54ff182c7e8-2d5d5bf6]. Outputs are routed to git-ignored paths, tests employ synthetic data fixtures exclusively, and CI linters (`check_no_real_pii.py`) validate commit contents against allowlists[^evt-community-events-file-a54ff182c7e8-2d5d5bf6].
+- **System Readiness and Portability**: The `aaif-check-setup` diagnostic utility validates tool and credential availability across operating system keychains, `.env` files, and environment variables prior to running operational tasks[^evt-community-events-pr-60].
 
-[^evt-community-events-file-b33563055168-23a10754]: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/README.md
+# Lifecycle History
+Maintained in the `aaif/community-events` repository. Updated in PR #60 to support non-technical desktop operators, decoupling runtime workflows from repository checkouts and introducing plugin portability guards[^evt-community-events-pr-60].
+
+# References
+- `AGENTS.md`
+- `../guidelines/agent-plugin-portability.md`
+- `../skills/aaif-check-setup.md`
+- `../skills/aaif-create-chapter.md`
+- `../skills/aaif-backup.md`
+
+[^evt-community-events-file-a54ff182c7e8-2d5d5bf6]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/AGENTS.md
+[^evt-community-events-file-d236c244f6dc-0c36b708]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-create-chapter/SKILL.md
+[^evt-community-events-pr-60]: https://github.com/aaif/community-events/pull/60

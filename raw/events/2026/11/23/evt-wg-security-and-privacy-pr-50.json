@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-pr-50",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "PR#50",
+  "title": "Review checklist: Agentic Commerce requirements (draft input)",
+  "timestamp": "2026-11-23T14:47:30Z",
+  "author": "frmoretto",
+  "url": "https://github.com/aaif/wg-security-and-privacy/pull/50",
+  "summary": "As recorded in the Security and Privacy WG meeting notes of 10 November, Govindaraj asked me to submit the Agentic Commerce requirements map as a PR, so that it lives in a working group repository. This adds it as a draft input to the cross-WG review checklist. For each step of a...",
+  "pointers": [],
+  "inline_text": "As recorded in the Security and Privacy WG meeting notes of 10 November, Govindaraj asked me to submit the Agentic Commerce requirements map as a PR, so that it lives in a working group repository. This adds it as a draft input to the cross-WG review checklist. For each step of a purchase made by an agent, it lists the questions a reviewer can ask of a deliverable that covers that step.\n\n- New file `workstreams/review-checklist/agentic-commerce-requirements.md`, marked Draft.\n- An \"Inputs\" section in the workstream README links it.\n\nIt is my reading as the Agentic Commerce point of contact for the checklist, open for correction, and the Agentic Commerce WG has not reviewed it yet. The public sources behind each step are in the commerce view linked from the file.\n\nFrancesco Marinoni Moretto",
+  "labels": []
+}

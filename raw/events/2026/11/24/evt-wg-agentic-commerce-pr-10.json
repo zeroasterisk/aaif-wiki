@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-agentic-commerce-pr-10",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-agentic-commerce",
+  "reference_id": "PR#10",
+  "title": "Input for Deliverable 1 (Capability Map): discovery and negotiation, product facts, price disclosure and quotes (DN1-DN6)",
+  "timestamp": "2026-11-24T15:21:04Z",
+  "author": "evoleinik",
+  "url": "https://github.com/aaif/wg-agentic-commerce/pull/10",
+  "summary": "## Summary\nProposed input for Deliverable 1, the Capability Map (charter §4). It covers part of the discovery and negotiation phase in charter §3: what an agent is told about a product, its price and its terms before it buys. It is contributed as participant input. It is not a cl...",
+  "pointers": [],
+  "inline_text": "## Summary\nProposed input for Deliverable 1, the Capability Map (charter §4). It covers part of the discovery and negotiation phase in charter §3: what an agent is told about a product, its price and its terms before it buys. It is contributed as participant input. It is not a claim on the deliverable.\n\n## What this adds\n`capability-map-input/discovery-product-facts.md` with:\n\n- §2. Six proposed rows, DN1 to DN6: fact source, fact check, fit claims, price disclosure, quote and acceptance, and a record of what was shown. Each row has a flag for UCP, ACP, AP2, x402, Visa TAP and Mastercard VI.\n- A legend with four flags and four rules. The rules say what each row counts and what a cell needs. Anyone applying them to the cited sources should reach the same flag.\n- §3. Open proposals and questions found in each protocol's repo, as of 2026-11-20.\n- §4. How DN6 links to the evidence row in issue #5 and to PR #6.\n- §5. Gap Analysis input (Deliverable 2).\n- §7. Sources, pinned to a commit or release per protocol.\n\n## How the cells were checked\nThree reviewers from three model families scored all 36 cells blind, from the written rules and the cited text only. They agreed on every cell. One cell changed during that check (UCP DN4, from partial to not found), because the spec's text did not support our first reading.\n\n## Intent\nCells are initial flags pending the WG's protocol mapping task and review by each protocol's maintainers. Corrections from maintainers are welcome. We are happy to change placement, naming or structure to fit how the chairs assemble Deliverable 1. The chairs may prefer to fold DN1 to DN3 into one row, or to merge DN6 into P5 of PR #6.\n\nCloses: none (input for the Capability Map; issue #5 remains the tracking issue).",
+  "labels": []
+}

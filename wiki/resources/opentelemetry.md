@@ -1,44 +1,46 @@
 ---
 type: resource
-title: OpenTelemetry
-description: Vendor-neutral observability framework and collector pipeline standardizing
-  traces, metrics, logs, and GenAI agent semantic conventions.
-resource: https://github.com/aaif/wg-observability-and-traceability/pull/67
+title: OpenTelemetry Reference Architecture
+description: Vendor-neutral telemetry substrate standardizing agent traces, metrics,
+  logs, OTLP pipelines, and gen_ai semantic conventions.
+resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-OTEL.md
 tags:
 - observability
-- telemetry
 - opentelemetry
-- tracing
-- standards
+- otlp
+- semantic-conventions
+- spans
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:29:46.624102+00:00'
+  at: '2026-11-30T09:48:37.455445+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-pr-67
-  resource: https://github.com/aaif/wg-observability-and-traceability/pull/67
-  author: StevenMih
-  last_modified: '2026-10-28T17:14:13+00:00'
-- id: evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f
-  resource: https://github.com/aaif/wg-observability-and-traceability/blob/81dc934a316e97895677257cdc0977f5c3498ea2/meeting-minutes/2026-10-28.md
-  author: Pavan Sudheendra
-  last_modified: '2026-10-29T02:42:30+00:00'
+- id: evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a
+  resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-OTEL.md
+  author: Matthew Khouzam
+  last_modified: '2026-08-19T20:04:48+01:00'
 ---
 
 # Overview
-OpenTelemetry is an open-source observability framework providing vendor-neutral APIs, SDKs, and instrumentation for collecting distributed traces, metrics, and logs.[^evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f] Within the AAIF ecosystem, OpenTelemetry serves as the primary distributed tracing substrate, with active workstreams mapping GenAI semantic conventions to agentic workflows and verifiable evidence records.[^evt-wg-observability-and-traceability-pr-67]
+
+OpenTelemetry (OTel) is a vendor-neutral observability framework defining how traces, metrics, and logs are instrumented, collected, processed, and exported across distributed software, serving as a core telemetry substrate for AI agent infrastructure [^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a]. It defines application instrumentation SDKs, the OpenTelemetry Protocol (OTLP) wire protocol, the OpenTelemetry Collector processing pipeline, and standardized `gen_ai.*` semantic conventions [^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a].
 
 # Architecture / Specification
-OpenTelemetry's agentic integration focuses on extending semantic conventions and establishing clean seams to runtime governance artifacts:[^evt-wg-observability-and-traceability-pr-67]
-- **Turn vs. Step Tracing**: Standardizing span hierarchies where a top-level turn captures a user interaction and nested child spans trace individual model invocations, tool calls, and execution steps.[^evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f]
-- **Evidence Seam 1 (Span to Record Join)**: Linking OpenTelemetry trace and span identifiers directly to external signed records such as [Action Records](../taxonomy/action-record.md).[^evt-wg-observability-and-traceability-pr-67]
-- **Evidence Seam 2 (Decision and Approval)**: Capturing policy evaluation results and human approval states inside telemetry spans.[^evt-wg-observability-and-traceability-pr-67]
-- **Evidence Seam 3 (Effect Target and Status)**: Recording target resource identifiers, mutation state, and side-effect outcomes within trace attributes.[^evt-wg-observability-and-traceability-pr-67]
-- **Evidence Seam 4 (Evidence Origin)**: Propagating cryptographic origin and witness metadata across span context.[^evt-wg-observability-and-traceability-pr-67]
-- **Evidence Seam 5 (Integrity without Disclosure)**: Preserving trace content authenticity via hashes without leaking sensitive payload data in trace collectors.[^evt-wg-observability-and-traceability-pr-67]
+
+### Pipeline Architecture
+The OpenTelemetry reference architecture spans from code-level instrumentation to external ingestion platforms [^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a]:
+- **Instrumentation Layer**: Agent code, LLM gateways, and MCP servers instrument operations using language SDKs (Python, Java, Go) generating standard spans, metrics, and log events [^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a].
+- **Transport**: Telemetry streams over OTLP using gRPC (port 4317) or HTTP/Protobuf/JSON (port 4318) [^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a].
+- **OTel Collector Pipeline**: Composed of Receivers (OTLP, Prometheus, Hostmetrics), Processors (batching, memory limiter, PII scrubbing), and Exporters routing to backends [^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a].
+- **Semantic Conventions**: Maps agent reasoning steps, model invocations, prompt token counts, and tool invocations via standardized attributes such as `gen_ai.*` [^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a].
+
+### Assessment for Agent Workloads
+- **Observability**: High coverage across distributed system boundaries; bridges AI harness operations with infrastructure and network telemetry [^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a].
+- **Security & PII**: Collector processors can scrub API keys and sensitive prompt contexts prior to egress [^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a].
+- **Storage & Compute Overhead**: Batching and buffering reduce IO latency, though high-frequency agent tool execution can generate significant span volume requiring selective sampling [^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a].
 
 # Lifecycle History
-In October 2026, the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md) drafted proposals to align OpenTelemetry semantic conventions with signed action and evidence record specifications.[^evt-wg-observability-and-traceability-pr-67]
 
-[^evt-wg-observability-and-traceability-file-e1eff34e54a6-f9dca54f]: https://github.com/aaif/wg-observability-and-traceability/blob/81dc934a316e97895677257cdc0977f5c3498ea2/meeting-minutes/2026-10-28.md
-[^evt-wg-observability-and-traceability-pr-67]: https://github.com/aaif/wg-observability-and-traceability/pull/67
+- Documented by the Observability and Traceability Working Group in reference architecture `AAIF-REF-ARCH-OTEL.md` [^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a].
+
+[^evt-wg-observability-and-traceability-file-1d5077c7f2d1-16c36d9a]: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-OTEL.md

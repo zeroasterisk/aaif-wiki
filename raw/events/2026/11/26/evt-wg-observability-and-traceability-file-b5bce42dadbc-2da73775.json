@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-observability-and-traceability-file-b5bce42dadbc-2da73775",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-observability-and-traceability",
+  "reference_id": "meeting-minutes/2026-11-25.md",
+  "title": "2026-11-25.md",
+  "timestamp": "2026-11-26T14:06:45Z",
+  "author": "Pavan Sudheendra",
+  "url": "https://github.com/aaif/wg-observability-and-traceability/blob/981e6519c255466d0e4a8bf39968464f11a900e4/meeting-minutes/2026-11-25.md",
+  "summary": "feat: add meeting minutes for 2026-11-25 WG meeting",
+  "pointers": [
+    {
+      "repo": "wg-observability-and-traceability",
+      "commit_sha": "981e6519c255466d0e4a8bf39968464f11a900e4",
+      "path": "meeting-minutes/2026-11-25.md",
+      "blob_sha": "2da737750f2d2d4278076f36d20d7d4eadd2cd1a",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

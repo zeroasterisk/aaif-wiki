@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-accuracy-and-reliability-file-636be7b805aa-2520402f",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-accuracy-and-reliability",
+  "reference_id": "D2-gap-analysis-benchmark-survey/06-evaluation-across-the-lifecycle.md",
+  "title": "06-evaluation-across-the-lifecycle.md",
+  "timestamp": "2026-11-14T19:01:28+05:30",
+  "author": "Jayanti Prajapati",
+  "url": "https://github.com/aaif/wg-accuracy-and-reliability/blob/5d92845ea3e56f680f5bb7522b9fcb2465326c43/D2-gap-analysis-benchmark-survey/06-evaluation-across-the-lifecycle.md",
+  "summary": "docs(d2): start D2 gap analysis folder",
+  "pointers": [
+    {
+      "repo": "wg-accuracy-and-reliability",
+      "commit_sha": "5d92845ea3e56f680f5bb7522b9fcb2465326c43",
+      "path": "D2-gap-analysis-benchmark-survey/06-evaluation-across-the-lifecycle.md",
+      "blob_sha": "2520402f94618b60db05a7e484b81bebe6aa2dbf",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

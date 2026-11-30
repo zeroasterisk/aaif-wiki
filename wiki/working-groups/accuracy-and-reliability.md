@@ -1,45 +1,69 @@
 ---
 type: working-group
-title: Accuracy & Reliability Working Group
-description: Technical working group defining evaluation frameworks, failure mode
-  taxonomies, survey instruments, and test reporting standards for agentic AI systems.
-resource: https://github.com/aaif/wg-accuracy-and-reliability/blob/10bc173f00e45d93a8f7038cb0c36a89e3219565/deliverables/arwg-survey.md
+title: Accuracy and Reliability Working Group
+description: AAIF technical working group establishing evaluation standards, benchmark
+  gap analyses, and engineering methodologies for agentic accuracy, reliability, and
+  recovery.
+resource: https://github.com/aaif/wg-accuracy-and-reliability/blob/5d92845ea3e56f680f5bb7522b9fcb2465326c43/D2-gap-analysis-benchmark-survey/README.md
 tags:
-- working-groups
 - accuracy
-- reliability
+- benchmarks
 - evaluation
 - governance
+- reliability
+- working-group
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T09:58:38.771813+00:00'
+  at: '2026-11-30T10:35:01.764727+00:00'
 sources:
-- id: evt-wg-accuracy-and-reliability-file-0e87c3ebe88a-503ff3e3
-  resource: https://github.com/aaif/wg-accuracy-and-reliability/blob/10bc173f00e45d93a8f7038cb0c36a89e3219565/deliverables/arwg-survey.md
-  author: Sanjeev Suresh
-  last_modified: '2026-09-16T06:33:27-07:00'
-- id: evt-wg-accuracy-and-reliability-pr-11
-  resource: https://github.com/aaif/wg-accuracy-and-reliability/pull/11
-  author: Rul1an
-  last_modified: '2026-09-16T08:37:29+00:00'
+- id: evt-wg-accuracy-and-reliability-file-7aeb5dfddbe4-4f46b0d6
+  resource: https://github.com/aaif/wg-accuracy-and-reliability/blob/5d92845ea3e56f680f5bb7522b9fcb2465326c43/D2-gap-analysis-benchmark-survey/README.md
+  author: Jayanti Prajapati
+  last_modified: '2026-11-14T19:01:28+05:30'
+- id: evt-wg-accuracy-and-reliability-file-7c56f9dbb977-9627b543
+  resource: https://github.com/aaif/wg-accuracy-and-reliability/blob/5d92845ea3e56f680f5bb7522b9fcb2465326c43/D2-gap-analysis-benchmark-survey/04-enterprise-use-case-patterns.md
+  author: Jayanti Prajapati
+  last_modified: '2026-11-14T19:01:28+05:30'
+- id: evt-wg-accuracy-and-reliability-file-9eebb9802f5c-9ff82c8b
+  resource: https://github.com/aaif/wg-accuracy-and-reliability/blob/5d92845ea3e56f680f5bb7522b9fcb2465326c43/D2-gap-analysis-benchmark-survey/02-purpose-and-audience.md
+  author: Jayanti Prajapati
+  last_modified: '2026-11-14T19:01:28+05:30'
+- id: evt-wg-accuracy-and-reliability-file-a291f90c0e77-325f148d
+  resource: https://github.com/aaif/wg-accuracy-and-reliability/blob/5d92845ea3e56f680f5bb7522b9fcb2465326c43/D2-gap-analysis-benchmark-survey/05-enterprise-requirements.md
+  author: Jayanti Prajapati
+  last_modified: '2026-11-14T19:01:28+05:30'
 ---
 
 # Overview
 
-The Accuracy & Reliability Working Group establishes standardized evaluation methods, failure mode classifications, and measurement practices to assess the correctness, predictability, and operational resilience of agentic AI systems[^evt-wg-accuracy-and-reliability-file-0e87c3ebe88a-503ff3e3]. Represented on the [Taxonomy & Landscape Workstream](taxonomy-and-landscape.md) by Casper Nielsen and Matthew Khouzam, the working group develops empirical surveys, test inventories, and benchmark reporting criteria to support rigorous evaluation across diverse enterprise deployments[^evt-wg-accuracy-and-reliability-file-0e87c3ebe88a-503ff3e3][^evt-wg-accuracy-and-reliability-pr-11].
+The Accuracy and Reliability Working Group is an Agentic AI Foundation technical body developing empirical evaluation standards, benchmark gap analyses, and operational frameworks for enterprise agent systems[^evt-wg-accuracy-and-reliability-file-7aeb5dfddbe4-4f46b0d6]. The group focuses on defining clear requirements and remediation patterns for agentic failure modes, including non-deterministic tool failures, context drift, duplicate side effects, and diverging consumer-producer quality measures[^evt-wg-accuracy-and-reliability-file-7c56f9dbb977-9627b543].
 
 # Architecture / Specification
 
-### Key Deliverables and Activities
+## Deliverables and Workstreams
 
-- **Empirical Industry Survey**: Authored the platform-neutral [Accuracy & Reliability Survey](../resources/accuracy-and-reliability-survey.md), establishing a 16-question practitioner assessment evaluating deployment maturity, failure consequences, and testing needs across production environments[^evt-wg-accuracy-and-reliability-file-0e87c3ebe88a-503ff3e3].
-- **D1 Deliverable Framework**: Under active development, the D1 workstream specifies testing vocabulary, benchmark inventories, and execution reporting standards[^evt-wg-accuracy-and-reliability-pr-11].
-- **Coverage and Defect-Detection Reporting**: Proposed guidelines for D1 §9.4 mandate clear separation in coverage and mutation testing claims between declared inventories, selected evaluation subsets, fully exercised units, and uncompleted or excluded tests[^evt-wg-accuracy-and-reliability-pr-11]. For mutation analyses, the proposal mandates disaggregating detected, exercised-undetected, and unexercised seeded defects, rather than collapsing errors and timeouts into a single composite metric[^evt-wg-accuracy-and-reliability-pr-11].
+The working group structures its core initiatives across interdependent deliverables:
+- **Deliverable D1 (Taxonomy and Terminology):** Foundational definitions and baseline terminology, standardizing terms such as [accuracy](../taxonomy/accuracy.md), [reliability](../taxonomy/reliability.md), and [recoverability](../taxonomy/recoverability.md) to feed into all subsequent working group outputs[^evt-wg-accuracy-and-reliability-file-7aeb5dfddbe4-4f46b0d6].
+- **Deliverable D2 (Gap Analysis and Benchmark Survey):** Systematic review of established benchmarks, leaderboards, and evaluation tools mapped against enterprise use-case patterns and lifecycle requirements[^evt-wg-accuracy-and-reliability-file-7aeb5dfddbe4-4f46b0d6]. D2 focuses heavily on bridging consumer and producer perspectives on system quality[^evt-wg-accuracy-and-reliability-file-7c56f9dbb977-9627b543].
+- **Deliverable D4 (Evaluation Framework and Guidance):** Prescriptive engineering guidance and testing methodologies derived directly from D2 findings to address identified industry gaps[^evt-wg-accuracy-and-reliability-file-7aeb5dfddbe4-4f46b0d6].
+
+## Target Audience Personas and Question Cards
+
+The working group aligns its deliverables against six distinct enterprise adopter personas[^evt-wg-accuracy-and-reliability-file-9eebb9802f5c-9ff82c8b]:
+- **Builders:** Design-phase evaluation and component integration testing.
+- **Evaluators / Data Scientists:** Selection of representative benchmarks matching target tasks.
+- **Product Owners:** Proof of dependable task execution and acceptance criteria adherence.
+- **Operators / SREs:** Runtime detection, verifiable telemetry, and deterministic recovery.
+- **Governance / Risk Teams:** Auditability, compliance, and continuous assurance evidence.
+- **Buyers / Adopters:** Validation of commercial vendor benchmark claims against production contexts.
+
+To bridge abstract benchmark research with enterprise requirements, the group utilizes modular lifecycle "Question Cards" (e.g., Q-PRD-01 on durable execution and Q-PRD-02 on exactly-once side-effect safety) connecting specific patterns and requirements to open-source tools and standards[^evt-wg-accuracy-and-reliability-file-7aeb5dfddbe4-4f46b0d6].
 
 # Lifecycle History
 
-The working group operates under the Technical Committee governance, regularly reviewing community feedback on deliverable drafts and coordinating cross-cutting terminology through designated Domain Editors[^evt-wg-accuracy-and-reliability-file-0e87c3ebe88a-503ff3e3][^evt-wg-accuracy-and-reliability-pr-11].
+The working group initiated Deliverable D2 under the leadership of Brian Malone and Sanjeev Suresh, establishing an iterative drafting schedule aimed at initial completion by late 2026[^evt-wg-accuracy-and-reliability-file-7aeb5dfddbe4-4f46b0d6]. Contributions adhere to standard Linux Foundation Developer Certificate of Origin (DCO) sign-off rules and modular pull request reviews[^evt-wg-accuracy-and-reliability-file-7aeb5dfddbe4-4f46b0d6].
 
-[^evt-wg-accuracy-and-reliability-file-0e87c3ebe88a-503ff3e3]: https://github.com/aaif/wg-accuracy-and-reliability/blob/10bc173f00e45d93a8f7038cb0c36a89e3219565/deliverables/arwg-survey.md
-[^evt-wg-accuracy-and-reliability-pr-11]: https://github.com/aaif/wg-accuracy-and-reliability/pull/11
+[^evt-wg-accuracy-and-reliability-file-7aeb5dfddbe4-4f46b0d6]: https://github.com/aaif/wg-accuracy-and-reliability/blob/5d92845ea3e56f680f5bb7522b9fcb2465326c43/D2-gap-analysis-benchmark-survey/README.md
+[^evt-wg-accuracy-and-reliability-file-7c56f9dbb977-9627b543]: https://github.com/aaif/wg-accuracy-and-reliability/blob/5d92845ea3e56f680f5bb7522b9fcb2465326c43/D2-gap-analysis-benchmark-survey/04-enterprise-use-case-patterns.md
+[^evt-wg-accuracy-and-reliability-file-9eebb9802f5c-9ff82c8b]: https://github.com/aaif/wg-accuracy-and-reliability/blob/5d92845ea3e56f680f5bb7522b9fcb2465326c43/D2-gap-analysis-benchmark-survey/02-purpose-and-audience.md

@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-pr-53",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "PR#53",
+  "title": "Make vulnerability research section more precise",
+  "timestamp": "2026-11-25T01:48:04Z",
+  "author": "muhammad-usama-sardar",
+  "url": "https://github.com/aaif/wg-security-and-privacy/pull/53",
+  "summary": "A small correction about my mention of CVEs on early attestation: 80 is the total: 20 published, 57+ in progress.",
+  "pointers": [],
+  "inline_text": "A small correction about my mention of CVEs on early attestation: 80 is the total: 20 published, 57+ in progress.",
+  "labels": []
+}

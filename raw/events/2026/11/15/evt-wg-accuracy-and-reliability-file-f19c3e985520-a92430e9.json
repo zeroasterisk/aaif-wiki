@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-accuracy-and-reliability-file-f19c3e985520-a92430e9",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-accuracy-and-reliability",
+  "reference_id": "D2-gap-analysis-benchmark-survey/cards/Q-PRD-02-side-effect-safety.md",
+  "title": "Q-PRD-02-side-effect-safety.md",
+  "timestamp": "2026-11-15T20:52:50+05:30",
+  "author": "Jayanti Prajapati",
+  "url": "https://github.com/aaif/wg-accuracy-and-reliability/blob/5d92845ea3e56f680f5bb7522b9fcb2465326c43/D2-gap-analysis-benchmark-survey/cards/Q-PRD-02-side-effect-safety.md",
+  "summary": "docs(d2): narrow the Q-PRD-02 evaluation gap",
+  "pointers": [
+    {
+      "repo": "wg-accuracy-and-reliability",
+      "commit_sha": "5d92845ea3e56f680f5bb7522b9fcb2465326c43",
+      "path": "D2-gap-analysis-benchmark-survey/cards/Q-PRD-02-side-effect-safety.md",
+      "blob_sha": "a92430e94c26f45d834de69e582fc793061b6c9a",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

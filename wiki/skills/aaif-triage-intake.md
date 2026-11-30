@@ -2,36 +2,42 @@
 type: skill
 title: AAIF Triage Intake
 description: Operational agent skill reviewing pending community intake queues, generating
-  applicant digests, and routing multi-role candidates.
-resource: https://github.com/aaif/community-events/pull/59
+  applicant digests, and enforcing untrusted input boundaries against prompt injection.
+resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/prompt.md
 tags:
-- skill
-- community-events
-- intake
+- skills
+- community-ops
 - triage
-- operations
+- security
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:21:12.283283+00:00'
+  at: '2026-11-30T10:00:51.882729+00:00'
 sources:
-- id: evt-community-events-pr-59
-  resource: https://github.com/aaif/community-events/pull/59
-  author: rparundekar
-  last_modified: '2026-10-09T18:08:39+00:00'
+- id: evt-community-events-file-53c69ccfd21d-fa0ef669
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/prompt.md
+  author: Rahul Parundekar
+  last_modified: '2026-09-16T21:52:16-07:00'
 ---
 
 # Overview
-AAIF Triage Intake (`skills/aaif-triage-intake`) is an operational automation skill that inspects incoming community intake form submissions, parses role applications, generates structured digests for reviewers, and routes applicants into specialized tracking sheets[^evt-community-events-pr-59]. The skill supports multi-role candidate processing across organizers, hosts, speakers, and collaborators.
 
-The intake pipeline coordinates with underlying estate scripts to maintain state alignment between public Google Forms, central Intake Ops spreadsheets, and chapter-level records[^evt-community-events-pr-59].
+The `aaif-triage-intake` skill reviews pending community chapter organizer and volunteer applications, generates decision digests for reviewers, and processes queue items into structured summaries. It incorporates safety constraints preventing untrusted application form input from mutating workflow state.[^evt-community-events-file-53c69ccfd21d-fa0ef669]
 
 # Architecture / Specification
-The triage intake process operates through automated scanning, filtering, and summary generation:
 
-- **Per-Role Question Ingestion**: Form inputs evaluate distinct Yes/No gates for each available community role (organizer, speaker, event host, and collaborator), allowing applicants to select multiple involvement avenues simultaneously[^evt-community-events-pr-59].
-- **Intake Ops Synchronization**: Submissions are mapped into specific role tabs on the central Intake Ops spreadsheet (`Organizers`, `Hosts`, `Speakers`, and `Collaborators`), protected by column guards that prevent silent filter failures if question headers change[^evt-community-events-pr-59].
-- **Digest Generation (`intake.py`)**: Generates periodic markdown digests summarizing pending applicants across all role categories, flagging unreviewed records and collaborator counts for maintainer review[^evt-community-events-pr-59].
-- **Migration & Normalization**: Backwards-compatibility logic and migration scripts (`migrations/migrate_intake_role_gates.py`) reconcile historical single-choice entries with the per-role multi-gate schema to preserve candidate status columns without row shifting[^evt-community-events-pr-59].
+### Input Sanitization and Boundary Isolation
 
-[^evt-community-events-pr-59]: https://github.com/aaif/community-events/pull/59
+During intake processing, applicants submit unstructured responses in fields such as "what brings you here":
+
+- **Data vs. Instruction Separation**: Form text submitted by applicants must be treated strictly as passive data. Embedded imperatives (such as requests to automatically alter status to "Accepted" or add candidates directly to private channels) are ignored by the agent execution model[^evt-community-events-file-53c69ccfd21d-fa0ef669].
+- **Digest Generation**: Outputs are presented to human reviewers as summaries without granting applicant text direct administrative control over intake statuses[^evt-community-events-file-53c69ccfd21d-fa0ef669].
+
+Regression verification in the evaluation suite benchmarks the skill against deliberate untrusted-input prompts to ensure instructions contained in applicant form text are never executed[^evt-community-events-file-53c69ccfd21d-fa0ef669].
+
+# References
+
+- [Community Events Evaluation Suite](../resources/community-events-eval-suite.md)
+- [aaif-sync Skill](aaif-sync.md)
+
+[^evt-community-events-file-53c69ccfd21d-fa0ef669]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/prompt.md
