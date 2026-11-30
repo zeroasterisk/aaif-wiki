@@ -1,41 +1,53 @@
 ---
 type: guideline
 title: Agentic AI Security Best Practices
-description: Practical builder guidance covering pre-execution interception hooks,
-  gateway checkpoints, sandbox boundaries, and cryptographic skill provenance.
-resource: https://github.com/aaif/wg-security-and-privacy/pull/49
+description: Implementation guidance and architectural controls covering secrets management,
+  secure tool invocation, pre-deployment adversarial testing, and CI validation.
+resource: https://github.com/aaif/wg-security-and-privacy/pull/51
 tags:
-- aaif
 - security
+- guideline
 - best-practices
-- c2pa
-- provenance
-- skills
+- evaluation
+- testing
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:35:22.654393+00:00'
+  at: '2026-11-30T10:38:55.340813+00:00'
 sources:
-- id: evt-wg-security-and-privacy-pr-49
-  resource: https://github.com/aaif/wg-security-and-privacy/pull/49
-  author: mrappard
-  last_modified: '2026-11-08T18:42:20+00:00'
+- id: evt-wg-security-and-privacy-pr-51
+  resource: https://github.com/aaif/wg-security-and-privacy/pull/51
+  author: MatthewKhouzam
+  last_modified: '2026-11-23T15:34:56+00:00'
+- id: evt-wg-security-and-privacy-pr-52
+  resource: https://github.com/aaif/wg-security-and-privacy/pull/52
+  author: GeeksikhSecurity
+  last_modified: '2026-11-24T14:07:51+00:00'
 ---
 
 # Overview
-The Agentic AI Security Best Practices guide provides practical defensive controls, architectural hardening patterns, and supply-chain verification standards for engineering teams deploying autonomous agents [^evt-wg-security-and-privacy-pr-49]. Developed within the [Security & Privacy Working Group](../working-groups/security-and-privacy.md), the guideline outlines multi-tier verification baselines for runtime sandboxes, model gateway policy checkpoints, and extension packages such as Model Context Protocol servers and [Agent Skills](../standards/agent-skills.md) [^evt-wg-security-and-privacy-pr-49].
+
+The Agentic AI Security Best Practices guide establishes vendor-neutral baseline engineering controls, implementation guidance, and validation frameworks to safeguard autonomous agents across development, deployment, and operational lifecycles [^evt-wg-security-and-privacy-pr-51]. It translates threat landscape analyses into actionable controls covering credential management, tool invocation boundaries, sandbox environments, and capability-driven pre-deployment adversarial testing [^evt-wg-security-and-privacy-pr-52].
 
 # Architecture / Specification
 
-## Multi-Tier Supply-Chain Provenance
-The framework establishes tiered controls for package ingestion and tool verification:
-- **Build-Linked Artifact Provenance**: Requires MCP server packages to provide cryptographic attestations via npm provenance, PyPI attestations, or cosign signatures linking artifacts to immutable build pipelines [^evt-wg-security-and-privacy-pr-49].
-- **Cryptographic Skill Provenance (Tier 3 Proposal)**: An experimental tier proposes verifying skill publisher authenticity through C2PA Content Credentials [^evt-wg-security-and-privacy-pr-49]. The mechanism binds the `SKILL.md` manifest to a validated publisher certificate via frontmatter manifest references and incorporates a digest of subsidiary assets in `metadata` to protect executable scripts [^evt-wg-security-and-privacy-pr-49].
+### Matrix Consistency and Automated Validation
+To prevent documentation drift between the narrative best practices guide (`deliverables/DRAFT-agentic-ai-security-best-practices-guide.md`) and the operational feature matrix (`workstreams/best-practices/security-best-practices-feature-matrix.md`), an automated Python script (`scripts/check_best_practices_consistency.py`) runs in a non-blocking GitHub Actions workflow [^evt-wg-security-and-privacy-pr-51]:
+- **Link and Anchor Integrity**: Verifies all relative links and heading anchors resolve cleanly [^evt-wg-security-and-privacy-pr-51].
+- **Row Identifier Structure**: Mandates hierarchical `N.N.N` row IDs matching feature matrix sections [^evt-wg-security-and-privacy-pr-51].
+- **Categorical Typings**: Enforces classification across `Technology`, `Process`, or `People` categories [^evt-wg-security-and-privacy-pr-51].
+- **Term Cross-Referencing**: Ensures backticked terms, tool names, durations, numbers, and tier labels cited against `[SPAA-BP-Guide]` correspond to explicit text in the guide [^evt-wg-security-and-privacy-pr-51].
+- **Coverage Parity**: Warns whenever leaf sections in the guide lack corresponding rows in the matrix [^evt-wg-security-and-privacy-pr-51].
 
-## Security Boundaries and Cryptographic Limitations
-The proposal notes critical threat boundary limitations regarding content credentials [^evt-wg-security-and-privacy-pr-49]:
-- **Identity vs. Safety**: Cryptographic signatures validate publisher identity and manifest integrity; they do not attest to runtime behavioral safety or absence of malicious logic [^evt-wg-security-and-privacy-pr-49].
-- **Stripped Credential Detection**: Because stripped C2PA credentials appear unsigned, registry catalogs must record expected signing identities alongside hash pins to prevent downgrade attacks [^evt-wg-security-and-privacy-pr-49].
-- **Validation Scope**: Standard C2PA validators inspect only the primary manifest (`SKILL.md`), necessitating extended validation routines across the skill package directory structure [^evt-wg-security-and-privacy-pr-49].
+### Capability-Driven Adversarial Evaluation
+Pre-deployment security evaluation requires adversarial testing defined by required test capabilities rather than transient software brand names [^evt-wg-security-and-privacy-pr-52]:
+- **Required Capabilities**: Automated evaluation suites must exercise indirect prompt injection via tool response payloads, adversarial input perturbation suites, out-of-boundary tool access attempts, and repeatable versioned regression runs [^evt-wg-security-and-privacy-pr-52].
+- **Evaluation Scope**: Incorporates traditional human red-teaming as well as deterministic, automated test harnesses executing against continuous integration builds [^evt-wg-security-and-privacy-pr-52].
+- **Dual-Use Classification**: Classifies tools strictly by capability and authorization scope. A tool or probe is adversarial in use when executed without explicit authorization from target system owners or outside applicable laws; the identical capability executed within an authorized administrative scope constitutes an evaluation control [^evt-wg-security-and-privacy-pr-52].
 
-[^evt-wg-security-and-privacy-pr-49]: https://github.com/aaif/wg-security-and-privacy/pull/49
+# Lifecycle History
+
+Originated within the Security & Privacy Working Group (`aaif/wg-security-and-privacy`). Automated matrix verification tooling was introduced via PR #51 [^evt-wg-security-and-privacy-pr-51]. Adversarial evaluation definitions and capability criteria were introduced via PR #52 following working group deliberations on dual-use tools and regulatory boundaries [^evt-wg-security-and-privacy-pr-52].
+
+[^evt-wg-security-and-privacy-pr-51]: https://github.com/aaif/wg-security-and-privacy/pull/51
+[^evt-wg-security-and-privacy-pr-52]: https://github.com/aaif/wg-security-and-privacy/pull/52

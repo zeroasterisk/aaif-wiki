@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-accuracy-and-reliability-file-9eebb9802f5c-9ff82c8b",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-accuracy-and-reliability",
+  "reference_id": "D2-gap-analysis-benchmark-survey/02-purpose-and-audience.md",
+  "title": "02-purpose-and-audience.md",
+  "timestamp": "2026-11-14T19:01:28+05:30",
+  "author": "Jayanti Prajapati",
+  "url": "https://github.com/aaif/wg-accuracy-and-reliability/blob/5d92845ea3e56f680f5bb7522b9fcb2465326c43/D2-gap-analysis-benchmark-survey/02-purpose-and-audience.md",
+  "summary": "docs(d2): start D2 gap analysis folder",
+  "pointers": [
+    {
+      "repo": "wg-accuracy-and-reliability",
+      "commit_sha": "5d92845ea3e56f680f5bb7522b9fcb2465326c43",
+      "path": "D2-gap-analysis-benchmark-survey/02-purpose-and-audience.md",
+      "blob_sha": "9ff82c8b37cafa1ab228d40ae77b099bd509e9a1",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

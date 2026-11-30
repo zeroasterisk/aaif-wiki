@@ -1,36 +1,48 @@
 ---
 type: resource
-title: WG Toolkit
-description: Python utility library providing LFX MCP client interfaces, Zoom transcript
-  download fallbacks, and structured model completion for AAIF working group automation.
-resource: https://github.com/aaif/working-group-chairs/blob/8f87f60854c20fc6acf909767ed9ab6199ed644a/scripts/wg-toolkit/README.md
+title: Working Group Toolkit (wg-toolkit)
+description: Python utility library and CLI providing LFX MCP client interfaces, Zoom
+  transcript retrieval, and automated draft meeting minutes generation.
+resource: https://github.com/aaif/wg-observability-and-traceability/pull/63
 tags:
 - tooling
+- governance
 - lfx
-- mcp
 - automation
-- transcripts
+- meeting-minutes
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:37:17.639051+00:00'
+  at: '2026-11-30T10:22:15.806395+00:00'
 sources:
-- id: evt-working-group-chairs-file-537f2936247b-4efa392f
-  resource: https://github.com/aaif/working-group-chairs/blob/8f87f60854c20fc6acf909767ed9ab6199ed644a/scripts/wg-toolkit/README.md
-  author: Pavan Sudheendra
-  last_modified: '2026-11-18T18:00:48+00:00'
+- id: evt-wg-observability-and-traceability-pr-63
+  resource: https://github.com/aaif/wg-observability-and-traceability/pull/63
+  author: 91pavan
+  last_modified: '2026-10-13T09:37:59+00:00'
 ---
 
 # Overview
-The WG Toolkit is a shared Python package (`wg-toolkit`) maintained in the `aaif/working-group-chairs` repository that provides foundational building blocks for Agentic AI Foundation automation scripts reading LFX meeting platform data [^evt-working-group-chairs-file-537f2936247b-4efa392f]. It provides common infrastructure for scripts that generate meeting minutes, compile status reports, and process committee transcripts across working groups [^evt-working-group-chairs-file-537f2936247b-4efa392f].
+
+The Working Group Toolkit (`wg-toolkit`) is an operational automation library and CLI tool providing standardized utilities for Agentic AI Foundation working groups [^evt-wg-observability-and-traceability-pr-63]. It integrates with the Linux Foundation (LFX) Model Context Protocol (MCP) server, retrieves meeting transcripts, and uses structured model generation to produce draft meeting minutes [^evt-wg-observability-and-traceability-pr-63].
 
 # Architecture / Specification
-The package is organized into four core functional modules:
-- `wg_toolkit.lfx`: Manages LFID OAuth and authentication through an `mcp-remote` bridge or explicit bearer token, dynamic tool discovery by name suffix, and automated pagination via `collect_pages` [^evt-working-group-chairs-file-537f2936247b-4efa392f]. Environment token isolation withholds credentials such as `LFX_MCP_TOKEN` and `OPENAI_API_KEY` from helper child processes [^evt-working-group-chairs-file-537f2936247b-4efa392f].
-- `wg_toolkit.transcripts`: Handles WebVTT and plain-text cue parsing, implementing `TranscriptDownloader` to pull Zoom VTT files directly or fall back to a headless Playwright automation flow via the Zoom recording player [^evt-working-group-chairs-file-537f2936247b-4efa392f].
-- `wg_toolkit.llm`: Exposes `StructuredModelClient` and `ModelConfig` executing strict JSON Schema completions against OpenAI-compatible Chat Completions endpoints, evaluating refusal, transport failures, and token truncation [^evt-working-group-chairs-file-537f2936247b-4efa392f].
-- `wg_toolkit.common`: Standardizes date and HTTPS URL validation, file output collision protection with owner-only permissions, and credential-safe error messages [^evt-working-group-chairs-file-537f2936247b-4efa392f].
 
-The toolkit is designed to be declared as an editable path dependency in downstream automation scripts, including [skills/aaif-wg-meeting-notes](../skills/aaif-wg-meeting-notes.md) and [skills/aaif-wg-monthly-report](../skills/aaif-wg-monthly-report.md) [^evt-working-group-chairs-file-537f2936247b-4efa392f].
+### Operational Capabilities
 
-[^evt-working-group-chairs-file-537f2936247b-4efa392f]: https://github.com/aaif/working-group-chairs/blob/8f87f60854c20fc6acf909767ed9ab6199ed644a/scripts/wg-toolkit/README.md
+- **LFX MCP Client**: Provides authenticated access to Linux Foundation committee meeting records, summaries, and action item logs [^evt-wg-observability-and-traceability-pr-63].
+- **Transcript Retrieval**: Ingests and parses meeting transcripts from remote meeting platforms with fallback processing for incomplete recordings [^evt-wg-observability-and-traceability-pr-63].
+- **Date-Driven Minutes Generator**: Combines LFX summaries and meeting transcripts to draft structured minutes containing decisions, action items, ownership, and evidence citations [^evt-wg-observability-and-traceability-pr-63].
+- **Multi-WG Configuration**: Supports modular configuration of project, committee, and meeting identifiers across different AAIF working groups [^evt-wg-observability-and-traceability-pr-63].
+- **Human-in-the-Loop Constraint**: Minutes generated by the tool require explicit human review and validation prior to publication in working group repositories [^evt-wg-observability-and-traceability-pr-63].
+
+# Lifecycle History
+
+- Introduced via `wg-observability-and-traceability` PR #63 as a date-driven minutes generator with planned migration to the shared `working-groups-chair` tooling repository [^evt-wg-observability-and-traceability-pr-63].
+
+# References
+
+- [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md)
+- [Working Group Reporting Template](../guidelines/working-group-reporting-template.md)
+- [Taxonomy Landscape Meeting Notes](../guidelines/taxonomy-landscape-meeting-notes.md)
+
+[^evt-wg-observability-and-traceability-pr-63]: https://github.com/aaif/wg-observability-and-traceability/pull/63

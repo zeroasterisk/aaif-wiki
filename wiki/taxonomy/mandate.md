@@ -1,32 +1,38 @@
 ---
 type: taxonomy
 title: Mandate
-description: Agentic Commerce taxonomy term defining an explicit authorization and
-  parameter boundary granted by a principal permitting an agent to initiate transactions.
-resource: https://github.com/aaif/ws-taxonomy-landscape/pull/77
+description: Explicit authorization granting an agent bounded authority to act, distinguishing
+  technical execution scopes from legal civil-law agency contracts.
+resource: https://github.com/aaif/wg-identity-and-trust/issues/10
 tags:
 - taxonomy
+- identity
 - commerce
-- authorization
+- delegation
 - governance
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:23:39.129324+00:00'
+  at: '2026-11-30T10:05:13.056317+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-pr-77
-  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/77
-  author: galesky-a
-  last_modified: '2026-10-12T03:07:32+00:00'
+- id: evt-wg-identity-and-trust-issue-10
+  resource: https://github.com/aaif/wg-identity-and-trust/issues/10
+  author: smcd
+  last_modified: '2026-09-23T23:55:33+00:00'
 ---
 
 # Overview
-A **mandate** in the Agentic Commerce taxonomy is an explicit authorization granted by a [principal](../taxonomy/principal.md) that establishes the valid constraints, financial thresholds, and operational scope under which an agent may initiate or mediate commercial transactions [^evt-ws-taxonomy-landscape-pr-77].
+In agentic architectures and commerce protocols, a mandate defines an explicit authorization and parameter boundary granted by a principal or user to an autonomous agent to execute specific transactions or operational tasks on their behalf. Within technical protocols such as Agent Payment Protocol (AP2), mandates specify execution scopes, spending ceilings, permitted counterparties, and operational lifetimes.
+
+However, cross-disciplinary reviews in the Identity and Trust Working Group emphasize that the engineering usage of the term diverges from established statutory and civil-law definitions[^evt-wg-identity-and-trust-issue-10]. In legal contexts, a mandate signifies a binding contract of agency or, within frameworks like the European Digital Identity (EUDI) architecture, a power-of-representation attestation rather than a purely technical parameter object.
 
 # Architecture / Specification
-Within agentic commerce workflows, mandates define the legal and runtime permissions for transaction execution [^evt-ws-taxonomy-landscape-pr-77]:
-- **Pre-authorized Execution**: Serves as the policy boundary allowing [agent-initiated transactions](../taxonomy/agent-initiated-transaction.md) and [delegated payments](../taxonomy/delegated-payment.md) to proceed autonomously without per-action synchronous approval, provided operational parameters remain within declared constraints [^evt-ws-taxonomy-landscape-pr-77].
-- **Constraint Boundaries**: Encapsulates specific financial ceilings, frequency limits, counterparty conditions, and validity timeframes established during [agentic checkout](../taxonomy/agentic-checkout.md) or onboarding.
-- **Lifecycle and Revocation**: Subject to revocation, renewal, and attestation by the authorizing principal or governing institution under [Agentic Commerce Working Group](../working-groups/agentic-commerce.md) frameworks.
+Technical and legal models approach mandates with distinct operational assumptions:
 
-[^evt-ws-taxonomy-landscape-pr-77]: https://github.com/aaif/ws-taxonomy-landscape/pull/77
+- **Technical Execution Mandate**: In systems such as [Agentic Commerce](../working-groups/agentic-commerce.md), a mandate serves as an authorization payload containing verifiable constraints, cryptographic bindings to user session credentials, and explicit transaction limits[^evt-wg-identity-and-trust-issue-10].
+- **Legal and Civil-Law Agency**: Under civil-law jurisdictions, a mandate represents the formal contract establishing a principal-agent relationship, conferring legal liability, fiduciary obligations, and formal representation rights[^evt-wg-identity-and-trust-issue-10].
+- **EUDI Power-of-Representation**: Under the amended eIDAS framework (Regulation 2024/1183), representation powers require qualified or non-qualified electronic attestations of attributes issued by recognized authorities, establishing identity proofing that exceeds typical API-level delegation tokens[^evt-wg-identity-and-trust-issue-10].
+
+Clear boundary definitions prevent conflating technical delegation parameters with statutory authority, ensuring implementers explicitly designate whether an artifact constitutes an operational execution policy, a digital representation attestation, or a legal agency instrument.
+
+[^evt-wg-identity-and-trust-issue-10]: https://github.com/aaif/wg-identity-and-trust/issues/10

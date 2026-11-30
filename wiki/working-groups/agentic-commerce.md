@@ -1,47 +1,41 @@
 ---
 type: working-group
 title: Agentic Commerce Working Group
-description: Technical working group establishing vendor-neutral capability maps,
-  protocol alignments, buyer capacity verification, and dispute standards for autonomous
-  commercial transactions.
-resource: https://github.com/aaif/wg-agentic-commerce/issues/8
+description: Technical working group defining protocol-neutral interfaces, capability
+  models, payment delivery rails, and dispute evidence for autonomous commercial transactions.
+resource: https://github.com/aaif/wg-agentic-commerce/blob/ee7be8500b8aefa949f0b8f6d1606f2a1d5e0809/reporting/2026-08-report.md
 tags:
-- working-group
 - commerce
+- working-group
 - payments
-- identity
-- governance
+- disputes
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:21:46.728232+00:00'
+  at: '2026-11-30T09:52:22.989076+00:00'
 sources:
-- id: evt-wg-agentic-commerce-issue-8
-  resource: https://github.com/aaif/wg-agentic-commerce/issues/8
-  author: smcd
-  last_modified: '2026-10-09T22:35:12+00:00'
+- id: evt-wg-agentic-commerce-file-922f59c26329-125f7307
+  resource: https://github.com/aaif/wg-agentic-commerce/blob/ee7be8500b8aefa949f0b8f6d1606f2a1d5e0809/reporting/2026-08-report.md
+  author: Ilya Grigorik
+  last_modified: '2026-09-01T19:33:08-07:00'
+- id: evt-ws-taxonomy-landscape-issue-14
+  resource: https://github.com/aaif/ws-taxonomy-landscape/issues/14
+  author: malbasic
+  last_modified: '2026-09-02T21:33:31+00:00'
 ---
 
 # Overview
+The Agentic Commerce Working Group is an AAIF technical body chartered to define protocol-neutral architectural interfaces, payment models, and trust signal propagation standards for autonomous AI transactions [^evt-wg-agentic-commerce-file-922f59c26329-125f7307]. Co-chaired by representatives from Shopify and OpenAI, the group addresses end-to-end transaction flows where agents execute purchases on behalf of principals [^evt-wg-agentic-commerce-file-922f59c26329-125f7307].
 
-The Agentic Commerce Working Group standardizes protocols, capability maps, and transaction lifecycle models for autonomous and semi-autonomous commercial interactions. Its scope spans identity delegation, checkout flows, payment settlement interfaces, and dispute arbitration across agent-to-merchant and agent-to-agent transactions.
-
-Workstreams include the comparative evaluation of emerging commerce specifications against legal frameworks governing principal capacity and statutory data retention [^evt-wg-agentic-commerce-issue-8].
-
-# Architecture / Specification
-
-### Capability Mapping and Protocol Evaluation
-
-The working group benchmarks emerging commerce protocols against enterprise and regulatory requirements, prioritizing two missing protocol dimensions [^evt-wg-agentic-commerce-issue-8]:
-
-1. **Buyer Legal Capacity and Age**: Commercial protocols currently lack standardized attributes asserting principal capacity or minor status. Because delegation from minors may be legally void or voidable, and age-restricted goods require legal verification of the [Principal](../taxonomy/principal.md) rather than the autonomous agent, protocol identity layers must explicitly support verifiable capacity attestations [^evt-wg-agentic-commerce-issue-8].
-2. **Layered Record Retention Matrix**: Autonomous transactions distribute recordkeeping across new intermediary entities. The group is drafting a multi-layered retention model encompassing:
-   - *AI Governance Layer*: Mandated six-month log retention for high-risk deployments under Article 19 and Article 26(6) of the EU AI Act [^evt-wg-agentic-commerce-issue-8].
-   - *Personal Data Layer*: Data protection storage limitations defining statutory retention ceilings [^evt-wg-agentic-commerce-issue-8].
-   - *Financial Compliance Layer*: Anti-money laundering and electronic funds transfer preservation periods (e.g., five years under the US Bank Secrecy Act and EU AMLD, and two years under Regulation E) [^evt-wg-agentic-commerce-issue-8].
+# Focus Areas and Workstreams
+The working group pursues several core technical streams:
+- **Capability Map**: A unified taxonomy and architectural reference decomposing payment scheme, network, asset, and mechanism layers, supporting cart checkouts and context micropayments [^evt-wg-agentic-commerce-file-922f59c26329-125f7307].
+- **Payment Rail Integrations**: Technical integration of payment protocols including x402, Order Network eXchange (OnX), and Machine Payment Protocol (MPP) across HTTP, MCP, and A2A transports [^evt-wg-agentic-commerce-file-922f59c26329-125f7307].
+- **Dispute and Evidence Reconstruction**: Protocols for post-transaction accountability when cardholders are absent, establishing standards for verifiable-intent records, Know Your Agent (KYA) provenance, and merchant policy consent surfaces [^evt-wg-agentic-commerce-file-922f59c26329-125f7307].
+- **Taxonomy Harmonization**: Contributing candidate terms and disambiguators in coordination with the [Taxonomy and Landscape Working Group](../working-groups/taxonomy-and-landscape.md) [^evt-ws-taxonomy-landscape-issue-14].
 
 # Lifecycle History
+In August 2026, the working group conducted deep dives on x402 payment rail delivery and post-transaction dispute evidence [^evt-wg-agentic-commerce-file-922f59c26329-125f7307]. Terminology submissions to the Foundation taxonomy were also queued [^evt-ws-taxonomy-landscape-issue-14].
 
-- Issue #8 opened discussion on protocol capability scorecards, highlighting gaps in capacity verification and cross-jurisdictional transaction log retention duties [^evt-wg-agentic-commerce-issue-8].
-
-[^evt-wg-agentic-commerce-issue-8]: https://github.com/aaif/wg-agentic-commerce/issues/8
+[^evt-wg-agentic-commerce-file-922f59c26329-125f7307]: https://github.com/aaif/wg-agentic-commerce/blob/ee7be8500b8aefa949f0b8f6d1606f2a1d5e0809/reporting/2026-08-report.md
+[^evt-ws-taxonomy-landscape-issue-14]: https://github.com/aaif/ws-taxonomy-landscape/issues/14

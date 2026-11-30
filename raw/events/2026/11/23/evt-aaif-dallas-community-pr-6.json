@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-aaif-dallas-community-pr-6",
+  "source_type": "pull_request",
+  "lifecycle": "closed",
+  "repository": "aaif/aaif-dallas-community",
+  "reference_id": "PR#6",
+  "title": "Sponsors information and the site navigation with Agenda was updated",
+  "timestamp": "2026-11-23T12:23:18Z",
+  "author": "npgovintarajan",
+  "url": "https://github.com/aaif/aaif-dallas-community/pull/6",
+  "summary": "corrected the verbiage in the sponsors page to complete the form",
+  "pointers": [],
+  "inline_text": "corrected the verbiage in the sponsors page to complete the form",
+  "labels": []
+}

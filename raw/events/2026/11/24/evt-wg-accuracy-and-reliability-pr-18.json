@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-accuracy-and-reliability-pr-18",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-accuracy-and-reliability",
+  "reference_id": "PR#18",
+  "title": "D2: durable-execution card (Q-PRD-01)",
+  "timestamp": "2026-11-24T16:26:24Z",
+  "author": "jordanauge",
+  "url": "https://github.com/aaif/wg-accuracy-and-reliability/pull/18",
+  "summary": "Adds the question card for durable execution, using the card format from #16. One commit, independent of #17 (they touch different parts of the README).\n\n**What it covers**\n- What durable execution is, in plain terms, for long-running agent runs that can be interrupted (crash, lo...",
+  "pointers": [],
+  "inline_text": "Adds the question card for durable execution, using the card format from #16. One commit, independent of #17 (they touch different parts of the README).\n\n**What it covers**\n- What durable execution is, in plain terms, for long-running agent runs that can be interrupted (crash, lost machine, deployment, scale-down, timeout). Kubernetes is one example of a platform that interrupts workers, not the subject.\n- Why it matters for accuracy and reliability: recoverability, repeated side effects, silently lost runs.\n- Landscape: relevant entries of the AAIF landscape first, then engines, agent frameworks, platform, standards and evaluation tooling. Each claim carries a numbered reference, and the card says which statements are documentation-based hypotheses.\n- A monitoring section: the questions to answer and the signals that answer them.\n- Five gaps: no comprehensive vendor-agnostic overview, no standard interface, in-flight steps re-run, overlap with platform and scaling behaviour, no standard run-survival measures.\n- Requirements and five checks. None has been run yet.\n\nThis is a first, deliberately non-exhaustive pass, kept open for further contributions. Source pages were read on 2026-11-12. Corrections, second reviewers on the \"does not do X\" statements, and additional components are welcome.\n\nThe preview for this PR will appear once #17 is merged and this branch is rebased on `main`.",
+  "labels": []
+}

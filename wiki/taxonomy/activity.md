@@ -2,8 +2,8 @@
 type: taxonomy
 title: Activity
 description: A single, bounded task with defined inputs and outputs that can be tracked
-  to completion within an agent workflow.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md
+  to completion within a workflow.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/taxonomy/terms.md
 tags:
 - taxonomy
 - workflows
@@ -11,28 +11,27 @@ tags:
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:09:51.859299+00:00'
+  at: '2026-11-30T09:50:59.525848+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md
-  author: Yaron Schneider
-  last_modified: '2026-09-27T17:45:13-07:00'
-- id: evt-wg-workflows-and-process-integration-pr-38
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/38
-  author: yaron2
-  last_modified: '2026-09-28T00:45:18+00:00'
+- id: evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/taxonomy/terms.md
+  author: Mario Zagar
+  last_modified: '2026-08-28T22:43:08-04:00'
+- id: evt-wg-workflows-and-process-integration-pr-31
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/31
+  author: mzagar
+  last_modified: '2026-08-29T02:43:08+00:00'
 ---
 
 # Overview
-An activity is a single, bounded task with defined inputs and outputs that can be tracked to completion.[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7] Within the [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md) vocabulary, an activity represents the fundamental atomic unit of agent execution, serving as the building block from which larger agentic workflows are composed.[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]
+An Activity is a single, bounded task with defined inputs and outputs that can be tracked to completion within an agentic workflow.[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f] Standardized by the [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md), Activity serves as an autonomous primitive replacing previously fragmented terms such as 'Workflow Step' or 'Workflow Task'.[^evt-wg-workflows-and-process-integration-pr-31]
 
 # Architecture / Specification
-In the AAIF workflow taxonomy, activity was explicitly selected over alternative terms such as "step" or "workflow step" to prevent circular semantic definitions:[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]
-- **Decoupled Definition:** The term is defined independently without circular references to a containing workflow structure.[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]
-- **Compositional Hierarchy:** A workflow is subsequently modeled as an orchestration or composition of one or more activities.[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]
-- **Scope Boundaries:** Gate, check, and evaluation semantics are explicitly scoped out of the activity primitive, remaining under the custody of security, observability, and accuracy working groups.[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]
+Activities provide foundational modularity across workflow systems:[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f]
 
-# Lifecycle History
-Adopted as part of the Phase One Core Terms draft by WG Workflows & Process Integration and formally voted through at the August 2026 plenary meeting, making it part of the first official deliverable shipped across the Agentic AI Foundation.[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]
+- **Bounded Scope**: Each activity enforces clear input contracts, bounded execution semantics, and observable outputs, ensuring its lifecycle and telemetry can be traced independently.[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f]
+- **Workflow Relationship**: A workflow is composed of one or more activities, their control flow dependencies, and runtime data exchanges to achieve a broader objective.[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f]
+- **Non-Circular Primitives**: Defining Activity independently of Workflow avoids circular dependency definitions between the unit of work and the orchestration mechanism.[^evt-wg-workflows-and-process-integration-pr-31]
 
-[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md
+[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/taxonomy/terms.md
+[^evt-wg-workflows-and-process-integration-pr-31]: https://github.com/aaif/wg-workflows-and-process-integration/pull/31

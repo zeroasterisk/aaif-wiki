@@ -2,48 +2,43 @@
 type: pattern
 title: Approval Checkpoint
 description: Runtime governance pattern binding human or policy approval records to
-  exact execution payloads and tracking decision, execution, and confirmed effect
-  as separate audit records.
-resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-approval_checkpoint_pattern.md
+  exact execution payloads and enforcing clock, digest, and failure semantics.
+resource: https://github.com/aaif/wg-security-and-privacy/pull/44
 tags:
+- pattern
+- governance
 - security
-- runtime-governance
 - authorization
-- auditability
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-16T10:21:56.668978+00:00'
+  at: '2026-11-30T10:27:04.926545+00:00'
 sources:
-- id: evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-approval_checkpoint_pattern.md
-  author: sagardashora
-  last_modified: '2026-09-30T10:16:03-04:00'
-- id: evt-wg-security-and-privacy-pr-26
-  resource: https://github.com/aaif/wg-security-and-privacy/pull/26
-  author: sagardashora
-  last_modified: '2026-09-30T14:16:03+00:00'
+- id: evt-wg-security-and-privacy-pr-44
+  resource: https://github.com/aaif/wg-security-and-privacy/pull/44
+  author: awfrazer
+  last_modified: '2026-10-28T19:18:34+00:00'
+- id: evt-wg-security-and-privacy-pr-45
+  resource: https://github.com/aaif/wg-security-and-privacy/pull/45
+  author: awfrazer
+  last_modified: '2026-10-29T19:54:21+00:00'
 ---
 
 # Overview
-The Approval Checkpoint pattern binds an authorized human or policy decision to the exact action payload that executes, enforcing strict validity windows and maintaining three structurally decoupled audit records: decision, execution attempt, and confirmed effect.[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5] Maintained under the [Security and Privacy Working Group](../working-groups/security-and-privacy.md) design patterns catalog, the pattern mitigates failure modes where approval flags are reused after expiration, applied to modified parameters, or conflated with confirmed downstream execution.[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5][^evt-wg-security-and-privacy-pr-26]
+
+The Approval Checkpoint pattern binds authorization decisions—whether issued by human operators or automated policy evaluation services—directly to an immutable, cryptographically verifiable execution payload before execution proceeds.[^evt-wg-security-and-privacy-pr-44] It acts as a synchronous runtime enforcement barrier that verifies decision validity, signature authenticity, and scope limits against the specific tool call or system action about to execute.
 
 # Architecture / Specification
-The pattern formalizes enforcement semantics across three distinct lifecycle phases:
 
-1. **Binding Approval to Action**: An approval record explicitly binds the action or tool identifier, target resource, arguments (either directly or as a cryptographic digest over a named canonical serialization), constraints, approver identity, validity interval, and usage limits.[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5] For sensitive payloads, digests preserve data minimization. Where dynamic variance is legitimate (such as timestamps), allowed variance fields must be explicitly enumerated.[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]
-2. **Execution-Point Verification**: Verification occurs strictly at the enforcement point where the action is executed. The enforcement point independently recomputes bound fields and digests directly from the candidate payload, ignoring self-reported claims from the agent.[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5] Validity intervals are verified against the enforcement point's clock with defined skew tolerance. If an approval record fails integrity verification, it is flagged as an integrity failure rather than a mismatch; if unavailable, execution is denied.[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]
-3. **Tripartite Record Decoupling**: Systems must record decision, execution, and effect as separate, correlated entities:
-   - **Decision Record**: Captures the approval authority, validity window, and bound action digest.[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]
-   - **Execution Record**: Tracks the execution attempt using an execution identifier assigned by the enforcement point, against which usage quotas are charged.[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]
-   - **Effect Record**: Documents the confirmation returned by the downstream target service, correlated by a service-scoped receipt identifier. Absence of confirmation designates an unconfirmed effect, not non-occurrence.[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]
+An Approval Checkpoint operates at the runtime policy enforcement point (PEP), intercepting outgoing actions and validating them against an external Policy Decision Point (PDP) or signed approval token:[^evt-wg-security-and-privacy-pr-44]
+
+- **Payload and Digest Verification**: In baseline catalog patterns, the enforcement point recomputes action digests from incoming requests to ensure content integrity; under argument minimization profiles such as [Control Surfaces for Agentic Harnesses](../standards/control-surfaces-for-agentic-harnesses.md), PDP evaluation compares client-asserted digests against pre-approved tokens.[^evt-wg-security-and-privacy-pr-44]
+- **Temporal Validity**: Enforcement points evaluate authorization expiration windows against trusted clocks, accounting for clock skew tolerance parameters or adhering to strict server timestamp matching.[^evt-wg-security-and-privacy-pr-44]
+- **Outcome Handling**: Evaluation categorizes results into approval matches, non-matches, integrity mismatches, and infrastructure unavailability; profile implementations often map integrity failures and PDP timeouts into deterministic `fail_closed_deny` states.[^evt-wg-security-and-privacy-pr-44]
 
 # Lifecycle History
-Candidate specification drafted by the Security and Privacy Working Group within the [Security and Privacy Design Patterns Catalog](../resources/security-and-privacy-design-patterns-catalog.md) as pattern category Runtime Governance (SP-XXX).[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5][^evt-wg-security-and-privacy-pr-26] Intersects with the [Kill Switch](kill-switch.md) pattern when cooling-off queues hold high-risk actions pending release.[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]
 
-# References
-- Catalog Draft: `workstreams/design-patterns/DRAFT-approval_checkpoint_pattern.md`[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]
-- Implementation Guidance: [Agentic AI Security Best Practices](../guidelines/agentic-ai-security-best-practices.md)[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]
+- **2026**: Formally integrated into the Security and Privacy design patterns catalog, with active reconciliation against harness control surface profiles regarding digest minimization and failure-mode taxonomies.[^evt-wg-security-and-privacy-pr-44] [^evt-wg-security-and-privacy-pr-45]
 
-[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-approval_checkpoint_pattern.md
-[^evt-wg-security-and-privacy-pr-26]: https://github.com/aaif/wg-security-and-privacy/pull/26
+[^evt-wg-security-and-privacy-pr-44]: https://github.com/aaif/wg-security-and-privacy/pull/44
+[^evt-wg-security-and-privacy-pr-45]: https://github.com/aaif/wg-security-and-privacy/pull/45

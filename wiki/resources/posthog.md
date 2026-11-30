@@ -2,44 +2,42 @@
 type: resource
 title: PostHog Agent Analytics Reference Architecture
 description: Product analytics telemetry sink and ingestion architecture capturing
-  behavioral agent events, session properties, and cross-border data transfer boundaries.
-resource: https://github.com/aaif/wg-observability-and-traceability/issues/55
+  behavioral agent events, session starts, and usage metrics with client-side sanitization.
+resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-POSTHOG.md
 tags:
 - observability
 - analytics
+- telemetry-sink
 - privacy
-- gdpr
-- telemetry
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:07:52.630853+00:00'
+  at: '2026-11-30T09:48:37.455445+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-issue-55
-  resource: https://github.com/aaif/wg-observability-and-traceability/issues/55
-  author: smcd
-  last_modified: '2026-09-24T01:59:02+00:00'
+- id: evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75
+  resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-POSTHOG.md
+  author: Matthew Khouzam
+  last_modified: '2026-08-19T20:04:48+01:00'
 ---
 
 # Overview
 
-The PostHog reference architecture documents telemetry collection, behavioral product analytics, and session inspection pipelines for agentic software deployments.
-
-While PostHog provides deep user-journey tracking and client-side event ingestion, deployment within enterprise agent workflows requires strict alignment with data protection jurisdictions regarding pseudonymous identifiers and cross-border telemetry routing [^evt-wg-observability-and-traceability-issue-55].
+PostHog functions as an agent telemetry backend and product analytics sink, capturing user adoption, session engagement, and behavioral lifecycle events from agent runtimes [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75]. In architectures such as the Goose agent framework, PostHog provides non-invasive behavioral telemetry via a direct Capture API without requiring heavy proprietary SDKs [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
 
 # Architecture / Specification
 
-## Identifier Tracking and Jurisdictional Classification
+### Ingestion Pipeline
+- **Agent Runtime Integration**: Runtimes like Goose embed a dedicated telemetry module (`posthog.rs`) that tracks persistent anonymous UUID installation tokens, builds events (`session_start`, `error`, `onboarding_*`), and strips PII [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
+- **Client-Side Sanitization**: Regex sanitizers redact absolute file paths, API keys, tokens, emails, and identifiers before network transmission [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
+- **Payload Structure**: Events are submitted over HTTPS POST to `/capture/` containing `api_key`, `event`, `distinct_id`, contextual properties, and timestamps [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
+- **Backend Pipeline**: Ingests through Kafka into ClickHouse event tables and maps distinct IDs to behavioral person profiles [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
 
-Telemetry architectures tracking longitudinal agent or user activity often assign random UUID identifiers (e.g., `installation_id`) to track lifecycle journeys without directly collecting plain-text names or emails [^evt-wg-observability-and-traceability-issue-55]:
+### Operational Characteristics
+- **Decoupled Architecture**: Telemetry runs as fire-and-forget HTTP POST requests, minimizing agent runtime disruption [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
+- **Deployment Options**: Supports multi-tenant cloud endpoints (`us.i.posthog.com`, `eu.i.posthog.com`) or self-hosted instances [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
 
-- **Pseudonymity vs. Anonymity**: Under EU GDPR and UK GDPR (Recitals 26 and 30), a persistent identifier used to single out an installation or session across time is classified as pseudonymous personal data, not anonymous data [^evt-wg-observability-and-traceability-issue-55].
-- **Cross-Border Transfers**: Hardcoded ingestion endpoints directed toward US infrastructure (e.g., `us.i.posthog.com`) trigger international data transfer regulations when collecting telemetry from EU or UK deployments [^evt-wg-observability-and-traceability-issue-55].
-- **Jurisdiction-Aware Governance**: Rather than relying solely on pattern-matching regex filters for PII, observability templates must incorporate explicit data classification fields (personal data, personal information, PII, none) evaluated against the deployer's regulatory regime [^evt-wg-observability-and-traceability-issue-55].
+# Lifecycle History
 
-# References
+- Evaluated by the Observability and Traceability Working Group in reference architecture `AAIF-REF-ARCH-POSTHOG.md` [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
 
-- Cross-Boundary Observability Model: [./cross-boundary-observability-model.md](./cross-boundary-observability-model.md)
-- Agentic AI Security Best Practices: [../guidelines/agentic-ai-security-best-practices.md](../guidelines/agentic-ai-security-best-practices.md)
-
-[^evt-wg-observability-and-traceability-issue-55]: https://github.com/aaif/wg-observability-and-traceability/issues/55
+[^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75]: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-POSTHOG.md

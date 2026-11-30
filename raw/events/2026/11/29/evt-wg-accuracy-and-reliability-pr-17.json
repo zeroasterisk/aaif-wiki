@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-accuracy-and-reliability-pr-17",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-accuracy-and-reliability",
+  "reference_id": "PR#17",
+  "title": "D2: objectives, methodology, benchmark framing and preview build",
+  "timestamp": "2026-11-29T16:25:18Z",
+  "author": "jordanauge",
+  "url": "https://github.com/aaif/wg-accuracy-and-reliability/pull/17",
+  "summary": "Follow-up to #16. Two commits.\n\n**Content (D2 folder)**\n- `02` Purpose: a \"Charter objectives\" list. D2 assembles the (mainly open-source) landscape that enterprises build on, identifies underserved accuracy and reliability dimensions, prioritizes them for enterprise deployment, ...",
+  "pointers": [],
+  "inline_text": "Follow-up to #16. Two commits.\n\n**Content (D2 folder)**\n- `02` Purpose: a \"Charter objectives\" list. D2 assembles the (mainly open-source) landscape that enterprises build on, identifies underserved accuracy and reliability dimensions, prioritizes them for enterprise deployment, and informs D4. Benchmarks are one lens, not the whole survey.\n- `00` Methodology (new): what a subject is and when it belongs in D2, the lifecycle each subject is placed on, a four-step method (ask, map, name the gaps, hands on), evidence rules, and how the document stays alive through one subject per PR.\n- `03` Scope: a Focus section. Few elements across the landscape: resilience by design, resilience after the fact through telemetry, and monitoring, with a table of what to monitor per aspect.\n- `07` Benchmark coverage: evaluation dimensions table and why benchmark results do not transfer to enterprise decisions, condensed from the running notes.\n- `06`, `08`: a column on each table mapping the five stages and eight gap categories to the alternative seven-step and six-type vocabularies, and `discontinuous` added to the open question in `08`.\n- README: methodology row, and a sentence stating that D2 is a living document extended by the community.\n\n**Preview build (CI)**\n- `scripts/site/build.sh` builds `_site/`: an index of all deliverables and one folder per deliverable (web pages, single page, PDF). Registry-based, so adding a deliverable is one line.\n- `site-pages.yml` publishes to the gh-pages root on push to `main`, keeping `pr-preview/`. `site-pr-preview.yml` publishes HTML and PDF under `pr-preview/pr-<number>/`.\n- Requires Pages to deploy from the `gh-pages` branch. The workflows have not run yet, so the first run may need adjustments.\n- The D1 PR (#8) has its own Pages workflow and `docs/` output. Before both merge, D1 should be added to this builder and its separate deploy dropped, otherwise each deploy will wipe the other's folder.\n\nReview welcome on the objectives wording and on the methodology, which is a proposal for discussion.",
+  "labels": []
+}

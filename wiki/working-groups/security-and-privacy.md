@@ -1,47 +1,37 @@
 ---
 type: working-group
 title: Security and Privacy Working Group
-description: Technical working group establishing open threat models, defensive architecture
-  patterns, builder best practices, and runtime security standards for agentic systems.
-resource: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/README.md
+description: AAIF technical working group establishing shared threat models, security
+  design patterns, privacy controls, and harness boundary profiles.
+resource: https://github.com/aaif/wg-security-and-privacy/pull/54
 tags:
 - security
 - privacy
+- threat-modeling
 - governance
-- working-group
+- best-practices
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:37:17.639051+00:00'
+  at: '2026-11-30T10:40:39.255608+00:00'
 sources:
-- id: evt-wg-security-and-privacy-file-d7a6875f36a3-8b0afa11
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/README.md
-  author: Alex Frazer
-  last_modified: '2026-11-16T11:50:26-05:00'
-- id: evt-wg-security-and-privacy-file-e3f78aaae09b-1f9fb425
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/2026-10-13.md
-  author: Alex Frazer
-  last_modified: '2026-11-16T11:50:26-05:00'
-- id: evt-wg-security-and-privacy-file-faf61688d774-40179adf
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/2026-10-27.md
-  author: Alex Frazer
-  last_modified: '2026-11-16T11:50:26-05:00'
+- id: evt-wg-security-and-privacy-pr-54
+  resource: https://github.com/aaif/wg-security-and-privacy/pull/54
+  author: awfrazer
+  last_modified: '2026-11-30T04:20:56+00:00'
 ---
 
 # Overview
-The Security and Privacy Working Group is a charter-approved AAIF body focused on establishing vendor-neutral threat modeling methodologies, defensive design patterns, security guidelines, and runtime containment specifications for agentic artificial intelligence [^evt-wg-security-and-privacy-file-d7a6875f36a3-8b0afa11]. The group coordinates cross-cutting security reviews with other working groups and aligns vocabulary with the Foundation's taxonomy workstream [^evt-wg-security-and-privacy-file-d7a6875f36a3-8b0afa11][^evt-wg-security-and-privacy-file-e3f78aaae09b-1f9fb425].
+The Security and Privacy Working Group is an AAIF technical body developing shared threat models, runtime security patterns, and privacy boundary controls across agentic systems and tool execution surfaces [^evt-wg-security-and-privacy-pr-54].
 
 # Architecture / Specification
-The working group drives five primary workstreams and deliverables:
-- **Threat Modeling**: Completed the [Agentic AI Threat Modeling Gap Analysis](../resources/agentic-ai-threat-modeling-gap-analysis-and-framework-design.md) assessing traditional frameworks against non-deterministic systems, and conducts active modeling incorporating MITRE ATLAS and OWASP standards [^evt-wg-security-and-privacy-file-e3f78aaae09b-1f9fb425].
-- **Design Patterns Catalog**: Authors repeatable defensive patterns in the [Security and Privacy Design Patterns Catalog](../resources/security-and-privacy-design-patterns-catalog.md), including [Approval Checkpoints](../patterns/approval-checkpoint.md), [Attested Isolated Runtime](../patterns/attested-isolated-runtime.md), and [Kill Switches](../patterns/kill-switch.md) [^evt-wg-security-and-privacy-file-e3f78aaae09b-1f9fb425].
-- **Security Best Practices Guide**: Publishes the [Agentic AI Security Best Practices](../guidelines/agentic-ai-security-best-practices.md) guide, open to external contributions and covering pre-execution hooks, gateway mediation, and sandboxing [^evt-wg-security-and-privacy-file-e3f78aaae09b-1f9fb425].
-- **Cross-WG Review Checklist**: Operates the [Cross-WG Security Review Checklist](../guidelines/cross-wg-security-review-checklist.md) with delegates across Commerce, Observability, and Governance workstreams [^evt-wg-security-and-privacy-file-e3f78aaae09b-1f9fb425][^evt-wg-security-and-privacy-file-faf61688d774-40179adf].
-- **Attestation & Verification Collaboration**: Coordinates with the [Identity and Trust](../working-groups/identity-and-trust.md) and [Observability and Traceability](../working-groups/observability-and-traceability.md) groups on Merkle tree execution traces and an experimental 90-day attestation pilot [^evt-wg-security-and-privacy-file-faf61688d774-40179adf].
+The working group maintains key architectural deliverables and governance reviews:
+- **Agentic AI Security Best Practices Guide**: Living baseline documenting secret isolation, tool boundary defenses, and automated feature matrix consistency validations [^evt-wg-security-and-privacy-pr-54].
+- **Threat Modeling Gap Analysis**: Analytical framework evaluating existing AI risk paradigms against agent-specific execution vectors and supply chain vulnerabilities [^evt-wg-security-and-privacy-pr-54].
+- **Control Surfaces Profile**: Specifications defining Policy Decision Point (PDP) and Policy Enforcement Point (PEP) integrations for harnesses, coordinating with [Control Surfaces for Agentic Harnesses](../standards/control-surfaces-for-agentic-harnesses.md) [^evt-wg-security-and-privacy-pr-54].
+- **Cross-Working Group Reviews**: Intake checklists evaluating partner group specifications, including security reviews for [Agentic Commerce](./agentic-commerce.md) [^evt-wg-security-and-privacy-pr-54].
 
 # Lifecycle History
-Formed in early 2026 under chair Alex Frazer, the group's charter received formal Technical Committee approval in May 2026 [^evt-wg-security-and-privacy-file-d7a6875f36a3-8b0afa11]. In late 2026, the group delivered its threat modeling gap analysis, published the first release of the security best practices guide, established APAC meeting cadences, and integrated draft control plane specifications [^evt-wg-security-and-privacy-file-d7a6875f36a3-8b0afa11][^evt-wg-security-and-privacy-file-e3f78aaae09b-1f9fb425].
+In November 2026, the working group recorded its first merged external contribution to the Best Practices Guide and escalated structural governance seams—notably unowned operational responsibilities for [Kill Switch](../patterns/kill-switch.md) patterns and authority delegation—to the AAIF Technical Committee chairs meeting [^evt-wg-security-and-privacy-pr-54].
 
-[^evt-wg-security-and-privacy-file-d7a6875f36a3-8b0afa11]: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/README.md
-[^evt-wg-security-and-privacy-file-e3f78aaae09b-1f9fb425]: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/2026-10-13.md
-[^evt-wg-security-and-privacy-file-faf61688d774-40179adf]: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/2026-10-27.md
+[^evt-wg-security-and-privacy-pr-54]: https://github.com/aaif/wg-security-and-privacy/pull/54

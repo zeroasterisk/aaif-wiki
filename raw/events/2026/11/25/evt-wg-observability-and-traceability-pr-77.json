@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-observability-and-traceability-pr-77",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-observability-and-traceability",
+  "reference_id": "PR#77",
+  "title": "feat: add best practices of agentic observability white paper draft",
+  "timestamp": "2026-11-25T13:48:53Z",
+  "author": "91pavan",
+  "url": "https://github.com/aaif/wg-observability-and-traceability/pull/77",
+  "summary": "## Summary\n\nWhat changed?\n\n## Related Issue\n\nCloses or updates #\n\n## Review Notes\n\nWhat should reviewers focus on?\n\nSuggested review window, if different from the defaults:\n\n## Follow-ups\n\nWhat remains after this PR?\n\n## Checklist\n\n- [ ] Linked the relevant issue, meeting note, o...",
+  "pointers": [],
+  "inline_text": "## Summary\n\nWhat changed?\n\n## Related Issue\n\nCloses or updates #\n\n## Review Notes\n\nWhat should reviewers focus on?\n\nSuggested review window, if different from the defaults:\n\n## Follow-ups\n\nWhat remains after this PR?\n\n## Checklist\n\n- [ ] Linked the relevant issue, meeting note, or action item\n- [ ] Updated issue status or next step if needed\n- [ ] Added or updated a freshness/status marker for living documents, if applicable",
+  "labels": []
+}

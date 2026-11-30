@@ -1,41 +1,39 @@
 ---
 type: standard
-title: Agent Behavior Trace Model Specification
-description: Open telemetry standard defining execution context propagation, causal
-  execution tracing, and turn-based decision reconciliation.
-resource: https://github.com/aaif/wg-observability-and-traceability/pull/71
+title: Agent Behavior Trace Model
+description: Vendor-neutral telemetry model and conformance framework validating causal
+  execution flows across continuity, tool calls, approvals, and effects.
+resource: https://github.com/aaif/wg-observability-and-traceability/blob/81dc934a316e97895677257cdc0977f5c3498ea2/reporting/2026-09-report.md
 tags:
+- standard
 - observability
 - opentelemetry
 - tracing
-- agent-behavior
-- standards
+- causal-flows
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:32:44.481487+00:00'
+  at: '2026-11-30T10:26:15.312771+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-pr-71
-  resource: https://github.com/aaif/wg-observability-and-traceability/pull/71
-  author: mr-lee
-  last_modified: '2026-11-02T02:43:16+00:00'
-- id: evt-wg-observability-and-traceability-pr-72
-  resource: https://github.com/aaif/wg-observability-and-traceability/pull/72
-  author: mr-lee
-  last_modified: '2026-11-02T02:43:22+00:00'
+- id: evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869
+  resource: https://github.com/aaif/wg-observability-and-traceability/blob/81dc934a316e97895677257cdc0977f5c3498ea2/reporting/2026-09-report.md
+  author: Pavan Sudheendra
+  last_modified: '2026-10-27T05:12:49+00:00'
 ---
 
 # Overview
-The Agent Behavior Trace Model is an open telemetry standard defining portable execution context propagation, causal execution tracing, and decision-to-action reconciliation across AI agent harnesses, multi-agent orchestrations, and tool boundaries.[^evt-wg-observability-and-traceability-pr-71] Governed by the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md), it aligns agent-specific operational concepts with the [OpenTelemetry](../resources/opentelemetry.md) ecosystem.[^evt-wg-observability-and-traceability-pr-71][^evt-wg-observability-and-traceability-pr-72]
+The Agent Behavior Trace Model is an open telemetry model and conformance framework designed to capture causal execution flows and operational decisions across agentic systems [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869]. Developed under the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md), the model resolves telemetry gaps and structural inconsistencies across current OpenTelemetry GenAI implementations [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869].
 
 # Architecture / Specification
-The specification formalizes execution semantics across agent lifecycles:
+The trace model framework targets four fundamental execution questions [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869]:
+1. **Continuity**: Correlating multi-turn reasoning steps, sessions, and child delegations across distributed process boundaries.
+2. **Calls and Retries**: Recording invocation semantics, backoff cycles, and error recovery transitions across model and tool interactions.
+3. **Approvals**: Formally capturing human-in-the-loop decisions, policy approvals, and authorization gates.
+4. **Effects**: Tracking state mutations, external tool side effects, and environment changes.
 
-- **Turn and Step Execution Model**: Defines a normalized turn structure and downstream execution units for agent interaction cycles.[^evt-wg-observability-and-traceability-pr-72] The model formalizes the concepts of a "Turn" and "Agent step" (with "Step" as an alias) for vocabulary alignment, while preserving "Turn segment" as an OpenTelemetry span construct to structure upstream GenAI Special Interest Group (SIG) proposals.[^evt-wg-observability-and-traceability-pr-72]
-- **Telemetry Gap Analysis**: Identifies seven foundational gaps in how contemporary coding agents, agent SDKs, and AI gateways adopt OpenTelemetry semantic conventions.[^evt-wg-observability-and-traceability-pr-71] These encompass missing semantic conventions, divergent span interpretation issues, unadopted existing conventions, and instrumentation defects across runtime boundaries.[^evt-wg-observability-and-traceability-pr-71]
+Rather than defining an abstract specification de novo, the project uses an evidence-driven implementation methodology centered on [Goose](../resources/goose.md) as its primary reference implementation [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869]. Captured telemetry traces from real-world agent runs are evaluated to identify gaps in OpenTelemetry attributes, span schemas, and session identifiers, producing upstream enhancement proposals backed by empirical data [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869].
 
 # Lifecycle History
-In October 2026, the working group introduced working documents covering the seven-part OpenTelemetry gap analysis ([PR #71](https://github.com/aaif/wg-observability-and-traceability/pull/71)) and the turn proposal specification ([PR #72](https://github.com/aaif/wg-observability-and-traceability/pull/72)) to coordinate upstream alignment with the OpenTelemetry GenAI SIG.[^evt-wg-observability-and-traceability-pr-71][^evt-wg-observability-and-traceability-pr-72]
+The execution plan for the trace model was merged in September 2026 following empirical reviews indicating that major coding agents and SDKs exhibit disjointed span hierarchies, divergent session IDs, and no standardized convention for recording approvals [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869]. A baseline capture rig using Goose was deployed in late September 2026 to generate initial comparative trace evidence [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869].
 
-[^evt-wg-observability-and-traceability-pr-71]: https://github.com/aaif/wg-observability-and-traceability/pull/71
-[^evt-wg-observability-and-traceability-pr-72]: https://github.com/aaif/wg-observability-and-traceability/pull/72
+[^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869]: https://github.com/aaif/wg-observability-and-traceability/blob/81dc934a316e97895677257cdc0977f5c3498ea2/reporting/2026-09-report.md

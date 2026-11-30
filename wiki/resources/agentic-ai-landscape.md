@@ -1,41 +1,48 @@
 ---
 type: resource
 title: Agentic AI Ecosystem Landscape
-description: Taxonomy catalog and ecosystem landscape mapping agentic frameworks,
-  protocols, security tooling, runtime gateways, and file conventions.
-resource: https://github.com/aaif/ws-taxonomy-landscape/pull/30
+description: Interactive ecosystem map, categorical taxonomy, and validated registry
+  structuring open-source agent runtimes, protocols, and developer tooling.
+resource: https://github.com/aaif/ws-taxonomy-landscape/pull/27
 tags:
 - landscape
-- taxonomy
 - ecosystem
-- catalog
+- taxonomy
+- tooling
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:23:07.783010+00:00'
+  at: '2026-11-30T10:22:03.770715+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-pr-30
-  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/30
-  author: asish-singh
-  last_modified: '2026-10-11T18:18:09+00:00'
-- id: evt-ws-taxonomy-landscape-pr-31
-  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/31
-  author: asish-singh
-  last_modified: '2026-10-11T18:18:13+00:00'
+- id: evt-ws-taxonomy-landscape-pr-27
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/27
+  author: thc1006
+  last_modified: '2026-10-12T03:30:56+00:00'
+- id: evt-ws-taxonomy-landscape-pr-28
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/28
+  author: thc1006
+  last_modified: '2026-10-12T03:30:59+00:00'
 ---
 
 # Overview
-
-The Agentic AI Ecosystem Landscape is an open taxonomy and project catalog tracking frameworks, runtime systems, protocols, guardrails, and developer tooling across the agentic technology domain [^evt-ws-taxonomy-landscape-pr-30]. Managed under the Taxonomy & Landscape Working Group, the landscape models industry initiatives according to standard data schemas, objective descriptive criteria, and non-promotional neutral criteria [^evt-ws-taxonomy-landscape-pr-30].
+The Agentic AI Ecosystem Landscape is an interactive map and categorical catalog curating open-source agent runtimes, multi-agent frameworks, protocols, and infrastructure projects across the agentic AI domain. Maintained by the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md), the landscape indexes both external ecosystem technologies and AAIF-hosted foundational projects.[^evt-ws-taxonomy-landscape-pr-27]
 
 # Architecture / Specification
 
-Entries in `landscape/landscape.yml` are categorized across primary domains and subcategories governed by strict validation rules:
+## Catalog Taxonomy and Project Hosting
+Entries in the landscape are categorized into domain clusters, including:
+- **Autonomous Agent Frameworks**: Houses agent runtimes and developer environments such as [Goose](../resources/goose.md) (donated to AAIF and hosted under `github.com/aaif-goose/goose`).[^evt-ws-taxonomy-landscape-pr-27]
+- **Protocols and Standards**: Open specifications and protocols, including the Model Context Protocol (MCP). Hosted projects carry member status metadata reflecting their foundation affiliation.[^evt-ws-taxonomy-landscape-pr-27]
+- **Control Planes and Gateways**: Intermediary routing and policy enforcement tools like [agentgateway](../resources/agentgateway.md).[^evt-ws-taxonomy-landscape-pr-27]
 
-- **Category Evolution:** Proposals have introduced dedicated subcategories to accommodate emerging architectural patterns [^evt-ws-taxonomy-landscape-pr-30]:
-  - *Gateways & Control Planes:* Established under Agent Runtimes, Frameworks & Workflow Orchestration to classify traffic-mediating and routing infrastructure like [AgentGateway](../resources/agentgateway.md), distinguishing mediation layers from agentic orchestration frameworks and guardrails [^evt-ws-taxonomy-landscape-pr-30].
-  - *Conventions & File Formats:* Structured under Protocols & Discovery Registries to house declarative repository guidelines such as `AGENTS.md`, distinguishing file conventions from network wire protocols like [A2A](../taxonomy/agent-to-agent.md) and [MCP](../resources/agent-mcp-server-boundary.md) [^evt-ws-taxonomy-landscape-pr-30].
-- **Metadata Hygiene:** Projects undergo active URI and repository status verification to ensure canonical domain mappings (e.g., tracking repository migrations across A2A, OpenHands, and CrewAI) and maintain non-redirecting documentation endpoints [^evt-ws-taxonomy-landscape-pr-31].
+## Automated CI Schema and Data Validation
+The landscape data file (`landscape/landscape.yml`) is continuously validated through automated continuous integration (`scripts/validate-landscape.mjs`) to maintain structural and security guarantees:[^evt-ws-taxonomy-landscape-pr-28]
+- **Parser Parity**: Evaluated with `js-yaml` using `FAILSAFE_SCHEMA` and matching browser runtime options to ensure string scalars and numeric keys are not misparsed.[^evt-ws-taxonomy-landscape-pr-28]
+- **Resource and Complexity Bounds**: Enforces a strict 512 KB file cap, maximum 500 items, and budgets of 5,000 container nodes and 20,000 references to block hostile YAML expansion attacks.[^evt-ws-taxonomy-landscape-pr-28]
+- **Integrity Constraints**: Enforces HTTPS URLs, bans credentials and whitespace in endpoints, rejects duplicate names across Unicode normalization forms, and prohibits symlinks via deployment guards.[^evt-ws-taxonomy-landscape-pr-28]
 
-[^evt-ws-taxonomy-landscape-pr-30]: https://github.com/aaif/ws-taxonomy-landscape/pull/30
-[^evt-ws-taxonomy-landscape-pr-31]: https://github.com/aaif/ws-taxonomy-landscape/pull/31
+# Lifecycle History
+Curated by the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md). Pull requests expanded hosted framework coverage to include Goose[^evt-ws-taxonomy-landscape-pr-27] and instituted automated CI parser validation and complexity bounds.[^evt-ws-taxonomy-landscape-pr-28]
+
+[^evt-ws-taxonomy-landscape-pr-27]: https://github.com/aaif/ws-taxonomy-landscape/pull/27
+[^evt-ws-taxonomy-landscape-pr-28]: https://github.com/aaif/ws-taxonomy-landscape/pull/28

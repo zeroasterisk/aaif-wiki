@@ -1,41 +1,42 @@
 ---
 type: working-group
 title: Observability and Traceability Working Group
-description: Technical working group standardizing telemetry models, execution trace
-  formats, agent trajectory schemas, and cross-boundary harness observability.
-resource: https://github.com/aaif/wg-observability-and-traceability/blob/42e2b81f3de6120743bf52ac31de5c63cda920a2/meeting-minutes/2026-11-11.md
+description: AAIF technical working group standardizing vendor-neutral telemetry models,
+  causal execution tracing, trajectory formats, and observability best practices.
+resource: https://github.com/aaif/wg-observability-and-traceability/blob/981e6519c255466d0e4a8bf39968464f11a900e4/meeting-minutes/2026-11-25.md
 tags:
-- observability
-- traceability
 - telemetry
 - opentelemetry
-- working-group
+- tracing
+- observability
+- trajectories
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:36:12.042602+00:00'
+  at: '2026-11-30T10:40:39.255608+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5
-  resource: https://github.com/aaif/wg-observability-and-traceability/blob/42e2b81f3de6120743bf52ac31de5c63cda920a2/meeting-minutes/2026-11-11.md
+- id: evt-wg-observability-and-traceability-file-b5bce42dadbc-2da73775
+  resource: https://github.com/aaif/wg-observability-and-traceability/blob/981e6519c255466d0e4a8bf39968464f11a900e4/meeting-minutes/2026-11-25.md
   author: Pavan Sudheendra
-  last_modified: '2026-11-12T10:26:18+00:00'
+  last_modified: '2026-11-26T14:06:45+00:00'
+- id: evt-wg-observability-and-traceability-pr-77
+  resource: https://github.com/aaif/wg-observability-and-traceability/pull/77
+  author: 91pavan
+  last_modified: '2026-11-25T13:48:53+00:00'
 ---
 
 # Overview
+The Observability and Traceability Working Group is an AAIF technical body establishing vendor-neutral telemetry models, causal execution tracing conventions, and trajectory interchange specifications across agent harnesses and tool boundaries [^evt-wg-observability-and-traceability-file-b5bce42dadbc-2da73775].
 
-The Observability and Traceability Working Group establishes vendor-neutral standards, open telemetry formats, and architectural reference models for monitoring and auditing agentic AI systems.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5] Its scope spans turn-by-turn execution traces, distributed context propagation across multi-agent boundaries, payload attestation signatures, and trajectory interchange formats.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
+# Architecture / Specification
+The working group focuses on several core technical deliverables and architectural boundaries:
+- **Telemetry and Trajectory Integration**: Standardizing the operational relationship between OpenTelemetry (OTel) traces as a wire interchange format and specialized trajectory formats for long-term storage and visualization [^evt-wg-observability-and-traceability-file-b5bce42dadbc-2da73775].
+- **ATIF V2 Trajectory Format**: Developing next-generation agent trajectory representations supporting streaming event emission, causal lineage tracking, non-linear multi-agent paths, and stable cryptographic digests for downstream attestation [^evt-wg-observability-and-traceability-file-b5bce42dadbc-2da73775].
+- **Outcome-Oriented Observability**: Defining standards that prioritize verifiable outcomes and external side effects over opaque internal computational states [^evt-wg-observability-and-traceability-file-b5bce42dadbc-2da73775].
+- **Best Practices White Paper**: Formulating comprehensive industry guidance with worked examples, preparing an RFC-style deliverable for submission to broader standards bodies including the IETF [^evt-wg-observability-and-traceability-file-b5bce42dadbc-2da73775] [^evt-wg-observability-and-traceability-pr-77].
 
-# Active Deliverables and Collaborations
+# Lifecycle History
+The working group conducts joint cross-group synchronization with related groups such as [Agentic Commerce](./agentic-commerce.md) and [Attestation and Evidence](./attestation-and-evidence.md), aligning with the emerging Agent Harness workstream on common runtime lifecycle interfaces [^evt-wg-observability-and-traceability-file-b5bce42dadbc-2da73775].
 
-The working group drives several core standards and cross-foundation alignment initiatives:[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
-
-- **Agent Behavior Trace Model**: A standardized schema defining execution context propagation, causal execution tracing, and turn-by-turn agent state transitions, developed in active collaboration with the OpenTelemetry (OTel) GenAI Special Interest Group.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
-- **ATIF v2 Trajectory Standardization**: Collaboration with Google, Harbor, and industry partners to standardize Agent Trajectory Interchange Format (ATIF v2) semantics, establishing mappings between OpenTelemetry traces and autonomous trajectory datasets.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
-- **Agentic Observability White Paper**: Foundational practitioner guide distinguishing established distributed tracing practices from emerging agent-specific paradigms, targeted for review across IETF and IRTF working groups.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
-- **Payload Attestation Signing**: Investigation into non-intrusive signature schemes that validate observation records and execution payloads without breaking trace propagation or modifying OTLP data models.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
-
-# Cross-Working Group and Standards Coordination
-
-The group coordinates closely with the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md) on defining foundational execution primitives such as "turn" and "step", with the emerging Attestation and Evidence working group, and with external standards bodies including the IETF, OpenTelemetry, and Cloud Security Alliance.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
-
-[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]: https://github.com/aaif/wg-observability-and-traceability/blob/42e2b81f3de6120743bf52ac31de5c63cda920a2/meeting-minutes/2026-11-11.md
+[^evt-wg-observability-and-traceability-file-b5bce42dadbc-2da73775]: https://github.com/aaif/wg-observability-and-traceability/blob/981e6519c255466d0e4a8bf39968464f11a900e4/meeting-minutes/2026-11-25.md
+[^evt-wg-observability-and-traceability-pr-77]: https://github.com/aaif/wg-observability-and-traceability/pull/77

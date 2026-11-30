@@ -1,42 +1,47 @@
 ---
 type: pattern
-title: Proposal-Execution Split
+title: Proposal/Execution Split
 description: Architectural governance pattern separating intent proposal, authorization
-  decisions, and workflow execution into distinct capability roles.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/53
+  decisions, and workflow execution into distinct, independently auditable roles.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md
 tags:
 - pattern
-- security
+- workflows
 - governance
-- orchestration
+- authorization
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:21:12.283283+00:00'
+  at: '2026-11-30T10:31:04.179876+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-pr-53
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/53
-  author: zaynelt
-  last_modified: '2026-10-09T18:55:43+00:00'
+- id: evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md
+  author: Yaron Schneider
+  last_modified: '2026-11-05T08:38:51-08:00'
+- id: evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/patterns/proposal-execution-split.md
+  author: Zayne Turner
+  last_modified: '2026-11-05T08:39:07-08:00'
 ---
 
 # Overview
-The Proposal-Execution Split pattern is an architectural governance pattern that decouples an agent's generation of an intended action (the proposal) from the authorization and physical execution of that action[^evt-wg-workflows-and-process-integration-pr-53]. By isolating proposal synthesis from execution authority, systems prevent untrusted or hallucinated agent outputs from directly triggering irreversible side effects without external validation.
+The Proposal/Execution Split is an architectural pattern that enforces authorization and attribution boundaries when intent originates from a probabilistic agent[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2]. It divides workflow progression into three distinct roles: the proposer (agent generating data), the authorization authority (human or policy evaluating the exact proposal), and the executor (system enacting the authorized payload)[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
 
-This separation focuses on authority versus process—differentiating decision rights from execution mechanics rather than mandating distinct physical infrastructure or server deployment topologies[^evt-wg-workflows-and-process-integration-pr-53].
+By separating intent from execution, the pattern ensures that models never directly hold execution credentials or capabilities for protected operations[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
 
 # Architecture / Specification
-Under the Proposal-Execution Split pattern, an agentic interaction is partitioned across three core phases:
+The pattern establishes clear responsibilities across three execution stages:
+1. **Proposer (Agent)**: Generates an immutable proposal data payload rather than directly executing actions. The agent lacks access to protected execution credentials[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
+2. **Authorization Authority (Gate)**: Evaluates the exact proposal data against human judgment or versioned policy rules. Absent, expired, or invalid decisions default to closed status[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
+3. **Executor (Workflow-Controlled System)**: An execution capability uninvokable by the agent that receives the approved payload and executes the external effect idempotently[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
 
-1. **Proposal Generation**: An agent synthesizes a candidate action, plan, or parameter payload (such as a database mutation, API call, or financial transfer) based on contextual inputs. The agent holds no ambient authority to execute this payload directly[^evt-wg-workflows-and-process-integration-pr-53].
-2. **Authorization / Policy Check**: A governance layer, human approver ([`patterns/human-approval-gate`](human-approval-gate.md)), or deterministic validation rule evaluates the proposed payload against policy constraints and security rules.
-3. **Point-of-Effect Execution**: If approved, an authorized execution runner or harness dispatches the operation. Enforceable behavior at point of effect applies to non-exhaustive side-effect categories, including financial transactions, infrastructure modifications, external messaging, and critical database writes[^evt-wg-workflows-and-process-integration-pr-53].
+### Usage in Reference Architectures
+This pattern serves as a foundational building block for:
+- [Single-Agent Process with Human Approval](../architectures/single-agent-human-approval.md)[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2]
+- [Bounded Autonomous Remediation](../architectures/bounded-autonomous-remediation.md)[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2]
 
-## Implementation Approaches
-Implementation of proposal-execution separation varies by architectural layer:
+# Lifecycle History
+Authored under the Reference Architectures workstream of the [Workflows & Process Integration Working Group](../working-groups/workflows-and-process-integration.md), this pattern formalized the structural separation of intent and effect for probabilistic agentic workflows[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e][^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
 
-- **Harness / Orchestrator Interception**: Middleware or SDK-level interceptors—such as the Anthropic Claude Agent SDK's `canUseTool` hook—capture tool call proposals before dispatch, evaluating permission policies or queuing for approval prior to execution[^evt-wg-workflows-and-process-integration-pr-53].
-- **API Proxy / Policy Gateways**: Dedicated proxies intercept downstream API requests generated by agent runtimes, requiring signed cryptographic approval tokens ([`patterns/approval-checkpoint`](approval-checkpoint.md)) before proxying traffic.
-- **Workflow State Machines**: Asynchronous orchestrators persist candidate execution plans into intermediate datastores ([`patterns/durable-wait`](durable-wait.md)), awaiting explicit human sign-off before scheduling execution workers.
-
-[^evt-wg-workflows-and-process-integration-pr-53]: https://github.com/aaif/wg-workflows-and-process-integration/pull/53
+[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e]: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md
+[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2]: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/patterns/proposal-execution-split.md

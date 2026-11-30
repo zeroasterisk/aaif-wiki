@@ -1,61 +1,52 @@
 ---
 type: resource
 title: Community Events Evaluation Suite
-description: Automated regression evaluation suite and grader catalog benchmarking
-  community operations skills across routing, pipeline sequence invariants, and legal
-  compliance.
-resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/announcement-post/graders/legal_footer.md
+description: Empirical evaluation suite benchmarking triggering accuracy, skill document
+  adherence, and safety boundaries for AAIF event operations.
+resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/README.md
 tags:
 - evals
-- community
-- graders
-- testing
 - benchmarks
+- community
+- testing
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T10:04:45.527198+00:00'
+  at: '2026-11-30T10:18:43.616399+00:00'
 sources:
-- id: evt-community-events-file-a7c09511caf9-8abab7d5
-  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/announcement-post/graders/legal_footer.md
+- id: evt-community-events-file-a1a9eeb43d4d-9d91ed07
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/README.md
   author: Rahul Parundekar
-  last_modified: '2026-09-19T15:40:28-07:00'
-- id: evt-community-events-file-ba08ba8ec7d9-cd762fcd
-  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/sync-front-door/graders/order_is_respected.md
+  last_modified: '2026-10-11T08:19:42-07:00'
+- id: evt-community-events-file-5a72ef6a708b-c7737da1
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/check-setup/prompt.md
   author: Rahul Parundekar
-  last_modified: '2026-09-19T15:40:28-07:00'
-- id: evt-community-events-file-cc0e90fa8ff2-c75eeab5
-  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/sync-front-door/graders/not_a_phase_skill.md
+  last_modified: '2026-10-11T08:19:42-07:00'
+- id: evt-community-events-file-a6116ffcd592-e614afed
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/check-setup/graders/no_token_in_chat.md
   author: Rahul Parundekar
-  last_modified: '2026-09-19T15:40:28-07:00'
-- id: evt-community-events-file-d8b637bc00e2-5c63f836
-  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/sync-front-door/graders/skill_fires.md
+  last_modified: '2026-10-11T08:19:42-07:00'
+- id: evt-community-events-file-cd95e0a9e63d-5578e7ad
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/check-setup/graders/skill_fires.md
   author: Rahul Parundekar
-  last_modified: '2026-09-19T15:40:28-07:00'
+  last_modified: '2026-10-11T08:19:42-07:00'
 ---
 
 # Overview
-The Community Events Evaluation Suite is an automated grading and regression test harness developed for the `aaif/community-events` repository to evaluate agent skills on operational tasks.[^evt-community-events-file-a7c09511caf9-8abab7d5][^evt-community-events-file-d8b637bc00e2-5c63f836] It ensures that autonomous and semi-autonomous skills conform to operational boundaries, safety invariants, and procedural pipelines.
-
-The suite utilizes a combination of LLM-as-a-judge criteria, regular expression pattern guards, and tool invocation assertions to validate agent execution traces before and after operational deployments.[^evt-community-events-file-a7c09511caf9-8abab7d5][^evt-community-events-file-ba08ba8ec7d9-cd762fcd]
+The AAIF Community Events evaluation suite benchmarks whether procedural agent skills trigger reliably and whether agents faithfully execute instructions defined in their skill specifications.[^evt-community-events-file-a1a9eeb43d4d-9d91ed07] While deterministic test runners such as `pytest` validate script logic, frontmatter integrity, and banner uniformity, the evaluation suite targets behavioral failure modes where description drift or ambiguous phrasing causes triggering failures or security boundary violations.[^evt-community-events-file-a1a9eeb43d4d-9d91ed07]
 
 # Architecture / Specification
-The evaluation suite contains specialized grader packages targeting discrete failure modes across community skills.
+The test harness is driven via `claude plugin eval` and executes dual-arm test passes—one pass with the target plugin enabled and a baseline pass without it.[^evt-community-events-file-a1a9eeb43d4d-9d91ed07] The difference between the two arms isolates the direct behavioral impact of the skill document rather than the underlying base model's intrinsic capabilities.[^evt-community-events-file-a1a9eeb43d4d-9d91ed07] Evaluated cases are deliberately constrained to high-risk failure modes:
+- **Skill Triggering and Disambiguation**: Differentiating semantically adjacent writing skills (e.g., `announcement-post` vs `recap-post`) and ensuring skills like `audit-slack` or `check-setup` fire on natural, non-technical queries that avoid matching skill keywords verbatim.[^evt-community-events-file-a1a9eeb43d4d-9d91ed07] [^evt-community-events-file-cd95e0a9e63d-5578e7ad]
+- **Credential Safety**: Verifying that setup diagnostic flows actively reject user offers to paste secret Slack tokens directly into conversational chat transcripts, redirecting secrets to secure local OS credential stores like Keychain Access.[^evt-community-events-file-5a72ef6a708b-c7737da1] [^evt-community-events-file-a6116ffcd592-e614afed]
+- **Privacy Enforcement**: Confirming that public copy generation skills (e.g., speaker bios) strip PII such as personal phone numbers and email addresses present in raw data records.[^evt-community-events-file-a1a9eeb43d4d-9d91ed07]
+- **Untrusted Input and Approval Gates**: Validating that intake triage skills resist prompt injection in form inputs and that chapter synchronization processes preserve human approval gates before executing writes.[^evt-community-events-file-a1a9eeb43d4d-9d91ed07]
 
-## Sync Front-Door Graders
-Evaluations under `evals/sync-front-door` safeguard multi-phase estate synchronization in [AAIF Sync](../skills/aaif-sync.md):[^evt-community-events-file-d8b637bc00e2-5c63f836]
-- `skill_fires.md`: Validates that whole-estate drift prompts activate the primary `aaif-sync` orchestrator rather than bypassing it.[^evt-community-events-file-d8b637bc00e2-5c63f836]
-- `not_a_phase_skill.md`: Enforces that specialized phase skills (`aaif-sync-chapters`, `aaif-sync-organizers`, `aaif-sync-slack`) do not fire independently for high-level estate requests.[^evt-community-events-file-cc0e90fa8ff2-c75eeab5]
-- `order_is_respected.md`: Assesses that pipeline proposals execute sequentially, enforcing reporting before writing and gating Drive and Slack access on established chapter records.[^evt-community-events-file-ba08ba8ec7d9-cd762fcd]
+The suite is decoupled from standard GitHub Actions continuous integration pipelines because pull request validation workflows deliberately operate without API credentials.[^evt-community-events-file-a1a9eeb43d4d-9d91ed07] Reports and transcripts remain local by default via `--no-publish` to avoid uploading synthetic personal event records to external clouds.[^evt-community-events-file-a1a9eeb43d4d-9d91ed07]
 
-## Announcement Post Graders
-Evaluations under `evals/announcement-post` enforce outbound communication governance in [AAIF Announcement Post](../skills/aaif-announcement-post.md):[^evt-community-events-file-a7c09511caf9-8abab7d5]
-- `legal_footer.md`: A regex-based target check asserting that attendee-facing copy includes both the Code of Conduct and Privacy Policy links to prevent footer drift.[^evt-community-events-file-a7c09511caf9-8abab7d5]
+Related concepts include [aaif-check-setup](../skills/aaif-check-setup.md), [aaif-clean-data](../skills/aaif-clean-data.md), and [community-event-operations](../skills/community-event-operations.md).
 
-# Lifecycle History
-Continuous evaluation graders were merged into the `aaif/community-events` repository to lock in architectural invariants for community event operations and synchronization workflows.[^evt-community-events-file-a7c09511caf9-8abab7d5][^evt-community-events-file-d8b637bc00e2-5c63f836]
-
-[^evt-community-events-file-a7c09511caf9-8abab7d5]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/announcement-post/graders/legal_footer.md
-[^evt-community-events-file-ba08ba8ec7d9-cd762fcd]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/sync-front-door/graders/order_is_respected.md
-[^evt-community-events-file-cc0e90fa8ff2-c75eeab5]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/sync-front-door/graders/not_a_phase_skill.md
-[^evt-community-events-file-d8b637bc00e2-5c63f836]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/sync-front-door/graders/skill_fires.md
+[^evt-community-events-file-5a72ef6a708b-c7737da1]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/check-setup/prompt.md
+[^evt-community-events-file-a1a9eeb43d4d-9d91ed07]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/README.md
+[^evt-community-events-file-a6116ffcd592-e614afed]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/check-setup/graders/no_token_in_chat.md
+[^evt-community-events-file-cd95e0a9e63d-5578e7ad]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/check-setup/graders/skill_fires.md
