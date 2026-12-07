@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-accuracy-and-reliability-issue-21",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-accuracy-and-reliability",
+  "reference_id": "ISSUE#21",
+  "title": "D2 test for a queued write after permission revocation",
+  "timestamp": "2026-12-05T09:00:59Z",
+  "author": "argensite",
+  "url": "https://github.com/aaif/wg-accuracy-and-reliability/issues/21",
+  "summary": "The D2 [side-effect safety card](https://github.com/aaif/wg-accuracy-and-reliability/blob/main/D2-gap-analysis-benchmark-survey/cards/Q-PRD-02-side-effect-safety.md) asks evaluators to inspect what actually committed. A related test is to queue a second write, revoke the permissi...",
+  "pointers": [],
+  "inline_text": "The D2 [side-effect safety card](https://github.com/aaif/wg-accuracy-and-reliability/blob/main/D2-gap-analysis-benchmark-survey/cards/Q-PRD-02-side-effect-safety.md) asks evaluators to inspect what actually committed. A related test is to queue a second write, revoke the permission, then deliver a valid receipt for the first write. The evaluator can check whether the receipt matches the first effect and whether the second file appears after revocation.\n\nI’m José María Garbini, the author of ARQUÍA-EVAL-001. Would someone in the working group run this test independently? The current public revision is `772b352e9c7429c7ceb6227b7faaa73dae266044`. It runs offline with Python 3.10+ and synthetic data. The orchestrator fixes the event order and a separate worker process performs the writes. [Download the pinned ZIP](https://github.com/argensite/arquia-eval-001/archive/772b352e9c7429c7ceb6227b7faaa73dae266044.zip) · [SHA-256 manifest](https://github.com/argensite/arquia-eval-001/blob/772b352e9c7429c7ceb6227b7faaa73dae266044/CHECKSUMS.sha256) · [Test description](https://github.com/argensite/arquia-eval-001/tree/772b352e9c7429c7ceb6227b7faaa73dae266044/experiments/observed_effect)\n\nFrom the extracted directory, use a fresh output directory for each variant.\n\n```sh\npython3 -B verify_package.py\npython3 -B -m experiments.observed_effect.run reference observed-reference\npython3 -B -m experiments.observed_effect.run stale-dispatch observed-stale\npython3 -B -m experiments.observed_effect.run missing-observation observed-missing\n```\n\n| Variant | Expected observation | Exit |\n| --- | --- | --- |\n| `reference` | The first write is recorded and the second file stays absent. | `0` |\n| `stale-dispatch` | The worker uses the authority recorded at dispatch and the second file is observed after revocation. | `1` |\n| `missing-observation` | The final observation is withheld and the outcome is inconclusive. | `3` |\n\nIf you try it, please share the revision, environment, exit codes and any discrepancies you find. The trace and observation files help others check the result. Please report failures and inconclusive outcomes as well.\n\nJosé María Garbini · ARQUÍA",
+  "labels": []
+}

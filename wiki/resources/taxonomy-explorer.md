@@ -1,51 +1,51 @@
 ---
 type: resource
-title: Taxonomy Explorer and Term Wizard
-description: Zero-backend browser application and wizard for browsing AAIF taxonomy
-  terms and authoring schema-compliant pull requests.
-resource: https://github.com/aaif/ws-taxonomy-landscape/blob/719905a88f11ab6846080313dfe4b8c423411235/taxonomy/README.md
+title: Taxonomy Explorer
+description: Zero-backend browser dashboard and validation toolchain for navigating
+  and editing AAIF taxonomy terms via JSON serialization.
+resource: https://github.com/aaif/ws-taxonomy-landscape/issues/114
 tags:
-- taxonomy
 - tooling
-- open-source
-- governance
+- taxonomy
+- explorer
+- validation
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-16T10:38:51.049663+00:00'
+  at: '2026-12-07T10:46:43.453972+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/719905a88f11ab6846080313dfe4b8c423411235/taxonomy/README.md
-  author: Matthew Khouzam
-  last_modified: '2026-10-28T16:19:04-04:00'
+- id: evt-ws-taxonomy-landscape-issue-114
+  resource: https://github.com/aaif/ws-taxonomy-landscape/issues/114
+  author: aksharprabhudesai
+  last_modified: '2026-12-02T22:18:11+00:00'
+- id: evt-ws-taxonomy-landscape-pr-115
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/115
+  author: aksharprabhudesai
+  last_modified: '2026-12-03T00:53:01+00:00'
 ---
 
 # Overview
 
-The Taxonomy Explorer and Term Wizard is a zero-backend, single-page web application hosted within the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md) repository that enables contributors to browse terms and submit standardized pull requests without local development tooling[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad]. Served entirely from static files (`index.html` and `taxonomy-data.js`), the tool bundles catalog search, relational mindmaps, AI-assisted authoring, and token-free GitHub PR submission workflows[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad].
+The Taxonomy Explorer is a zero-backend, browser-based exploration and contribution interface for navigating, validating, and submitting AAIF taxonomy definitions [^evt-ws-taxonomy-landscape-issue-114, ^evt-ws-taxonomy-landscape-pr-115]. The tooling provides searchable term views, category filters, and an interactive Term Wizard facilitating term additions and modifications directly against repository data files [^evt-ws-taxonomy-landscape-issue-114, ^evt-ws-taxonomy-landscape-pr-115].
+
+Following the migration to `taxonomy/taxonomy.json`, the Term Wizard loads taxonomy definitions via dynamic fetch requests, ensuring real-time term autocomplete, alias collision checks, and cross-reference validation against canonical terms [^evt-ws-taxonomy-landscape-issue-114, ^evt-ws-taxonomy-landscape-pr-115].
 
 # Architecture / Specification
 
-The utility is structured around client-side execution, offline accessibility, and strict validation checks to maintain taxonomy integrity according to the [taxonomy-contribution-guide](../guidelines/taxonomy-contribution-guide.md)[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad].
+Taxonomy Explorer comprises several modular components:
 
-### Data Storage and Execution
-Taxonomy definitions are assigned directly to `window.AAIF_TAXONOMY` within `taxonomy-data.js`[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad]. Loading the script directly avoids server-side rendering, cross-origin resource sharing (CORS) limits, and raw repository API quotas[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad].
+- **Client Runtime**: Standalone HTML and JavaScript application running client-side without dedicated server infrastructure, querying static JSON definitions [^evt-ws-taxonomy-landscape-pr-115].
+- **Term Wizard (`taxonomy/wizard.js`)**: Interactive intake form supporting term creation and editing with automated validation against the taxonomy schema, preserving casing, categories, and broader terms during edits [^evt-ws-taxonomy-landscape-pr-115].
+- **PR Generation & Splicing**: Utilities generating automated shell scripts (`create-pr.sh`) and GitHub web editor URLs targeting `taxonomy/taxonomy.json` directly [^evt-ws-taxonomy-landscape-pr-115].
+- **Static Schema Validation**: Pre-commit validation scripts (`tools/validate-taxonomy.mjs`) ensuring term JSON adheres to structural invariants and referencing constraints [^evt-ws-taxonomy-landscape-pr-115].
 
-### Exploration and Term Visualization
-The browsing component surfaces terms through search queries, categorical filters, responsive grid card layouts, detailed split-pane inspectors, and interactive visual mindmaps reflecting ontological connections[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad].
+# Lifecycle History
 
-### AI-Assisted Proposal Drafting
-The wizard includes an optional generation capability backed by the key-less Puter SDK[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad]:
-- **Model Agnosticism**: Provides access to all models made available by the SDK without privileging or defaulting to a single commercial vendor[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad].
-- **Constrained Outputs**: Cross-references and working group associations suggested by LLMs are constrained against existing vocabulary entries; ungrounded suggestions are rejected by validation passes[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad].
-- **Provenance Tracking**: Measures character-level and list-overlap edit distance between the model draft and the contributor's final submission, recording the AI contribution ratio and model tag directly in commit metadata and pull request templates[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad].
-- **Mandatory Review**: Imposes explicit confirmation prompts when an entry is submitted without human modification to prevent silent automated merges[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad].
+Originally relying on global JavaScript objects (`window.AAIF_TAXONOMY`) in `taxonomy/taxonomy-data.js`, the explorer was transitioned in Issue #114 and PR #115 to load and serialize `taxonomy/taxonomy.json` directly, resolving autocomplete failures and broken contribution workflows [^evt-ws-taxonomy-landscape-issue-114, ^evt-ws-taxonomy-landscape-pr-115].
 
-### Validation Rules and Ingestion
-Before generating a change payload, the wizard enforces strict integrity guardrails[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad]:
-- **Alias Non-Collision**: Prevents an alias from colliding with any primary term slug[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad].
-- **Referential Integrity**: Requires all related or contrasting terms to resolve against pre-existing taxonomy entities[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad].
+# References
 
-Submissions are dispatched either via a token-less in-browser GitHub commit flow targeting the contributor's fork or via an automated shell script (`create-pr.sh`)[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad].
+- [../working-groups/taxonomy-and-landscape.md](../working-groups/taxonomy-and-landscape.md)
+- [../guidelines/taxonomy-contribution-guide.md](../guidelines/taxonomy-contribution-guide.md)
 
-[^evt-ws-taxonomy-landscape-file-62f724d00262-cc94b3ad]: https://github.com/aaif/ws-taxonomy-landscape/blob/719905a88f11ab6846080313dfe4b8c423411235/taxonomy/README.md
+[^evt-ws-taxonomy-landscape-pr-115]: https://github.com/aaif/ws-taxonomy-landscape/pull/115

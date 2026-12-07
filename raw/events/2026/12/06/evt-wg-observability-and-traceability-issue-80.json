@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-observability-and-traceability-issue-80",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-observability-and-traceability",
+  "reference_id": "ISSUE#80",
+  "title": "Test whether A2A task traces survive caller restart and callback redelivery",
+  "timestamp": "2026-12-06T17:18:30Z",
+  "author": "91pavan",
+  "url": "https://github.com/aaif/wg-observability-and-traceability/issues/80",
+  "summary": "**Why:** An A2A caller can restart before a remote task finishes. When the peer delivers the terminal update twice, can an operator tell from exported telemetry whether this was **one task with two notifications** or **two executions**? And can they tell what explicitly connects ...",
+  "pointers": [],
+  "inline_text": "**Why:** An A2A caller can restart before a remote task finishes. When the peer delivers the terminal update twice, can an operator tell from exported telemetry whether this was **one task with two notifications** or **two executions**? And can they tell what explicitly connects the callback to the original task, rather than relying on a matching ID?\n\n**Scope**\n1. Use one version-pinned A2A client/server pairing and one binding. Start a task and register a push callback. Restart the caller on the same callback URL, then have the peer send the same terminal update twice.\n2. Export telemetry from both sides using stock instrumentation. Keep a separate fixture log as ground truth for the task and delivery counts. The person or script reading the telemetry must not use that log or private runtime state to reconstruct the interaction.\n3. Publish a small, self-contained repro: run instructions, sanitized exports, expected answers, and one query or script that shows what the exports actually support. Use a local file exporter or OTLP receiver.\n\n| What to check | Expected interpretation |\n|---|---|\n| Task and outcome | One task and one terminal outcome, if both are observable. |\n| Callback redelivery | Two deliveries of the same update, not two task executions. If the export can’t distinguish them, report that rather than guessing. |\n| Causal continuity | A separate trace is fine if an explicit relationship ties it to the original work. If only the task ID matches, report **“correlated; causality unconfirmed.”** |\n\n**Done when:** Another contributor can reproduce the run and see which answers stock telemetry supports, which it doesn’t, and the evidence behind each result. **The test does not need to pass for the issue to close**: a reproducible gap is a useful result. Record it in #29 and take it to the relevant maintainer if the evidence points to a fix.",
+  "labels": []
+}

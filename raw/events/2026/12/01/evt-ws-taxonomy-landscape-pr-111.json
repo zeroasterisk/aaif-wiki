@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-ws-taxonomy-landscape-pr-111",
+  "source_type": "pull_request",
+  "lifecycle": "draft",
+  "repository": "aaif/ws-taxonomy-landscape",
+  "reference_id": "PR#111",
+  "title": "Define terms tool poisoning, agent memory poisoning, and excessive agency",
+  "timestamp": "2026-12-01T08:36:30Z",
+  "author": "nickfujita",
+  "url": "https://github.com/aaif/ws-taxonomy-landscape/pull/111",
+  "summary": "## Summary\n\nFollowing the Security & Privacy WG discussion, I added three candidates to the [taxonomy sheet, rows 317–319](https://docs.google.com/spreadsheets/d/1Oa-x7nBISIOuqaC-BnsQ1R-iPdwZ6Otk3dpWlqpI_z4/edit#gid=0&range=A317:H319). All three are awaiting a KEEP decision, henc...",
+  "pointers": [],
+  "inline_text": "## Summary\n\nFollowing the Security & Privacy WG discussion, I added three candidates to the [taxonomy sheet, rows 317–319](https://docs.google.com/spreadsheets/d/1Oa-x7nBISIOuqaC-BnsQ1R-iPdwZ6Otk3dpWlqpI_z4/edit#gid=0&range=A317:H319). All three are awaiting a KEEP decision, hence this PR has been filed in Draft for the time being. The regular taxonomy meeting falls outside my working hours in APAC, so I've included the examples I'd bring to the discussion. I'm happy to answer questions here.\n\n## Proposed terms\n\n### Tool poisoning\n\nAn agent can read a tool description during *Discovery* and follow instructions in it even if it never calls that tool. A log of completed calls can therefore miss the description that influenced the agent. That gives Security & Privacy and Workflows & Process Integration a shared review question. Which descriptions did the agent see when it chose a tool? Reviewers can identify the poisoned description even if the agent ignored it.\n\n### Agent memory poisoning\n\nAn attacker plants a false user preference in stored memory. Clearing the conversation leaves that preference available to the next session. *Memory access* covers the read or write, and the proposed *Context pollution* entry covers what reaches the agent's context. Here, Security needs to find the stored record and correct it. Observability & Traceability can then help establish whether another session read it before the correction.\n\n### Excessive agency\n\nAn agent assigned to summarize invoices also has permission to pay them. A reviewer can flag that grant before the first invoice arrives. Two agents at the same *Autonomy level* can have different payment permissions, and *Agent mishandling/misuse* describes how someone operates the agent. Security and Governance can assess excessive agency before deployment by comparing what the agent can do with what its task requires.",
+  "labels": []
+}

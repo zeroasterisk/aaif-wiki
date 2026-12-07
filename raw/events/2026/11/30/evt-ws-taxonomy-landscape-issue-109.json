@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-ws-taxonomy-landscape-issue-109",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/ws-taxonomy-landscape",
+  "reference_id": "ISSUE#109",
+  "title": "[Publication] AAIF Agentic AI Taxonomy 2026 Release",
+  "timestamp": "2026-11-30T18:26:43Z",
+  "author": "galesky-a",
+  "url": "https://github.com/aaif/ws-taxonomy-landscape/issues/109",
+  "summary": "## Summary\n\nPublish a AAIF Agentic AI Taxonomy 2026 Report compiling the workstream's current vocabulary\n\nThis should likely be published as a white paper containing all the terms and a summary of what they mean. \n\nIt should likely be a snapshot based on the JSON and the current ...",
+  "pointers": [],
+  "inline_text": "## Summary\n\nPublish a AAIF Agentic AI Taxonomy 2026 Report compiling the workstream's current vocabulary\n\nThis should likely be published as a white paper containing all the terms and a summary of what they mean. \n\nIt should likely be a snapshot based on the JSON and the current state in 2026. \n\n ## Scope\n\n - Compile all accepted terms from the taxonomy (ratified and pending) organized by Working Group.\n - Include a high-level overview of Working Group coverage and key conceptual distinctions.\n - Add an alphabetical term index and a short appendix covering the workstreams",
+  "labels": []
+}

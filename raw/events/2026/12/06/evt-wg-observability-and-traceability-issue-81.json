@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-observability-and-traceability-issue-81",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-observability-and-traceability",
+  "reference_id": "ISSUE#81",
+  "title": "Turn the cross-boundary observability matrix into an evidence-backed gap register",
+  "timestamp": "2026-12-06T17:21:52Z",
+  "author": "91pavan",
+  "url": "https://github.com/aaif/wg-observability-and-traceability/issues/81",
+  "summary": "**Description:** Keep the [boundary matrix](https://github.com/aaif/wg-observability-and-traceability/blob/main/working-documents/cross-boundary-observability-model.md) as a guide for choosing what to investigate. Start with one question: *After an A2A caller restarts, can an ope...",
+  "pointers": [],
+  "inline_text": "**Description:** Keep the [boundary matrix](https://github.com/aaif/wg-observability-and-traceability/blob/main/working-documents/cross-boundary-observability-model.md) as a guide for choosing what to investigate. Start with one question: *After an A2A caller restarts, can an operator connect a terminal callback to the original task and distinguish redelivery from new work?*\n\nAdd a short table to the existing document. For each question, record **what the specs or conventions already provide**, **what an implementation actually demonstrated**, and **who can act on the result**. A spec citation is enough to establish documented coverage, not implementation behavior. When there’s no run yet, mark the behavior **not evaluated**.\n\n**Done when:**\n- The first entry distinguishes **task ID correlation** from **explicit causal linkage**, cites the relevant A2A and OpenTelemetry guidance, and states what remains untested.\n- The entry identifies the smallest next action: run a repro, report an implementation bug, clarify guidance, or publish an example showing that existing conventions suffice. Don’t call something a spec gap without evidence.\n\nUse a Markdown table, not a new tool or report pipeline. When the standalone callback run lands, link its results into the entry—no need to wait for it to make the first update.",
+  "labels": []
+}

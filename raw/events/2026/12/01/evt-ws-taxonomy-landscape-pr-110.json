@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-ws-taxonomy-landscape-pr-110",
+  "source_type": "pull_request",
+  "lifecycle": "draft",
+  "repository": "aaif/ws-taxonomy-landscape",
+  "reference_id": "PR#110",
+  "title": "docs(taxonomy): add AAIF Agentic AI Taxonomy 2026 release (v0.1)",
+  "timestamp": "2026-12-01T19:52:19Z",
+  "author": "galesky-a",
+  "url": "https://github.com/aaif/ws-taxonomy-landscape/pull/110",
+  "summary": "Publishes the AAIF Agentic AI Taxonomy 2026 Release, a shared guideline for agentic AI terminology as of 2026.\r\n\r\n- Establishes AAIF's reference vocabulary across all seven Working Groups and Universal concepts.\r\n- Gives engineers, Working Groups, and external stakeholders a sing...",
+  "pointers": [],
+  "inline_text": "Publishes the AAIF Agentic AI Taxonomy 2026 Release, a shared guideline for agentic AI terminology as of 2026.\r\n\r\n- Establishes AAIF's reference vocabulary across all seven Working Groups and Universal concepts.\r\n- Gives engineers, Working Groups, and external stakeholders a single, readable baseline to cite and align on.\r\n- Captures all 59 accepted terms (53 ratified, 6 pending) as our stance going into 2027.\r\n\r\nSolves #109",
+  "labels": []
+}

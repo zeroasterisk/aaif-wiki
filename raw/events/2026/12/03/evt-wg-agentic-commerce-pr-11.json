@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-agentic-commerce-pr-11",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-agentic-commerce",
+  "reference_id": "PR#11",
+  "title": "Oct+Nov reports",
+  "timestamp": "2026-12-03T06:59:00Z",
+  "author": "igrigorik",
+  "url": "https://github.com/aaif/wg-agentic-commerce/pull/11",
+  "summary": "",
+  "pointers": [],
+  "inline_text": null,
+  "labels": []
+}

@@ -1,0 +1,17 @@
+{
+  "event_id": "evt-wg-observability-and-traceability-pr-78",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-observability-and-traceability",
+  "reference_id": "PR#78",
+  "title": "[Report] 2026-11",
+  "timestamp": "2026-12-01T09:27:04Z",
+  "author": "91pavan",
+  "url": "https://github.com/aaif/wg-observability-and-traceability/pull/78",
+  "summary": "Prepared by @91pavan and @mr-lee",
+  "pointers": [],
+  "inline_text": "Prepared by @91pavan and @mr-lee",
+  "labels": [
+    "monthly-report"
+  ]
+}

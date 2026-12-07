@@ -1,35 +1,40 @@
 ---
 type: resource
-title: Agentic Use Case Classification
-description: Working-group approved classification schema defining structural workflow
-  dimensions, execution activities, and evaluation profiles for agentic systems.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/62
+title: Agentic Use Case Classification Schema
+description: Analytical schema defining structural classification dimensions and descriptive
+  fields evaluating production agentic deployments.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/issues/58
 tags:
-- resources
 - workflows
-- classification
 - use-cases
+- schema
+- classification
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:32:25.014196+00:00'
+  at: '2026-12-07T10:29:24.205589+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-pr-62
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/62
+- id: evt-wg-workflows-and-process-integration-issue-58
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/issues/58
   author: jodeev
-  last_modified: '2026-11-12T16:32:21+00:00'
+  last_modified: '2026-10-29T15:37:04+00:00'
+- id: evt-wg-workflows-and-process-integration-issue-60
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/issues/60
+  author: mluciano-sbai
+  last_modified: '2026-10-30T20:12:06+00:00'
 ---
 
 # Overview
-The Agentic Use Case Classification provides a standardized evaluation schema and taxonomy for categorizing enterprise and autonomous agentic workflows [^evt-wg-workflows-and-process-integration-pr-62]. Maintained by the [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md), the schema establishes normative structural dimensions and execution activity profiles across industrial and software deployments.
+The Agentic Use Case Classification Schema provides an objective structural framework developed by the Workflows and Process Integration Working Group to analyze and categorize production AI agent deployments.[^evt-wg-workflows-and-process-integration-issue-58][^evt-wg-workflows-and-process-integration-issue-60] It establishes multi-dimensional criteria to classify agent autonomy, human oversight, task topology, and system boundaries.[^evt-wg-workflows-and-process-integration-issue-58][^evt-wg-workflows-and-process-integration-issue-60]
 
 # Architecture / Specification
-The framework standardizes the categorization of agent deployments across modular dimensions, including:
-- **Structural Workflow Dimensions**: Degree of autonomy, orchestration topology, multi-agent coordination patterns, and human-in-the-loop governance points.
-- **Execution Activities**: Task bounding, tool mediation, iterative error recovery, and transactional boundaries.
-- **Operational Requirements**: Traceability requirements, latency constraints, and deterministic acceptance gates.
+The schema classifies entries in the [Agentic Use Case Inventory](agentic-use-case-inventory.md) across standard dimensions. Active proposals refine these classifications to avoid terminology conflicts and capture cross-boundary handoffs:[^evt-wg-workflows-and-process-integration-issue-58][^evt-wg-workflows-and-process-integration-issue-60]
+- **Shape vs. Pattern Disambiguation**: Proposes renaming "Workflow Pattern" and "HITL Pattern" dimensions to "Workflow Shape" and "HITL Shape" to prevent terminology conflation with the Reference Architecture workstream's primitive and pattern definitions.[^evt-wg-workflows-and-process-integration-issue-58]
+- **Boundary Dimension**: Proposes adding a "Boundary" structural dimension categorizing output handoffs as `Same team`, `Across teams`, or `Across companies` to reflect differing routing, governance, and approval requirements.[^evt-wg-workflows-and-process-integration-issue-60]
 
-# Lifecycle History
-The schema and initial list of example use cases achieved formal approval within the Workflows and Process Integration Working Group [^evt-wg-workflows-and-process-integration-pr-62]. Following WG consensus, provisional markers and alignment placeholders were removed from the specification core to transition it toward formal reference architecture integration [^evt-wg-workflows-and-process-integration-pr-62].
+# References
+- [Agentic Use Case Inventory](agentic-use-case-inventory.md)
+- [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md)
 
-[^evt-wg-workflows-and-process-integration-pr-62]: https://github.com/aaif/wg-workflows-and-process-integration/pull/62
+[^evt-wg-workflows-and-process-integration-issue-58]: https://github.com/aaif/wg-workflows-and-process-integration/issues/58
+[^evt-wg-workflows-and-process-integration-issue-60]: https://github.com/aaif/wg-workflows-and-process-integration/issues/60

@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-pr-57",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "PR#57",
+  "title": "Refreshed with latest guide changes, added OpenShell features, and reformatted",
+  "timestamp": "2026-12-06T17:01:24Z",
+  "author": "erinmfarr",
+  "url": "https://github.com/aaif/wg-security-and-privacy/pull/57",
+  "summary": "- Refreshed to match latest best practices guide changes\n- Added features specific to OpenShell\n- Reformatted layout have a separate column for each referenced resource and indicate if that feature is supported",
+  "pointers": [],
+  "inline_text": "- Refreshed to match latest best practices guide changes\n- Added features specific to OpenShell\n- Reformatted layout have a separate column for each referenced resource and indicate if that feature is supported",
+  "labels": []
+}

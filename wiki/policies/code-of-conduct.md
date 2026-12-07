@@ -1,48 +1,54 @@
 ---
 type: policy
-title: Code of Conduct
-description: Community standards, expected behaviors, operational scope, and violation
-  reporting procedures governing participation across the Agentic AI Foundation.
-resource: https://github.com/aaif/foundation/pull/1
+title: Agentic AI Foundation Code of Conduct
+description: Foundational community standards, behavioral expectations, jurisdictional
+  scope across Foundation bodies, and violation reporting procedures governing AAIF.
+resource: https://github.com/aaif/foundation/blob/8df4e5b4087f2dcd5fbc77b702f68b1fc7418693/CODE_OF_CONDUCT.md
 tags:
-- policy
 - governance
+- policy
 - community
 - conduct
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T09:31:22.573065+00:00'
+  at: '2026-12-07T09:29:11.242462+00:00'
 sources:
-- id: evt-foundation-pr-1
-  resource: https://github.com/aaif/foundation/pull/1
-  author: moezdil
-  last_modified: '2026-05-13T18:30:30+00:00'
-- id: evt-working-group-proposals-pr-3
-  resource: https://github.com/aaif/working-group-proposals/pull/3
-  author: moezdil
-  last_modified: '2026-05-14T15:58:36+00:00'
+- id: evt-foundation-file-ffdbe3a1e7ee-0ec44588
+  resource: https://github.com/aaif/foundation/blob/8df4e5b4087f2dcd5fbc77b702f68b1fc7418693/CODE_OF_CONDUCT.md
+  author: mesutoezdil
+  last_modified: '2026-05-02T18:22:54+02:00'
 ---
 
 # Overview
 
-The Agentic AI Foundation (AAIF) Code of Conduct establishes community standards, behavioral expectations, and violation handling processes across all foundation spaces [^evt-working-group-proposals-pr-3]. Based on the Contributor Covenant v2.1, it provides a safe, welcoming, and harassment-free environment for all contributors, maintainers, and community members regardless of background or technical experience [^evt-working-group-proposals-pr-3].
+The Agentic AI Foundation (AAIF) Code of Conduct establishes commitments and behavioral standards to foster an inclusive, safe, and welcoming environment across all foundation activities[^evt-foundation-file-ffdbe3a1e7ee-0ec44588]. It mandates harassment-free participation regardless of personal characteristics, identity, or background across technical projects, events, communication platforms, and governance bodies[^evt-foundation-file-ffdbe3a1e7ee-0ec44588].
 
 # Architecture / Specification
 
-## Repository Standardization
+## Jurisdictional Scope
 
-Per standard Linux Foundation project requirements and GitHub community profile health metrics, foundation repositories mandate standardizing the code of conduct file as `CODE_OF_CONDUCT.md` in root directories to enable platform-native discoverability and verification [^evt-foundation-pr-1], [^evt-working-group-proposals-pr-3].
+The Code of Conduct governs interactions and operational environments across:
+- **Governance Bodies**: Governing Board meetings, Technical Committee meetings, Working Group meetings, Outreach Committee meetings, and other official AAIF committees[^evt-foundation-file-ffdbe3a1e7ee-0ec44588].
+- **Foundation Events**: Activities and events produced by AAIF with professional events staff operate under the Linux Foundation Events Code of Conduct in conjunction with this policy[^evt-foundation-file-ffdbe3a1e7ee-0ec44588].
+- **Technical Projects**: Technical projects supported under the AAIF umbrella are organized as separate projects, each maintaining an applicable project code of conduct for participants[^evt-foundation-file-ffdbe3a1e7ee-0ec44588].
 
-## Reporting and Enforcement
+## Expected Behaviors
 
-Incidents involving unacceptable behavior—including harassment, unwelcome sexual advances, publication of non-public personal data without explicit consent, or disruptive conduct—may be reported confidentially to foundation community representatives at `support@aaif.io` [^evt-working-group-proposals-pr-3].
+Community members are required to:
+- Use welcoming, inclusive language and respect diverse viewpoints and experiences[^evt-foundation-file-ffdbe3a1e7ee-0ec44588].
+- Gracefully accept constructive criticism and prioritize community-wide benefits[^evt-foundation-file-ffdbe3a1e7ee-0ec44588].
+- Demonstrate kindness, empathy, and professional responsibility in speech and collaboration[^evt-foundation-file-ffdbe3a1e7ee-0ec44588].
+- Comply with health and safety protocols during in-person foundation gatherings[^evt-foundation-file-ffdbe3a1e7ee-0ec44588].
 
-Maintainers and working group leads are responsible for clarifying and enforcing standards of acceptable behavior, retaining the authority to remove, edit, or reject comments, commits, issues, and wiki edits that violate these community standards.
+## Unacceptable Behaviors
+
+Prohibited behaviors include:
+- **Harassment and Discrimination**: Verbal, physical, or visual harassment; discrimination based on protected characteristics; sexual harassment; stalking; deliberate intimidation; sustained disruption of talks and discussions; and inappropriate physical contact[^evt-foundation-file-ffdbe3a1e7ee-0ec44588].
+- **Communication Violations**: Sexualized, violent, or threatening language and imagery; personal attacks, derogatory insults, and trolling; and publishing private information without authorization[^evt-foundation-file-ffdbe3a1e7ee-0ec44588].
 
 # Lifecycle History
 
-- **2026-05-13:** Standardized root file name casing to `CODE_OF_CONDUCT.md` across foundation repositories to satisfy LF community health checks [^evt-foundation-pr-1], [^evt-working-group-proposals-pr-3].
+- Formally established in the `aaif/foundation` repository as the baseline community conduct standard[^evt-foundation-file-ffdbe3a1e7ee-0ec44588].
 
-[^evt-foundation-pr-1]: https://github.com/aaif/foundation/pull/1
-[^evt-working-group-proposals-pr-3]: https://github.com/aaif/working-group-proposals/pull/3
+[^evt-foundation-file-ffdbe3a1e7ee-0ec44588]: https://github.com/aaif/foundation/blob/8df4e5b4087f2dcd5fbc77b702f68b1fc7418693/CODE_OF_CONDUCT.md

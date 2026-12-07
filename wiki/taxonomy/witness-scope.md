@@ -1,44 +1,43 @@
 ---
 type: taxonomy
 title: Witness Scope
-description: Taxonomy classification designating the custody category of an entity
-  holding or attesting an agent action record.
-resource: https://github.com/aaif/ws-taxonomy-landscape/issues/53
+description: Taxonomy classification designating the custody category and observation
+  vantage point of an entity attesting an agent execution record.
+resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-05.md
 tags:
 - taxonomy
+- observability
+- attestation
 - evidence
-- witness
-- custody
-- verification
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-10-12T10:28:04.381282+00:00'
+  at: '2026-12-07T10:45:45.622050+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-issue-53
-  resource: https://github.com/aaif/ws-taxonomy-landscape/issues/53
-  author: narko4u
-  last_modified: '2026-09-20T02:32:57+00:00'
+- id: evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a
+  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-05.md
+  author: Junjie Bu
+  last_modified: '2026-12-01T10:57:10-08:00'
 ---
 
 # Overview
-`witness_scope` designates the custody category of a witness that holds or attests a record about an agent action [^evt-ws-taxonomy-landscape-issue-53]. It isolates the question of who retains possession of the record from whether the underlying content is technically forgeable by the subject it describes [^evt-ws-taxonomy-landscape-issue-53].
 
-# Architecture / Specification
-The taxonomy partitions witness custody across three distinct levels [^evt-ws-taxonomy-landscape-issue-53]:
-- **`SELF`**: The record is held by the agent itself or its immediate local execution runtime [^evt-ws-taxonomy-landscape-issue-53].
-- **`PEER`**: The record is held or attested by an immediate counterparty participating in the same shared transaction or agreement [^evt-ws-taxonomy-landscape-issue-53].
-- **`EXTERNAL`**: The record is held or attested by an independent party operating outside the bilateral relationship [^evt-ws-taxonomy-landscape-issue-53].
+Witness scope defines the custody category and structural vantage point of an observer attesting to an agent's execution records or runtime behavior [^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a]. It categorizes the independence and authority of the telemetry source, establishing whether observation data is captured by internal harness instrumentation, an intermediary proxy, or a detached external witness.
 
-### Separation of Custody and Forgeability
-Witness scope captures record custody rather than forgeability vantage [^evt-ws-taxonomy-landscape-issue-53]. For example, an `EXTERNAL` party holding an execution record may still hold an unverifiable account if it relies on symmetric keys or self-reported data produced by the emitting agent [^evt-ws-taxonomy-landscape-issue-53]. Witness scope is formally paired with a planned companion contrast term, `verification-basis`, which addresses the substrate versus artifact vantage axis [^evt-ws-taxonomy-landscape-issue-53].
+# Specification
+
+During taxonomy triage, the Taxonomy and Landscape Workstream retained witness scope as an essential Observability and Traceability concept while folding the former entry for self-reported telemetry directly into its scope notes [^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a]. Under this classification:
+
+- **Self-Reported Scope**: Telemetry emitted directly by an agent runtime or model harness without independent boundary verification [^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a].
+- **Intermediary Scope**: Telemetry captured by transport proxies, gateways, or policy enforcement points situated along communication paths.
+- **Independent Witness Scope**: Telemetry and cryptographic receipts produced by isolated runtimes, operating system kernels, or hardware roots of trust.
 
 # Lifecycle History
-Proposed in issue #53 within the Taxonomy and Landscape workstream following cross-organization discussions within the OWASP GenAI-Security-Project agent-control-standard milestone [^evt-ws-taxonomy-landscape-issue-53].
+
+Evaluated and formally retained in the master taxonomy on 2026-10-05 [^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a]. The related term `self-reported` was culled as redundant with plain English and merged into the descriptive scope criteria of witness scope [^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a].
 
 # References
-- [Self-Reported](../taxonomy/self-reported.md)
-- [Evidence Strength Labels](../taxonomy/evidence-strength-labels.md)
-- [Taxonomy and Landscape Working Group](../working-groups/taxonomy-and-landscape.md)
 
-[^evt-ws-taxonomy-landscape-issue-53]: https://github.com/aaif/ws-taxonomy-landscape/issues/53
+- [ws-taxonomy-landscape Meeting Notes (2026-10-05)](https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-05.md)
+
+[^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-05.md

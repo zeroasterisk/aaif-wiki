@@ -1,47 +1,48 @@
 ---
 type: pattern
-title: Proposal/Execution Split
-description: Architectural governance pattern separating intent proposal, authorization
-  decisions, and workflow execution into distinct, independently auditable roles.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md
+title: Proposal-Execution Split Pattern
+description: Architectural governance pattern separating intent generation, authorization,
+  and execution while requiring explicit principal identity inputs.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/66
 tags:
-- pattern
-- workflows
 - governance
-- authorization
+- patterns
+- workflows
+- security
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:31:04.179876+00:00'
+  at: '2026-12-07T10:46:43.453972+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md
-  author: Yaron Schneider
-  last_modified: '2026-11-05T08:38:51-08:00'
-- id: evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/patterns/proposal-execution-split.md
-  author: Zayne Turner
-  last_modified: '2026-11-05T08:39:07-08:00'
+- id: evt-wg-workflows-and-process-integration-pr-66
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/66
+  author: smcd
+  last_modified: '2026-12-03T05:28:06+00:00'
 ---
 
 # Overview
-The Proposal/Execution Split is an architectural pattern that enforces authorization and attribution boundaries when intent originates from a probabilistic agent[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2]. It divides workflow progression into three distinct roles: the proposer (agent generating data), the authorization authority (human or policy evaluating the exact proposal), and the executor (system enacting the authorized payload)[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
 
-By separating intent from execution, the pattern ensures that models never directly hold execution credentials or capabilities for protected operations[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
+The Proposal-Execution Split pattern isolates the generation of an operational intent from its policy evaluation and downstream runtime execution [^evt-wg-workflows-and-process-integration-pr-66]. By establishing strict separation between agent planning and action dispatch, workflows ensure that proposed actions cannot be executed directly by the proposing agent without passing through an authorized policy decision point [^evt-wg-workflows-and-process-integration-pr-66].
+
+Under proposed refinements, policy evaluation explicitly treats the parties for whom a run acts—specifically the accountable principal and the person or entity directing the agent—as required input parameters [^evt-wg-workflows-and-process-integration-pr-66]. Any evaluation where represented parties are missing or unresolved fails closed by default, preventing execution without valid delegated authority [^evt-wg-workflows-and-process-integration-pr-66].
 
 # Architecture / Specification
-The pattern establishes clear responsibilities across three execution stages:
-1. **Proposer (Agent)**: Generates an immutable proposal data payload rather than directly executing actions. The agent lacks access to protected execution credentials[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
-2. **Authorization Authority (Gate)**: Evaluates the exact proposal data against human judgment or versioned policy rules. Absent, expired, or invalid decisions default to closed status[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
-3. **Executor (Workflow-Controlled System)**: An execution capability uninvokable by the agent that receives the approved payload and executes the external effect idempotently[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
 
-### Usage in Reference Architectures
-This pattern serves as a foundational building block for:
-- [Single-Agent Process with Human Approval](../architectures/single-agent-human-approval.md)[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2]
-- [Bounded Autonomous Remediation](../architectures/bounded-autonomous-remediation.md)[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2]
+The pattern introduces distinct boundaries between intent proposal, decisioning, and execution:
+
+- **Intent Proposal**: The agent constructs a candidate payload detailing proposed actions and parameters without holding execution privileges.
+- **Policy Evaluation**: An independent Policy Decision Point evaluates candidate proposals against versioned policies, evaluating required contextual inputs including the principal and the directing party [^evt-wg-workflows-and-process-integration-pr-66]. If any required authority or represented party is omitted, the decision fails closed [^evt-wg-workflows-and-process-integration-pr-66].
+- **Execution Dispatch**: Upon successful verification, an execution runner triggers target systems using bounded credentials never exposed to the proposing agent.
 
 # Lifecycle History
-Authored under the Reference Architectures workstream of the [Workflows & Process Integration Working Group](../working-groups/workflows-and-process-integration.md), this pattern formalized the structural separation of intent and effect for probabilistic agentic workflows[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e][^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2].
 
-[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e]: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md
-[^evt-wg-workflows-and-process-integration-file-e3cb5264d4e0-832c48c2]: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/patterns/proposal-execution-split.md
+Originally framed as a foundational runtime pattern within the Workflows and Process Integration Working Group, PR #66 introduced explicit invariant requirements ensuring represented parties are mandatory decision inputs rather than defaulting to permissive execution [^evt-wg-workflows-and-process-integration-pr-66].
+
+# References
+
+- [../taxonomy/mandate.md](../taxonomy/mandate.md)
+- [../taxonomy/principal.md](../taxonomy/principal.md)
+- [../patterns/human-approval-gate.md](../patterns/human-approval-gate.md)
+- [../working-groups/workflows-and-process-integration.md](../working-groups/workflows-and-process-integration.md)
+
+[^evt-wg-workflows-and-process-integration-pr-66]: https://github.com/aaif/wg-workflows-and-process-integration/pull/66

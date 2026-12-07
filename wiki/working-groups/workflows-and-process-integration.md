@@ -1,47 +1,37 @@
 ---
 type: working-group
-title: Workflows and Process Integration Working Group
-description: AAIF technical working group establishing reference architectures, workflow
-  patterns, and empirical integration baselines for agentic automation.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/issues/65
+title: Workflows & Process Integration Working Group
+description: AAIF technical working group establishing shared workflow models, runtime
+  primitives, orchestration patterns, and reference architectures.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b26c3390db49bc14bfb71db79eebf41dc499948/reporting/2026-10-report.md
 tags:
+- governance
 - working-group
 - workflows
-- governance
+- orchestration
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:37:36.291074+00:00'
+  at: '2026-12-07T10:43:42.562082+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-issue-65
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/issues/65
-  author: itafra
-  last_modified: '2026-11-19T15:48:31+00:00'
-- id: evt-wg-workflows-and-process-integration-pr-64
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/64
-  author: yaron2
-  last_modified: '2026-11-23T04:29:24+00:00'
+- id: evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b26c3390db49bc14bfb71db79eebf41dc499948/reporting/2026-10-report.md
+  author: Yaron Schneider
+  last_modified: '2026-11-30T20:42:07-08:00'
 ---
 
 # Overview
-The Workflows and Process Integration Working Group defines reusable patterns, integration standards, and reference architectures governing autonomous and human-in-the-loop agentic workflows.
+The Workflows & Process Integration Working Group (WG Workflows & Process Integration) develops vendor-neutral workflow orchestration models, reusable runtime execution primitives, and standardized reference architectures for production agent deployments within the Agentic AI Foundation (AAIF)[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022]. Chaired by Yaron Schneider (Diagrid) and Adam Seligman (Workato), the working group bridges practical enterprise workflow patterns with formal agent governance, lifecycle models, and boundary controls[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022].
 
 # Architecture / Specification
-The working group designs workflow primitives, boundary controls, and coordination patterns connecting agents to humans, tools, and enterprise processes. Key areas of focus include approval checkpoints, bounded convergence loops, and human-in-the-loop review boundaries.
+The working group organizes its technical program across three primary workstreams:
+
+- **Reference Architectures**: Develops end-to-end architectures and component patterns. Deliverables include the single-agent human approval architecture ([`../architectures/single-agent-human-approval.md`](../architectures/single-agent-human-approval.md)), bounded autonomous remediation ([`../architectures/bounded-autonomous-remediation.md`](../architectures/bounded-autonomous-remediation.md)), and multi-agent architectures such as Parallel Research and Merge ([`../architectures/parallel-research-and-merge.md`](../architectures/parallel-research-and-merge.md))[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022]. Architectural composition adheres to a strict hierarchy where workflow primitives form patterns, and patterns compose reference architectures[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022].
+- **Runtime Primitives**: Formalizes twelve foundational runtime primitives (P01 through P12) captured in architectural decision records, defining explicit boundaries, dispatch mechanisms, and state handoffs without hardcoding runtime implementations[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022].
+- **Critical Use Cases**: Analyzes real-world production deployment shapes across enterprise domains. The workstream maintains a formal Use Case Inventory spanning 88 use cases across 15 industry sectors and an analytical classification schema, both approved by plenary member vote in October 2026[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022].
 
 # Lifecycle History
-In October 2026, the working group filed its monthly operational report [^evt-wg-workflows-and-process-integration-pr-64] and initiated an exploratory track on reference architectures for agent-led product development and continuous improvement [^evt-wg-workflows-and-process-integration-issue-65]. This exploration addresses an ongoing multi-agent product lifecycle across six iterative stages:
-1. Understand the problem by gathering customer evidence and defining outcomes.
-2. Develop an approach evaluating feasibility, user experience, commercial, and legal dimensions.
-3. Build and validate solutions with automated tests and customer feedback.
-4. Deliver and support adoption.
-5. Measure performance against target outcomes.
-6. Improve and revise solutions or redirect focus based on operational findings.
+- **October 2026**: Plenary vote approved the 88-entry Use Case Inventory and Classification Schema as formal WG artifacts[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022]. Upstream taxonomy integration merged definitions for Discovery, Handoff, Activity, Agentic workflow, Agentic lifecycle, Determinism, and Orchestration into the cross-WG taxonomy[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022]. PR #54 established 12 runtime primitives, and PR #56 introduced the first multi-agent architecture ("Parallel Research and Merge")[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022].
+- **November 2026**: PR #53 merged clarifying that single-agent approval denotes a single agent requesting human sign-off rather than a whole workflow constrained to a solitary agent[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022].
 
-The proposed reference architecture explores a personal assistant role orchestrating domain-specialist agents across organizational boundaries, escalating questions to product managers whenever decisions exceed an agent's mandate [^evt-wg-workflows-and-process-integration-issue-65].
-
-# References
-- [Workflows and Process Integration Repository](https://github.com/aaif/wg-workflows-and-process-integration)
-
-[^evt-wg-workflows-and-process-integration-issue-65]: https://github.com/aaif/wg-workflows-and-process-integration/issues/65
-[^evt-wg-workflows-and-process-integration-pr-64]: https://github.com/aaif/wg-workflows-and-process-integration/pull/64
+[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b26c3390db49bc14bfb71db79eebf41dc499948/reporting/2026-10-report.md

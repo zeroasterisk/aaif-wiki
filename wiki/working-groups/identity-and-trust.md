@@ -1,45 +1,36 @@
 ---
 type: working-group
 title: Identity and Trust Working Group
-description: Technical working group establishing vendor-neutral standards, verification
-  models, and test vectors for agent identity, delegation, and trust verification.
-resource: https://github.com/aaif/wg-identity-and-trust/pull/31
+description: AAIF technical working group establishing vendor-neutral agent identity
+  models, verifiable delegation chains, and trust verification architectures.
+resource: https://github.com/aaif/wg-identity-and-trust/issues/25
 tags:
-- identity
 - working-group
+- identity
 - trust
-- attestation
-- authorization
+- governance
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:40:56.913688+00:00'
+  at: '2026-12-07T10:39:26.630881+00:00'
 sources:
-- id: evt-wg-identity-and-trust-pr-31
-  resource: https://github.com/aaif/wg-identity-and-trust/pull/31
-  author: wlad232
-  last_modified: '2026-11-30T04:50:02+00:00'
-- id: evt-wg-identity-and-trust-issue-32
-  resource: https://github.com/aaif/wg-identity-and-trust/issues/32
-  author: wlad232
-  last_modified: '2026-11-30T04:50:05+00:00'
+- id: evt-wg-identity-and-trust-issue-25
+  resource: https://github.com/aaif/wg-identity-and-trust/issues/25
+  author: kevinhammond
+  last_modified: '2026-11-15T10:54:44+00:00'
 ---
 
 # Overview
-
-The AAIF Identity and Trust Working Group establishes vendor-neutral standards, architectural patterns, and conformance verification frameworks for agent identity, cryptographic attestation, authority delegation, and verifiable credentials [^evt-wg-identity-and-trust-pr-31]. The working group ensures that AI agents operate under verifiable mandates originating from authenticated principals without risking authority elevation or undetectable spoofing.
+The Identity and Trust Working Group establishes vendor-neutral standards, reference architectures, and protocols for autonomous agent identity, verifiable delegation, and credential lifecycle management across organizational boundaries[^evt-wg-identity-and-trust-issue-25]. The group focuses on establishing verifiable provenance, cryptographic delegation chains, and tamper-evident attestation records for agentic interactions[^evt-wg-identity-and-trust-issue-25].
 
 # Architecture / Specification
-
-The working group manages several core initiatives across identity and attestation architectures:
-
-- **Identity and Attestation Primitives**: Authoring specifications such as [agent-identity-primitives](../standards/agent-identity-primitives.md) and [agent-network-protocol](../standards/agent-network-protocol.md).
-- **Conformance Evaluation (Round 2 Records)**: Developing the [delegated-authority-conformance-cases](../resources/delegated-authority-conformance-cases.md) matrix, evaluating runtime baselines (e.g., Radiolaria) against standardized appendix cases using machine-readable validation schemas (`case-record.schema.json`) [^evt-wg-identity-and-trust-pr-31, ^evt-wg-identity-and-trust-issue-32].
-- **Clerical Maintainer Roles**: Utilizing designated maintainers to validate record formatting, compute SHA-256 evidence digests, manage replay bundles, and maintain cross-implementation comparison indexes while observing clear conflict-of-interest separations [^evt-wg-identity-and-trust-issue-32].
+The working group's scope and reference architecture initiatives encompass:
+- **Reference Architecture Viewpoints**: Developing architectural views aligned with ISO/IEC/IEEE 42010, including an operational viewpoint defining stakeholder concerns (C1–C6), actor models, and authority propagation rules (R1–R13)[^evt-wg-identity-and-trust-issue-25].
+- **Delegation and Authority Models**: Standardizing patterns for authority attenuation, shared invocation limits, multi-parent delegations, and cross-organizational authority traversal[^evt-wg-identity-and-trust-issue-25].
+- **Conformance and Verification**: Evaluating operational scenarios (S1–S12) and authority-at-dispatch boundary cases to provide formal test suites for candidate conformance validation in [resources/delegated-authority-conformance-cases](../resources/delegated-authority-conformance-cases.md)[^evt-wg-identity-and-trust-issue-25].
+- **Actor and Role Definitions**: Exploring formal actor-model roles, including proposed explicit Approver and Auditor roles within delegation and governance chains[^evt-wg-identity-and-trust-issue-25].
 
 # Lifecycle History
+- Proposed an ISO/IEC/IEEE 42010 operational viewpoint specification, actor model, and 12 operational scenarios for the Identity Reference Architecture in Issue #25[^evt-wg-identity-and-trust-issue-25].
 
-Active working group within the AAIF. Ongoing work includes Round 2 conformance mapping and schema review introduced in PR #31 and Issue #32 [^evt-wg-identity-and-trust-pr-31, ^evt-wg-identity-and-trust-issue-32].
-
-[^evt-wg-identity-and-trust-issue-32]: https://github.com/aaif/wg-identity-and-trust/issues/32
-[^evt-wg-identity-and-trust-pr-31]: https://github.com/aaif/wg-identity-and-trust/pull/31
+[^evt-wg-identity-and-trust-issue-25]: https://github.com/aaif/wg-identity-and-trust/issues/25

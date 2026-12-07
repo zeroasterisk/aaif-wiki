@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-workflows-and-process-integration-pr-67",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-workflows-and-process-integration",
+  "reference_id": "PR#67",
+  "title": "[Report] 2026-11",
+  "timestamp": "2026-12-04T18:34:18Z",
+  "author": "yaron2",
+  "url": "https://github.com/aaif/wg-workflows-and-process-integration/pull/67",
+  "summary": "Report for Nov' 26.",
+  "pointers": [],
+  "inline_text": "Report for Nov' 26.",
+  "labels": []
+}

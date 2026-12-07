@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-foundation-issue-9",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/foundation",
+  "reference_id": "ISSUE#9",
+  "title": "Question About Your Content Submission Process",
+  "timestamp": "2026-12-04T09:18:28Z",
+  "author": "stuart123",
+  "url": "https://github.com/aaif/foundation/issues/9",
+  "summary": "Hi Team,\n\nThank you for providing the content submission form.\n\nWe are interested in contributing an original, educational article from SumaSoft that would be relevant to your audience.\n\nBefore preparing the complete article, I wanted to check whether you accept topic proposals f...",
+  "pointers": [],
+  "inline_text": "Hi Team,\n\nThank you for providing the content submission form.\n\nWe are interested in contributing an original, educational article from SumaSoft that would be relevant to your audience.\n\nBefore preparing the complete article, I wanted to check whether you accept topic proposals for editorial review. We would be happy to share a brief outline and develop the full article once the topic is approved.\n\nPlease let me know if this approach works with your submission process.\n\nBest regards,\nSumaSoft Team",
+  "labels": []
+}

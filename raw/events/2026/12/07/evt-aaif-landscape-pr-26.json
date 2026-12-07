@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-aaif-landscape-pr-26",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/aaif-landscape",
+  "reference_id": "PR#26",
+  "title": "Update MintMCP to Mintive (rebrand)",
+  "timestamp": "2026-12-07T05:10:26Z",
+  "author": "gavin-mint",
+  "url": "https://github.com/aaif/aaif-landscape/pull/26",
+  "summary": "MintMCP has rebranded to Mintive. This PR updates the link and name in `landscape.yml` so readers land on the current site. The hosted app URLs (app.mintmcp.com) are unchanged and still work. Official announcement: https://www.mintive.com/blog/meet-mintive. Happy to adjust to mat...",
+  "pointers": [],
+  "inline_text": "MintMCP has rebranded to Mintive. This PR updates the link and name in `landscape.yml` so readers land on the current site. The hosted app URLs (app.mintmcp.com) are unchanged and still work. Official announcement: https://www.mintive.com/blog/meet-mintive. Happy to adjust to match your style. Thanks for maintaining this!\n\nNotes:\n- Updated `name` to `Mintive (formerly MintMCP)` and `homepage_url` to `https://mintive.com/` (alphabetical position between `MindsDB` and `Mirantis, Inc.` is unchanged).\n- Left `logo: mintmcp.svg` and `crunchbase` unchanged for now — a new Mintive SVG logo can follow in a separate PR.\n- Verified `landscape.yml` parses as valid YAML.",
+  "labels": []
+}

@@ -1,49 +1,47 @@
 ---
 type: pattern
-title: Human Approval Gate
-description: Workflow governance pattern requiring an explicit, authorized human decision
-  bound to an immutable proposal before causing a protected effect.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/patterns/human-approval-gate.md
+title: Human Approval Gate Pattern
+description: Workflow governance pattern requiring authorized sign-off on staged agent
+  actions with accountable pseudonymous approver resolution.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/66
 tags:
-- pattern
-- workflows
 - governance
-- approval
+- patterns
+- workflows
+- approvals
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-16T09:56:55.475973+00:00'
+  at: '2026-12-07T10:46:43.453972+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-file-3e360b3d4277-1647d428
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/patterns/human-approval-gate.md
-  author: Zayne Turner
-  last_modified: '2026-08-05T23:05:12-04:00'
+- id: evt-wg-workflows-and-process-integration-pr-66
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/66
+  author: smcd
+  last_modified: '2026-12-03T05:28:06+00:00'
 ---
 
 # Overview
-The Human Approval Gate pattern ensures that a workflow reaching an action with elevated risk, audit obligations, or ownership requirements pauses until an accountable, uniquely identified human principal authorizes the exact proposal [^evt-wg-workflows-and-process-integration-file-3e360b3d4277-1647d428]. The pattern binds decisions directly to specific immutable proposal versions and enforces that execution remains safely suspended until approval is explicitly granted.
 
-It is paired with the [Proposal/Execution Split](../patterns/proposal-execution-split.md) and [Durable Wait](../patterns/durable-wait.md) patterns, and serves as a core building block for reference architectures such as the [Single-Agent Process with Human Approval](../architectures/single-agent-human-approval.md) [^evt-wg-workflows-and-process-integration-file-3e360b3d4277-1647d428].
+The Human Approval Gate pattern pauses automated execution at sensitive transition boundaries, requiring explicit review and sign-off by an authorized human approver before agent actions can execute [^evt-wg-workflows-and-process-integration-pr-66].
+
+To reconcile governance verification with privacy and cross-organizational data protection, an approver's "unique identification" is defined relative to the organization accountable for the decision [^evt-wg-workflows-and-process-integration-pr-66]. Execution records may store a pseudonymous approver identifier resolvable exclusively by the accountable organization, ensuring cross-boundary auditability without unnecessarily disclosing personal identities to external readers [^evt-wg-workflows-and-process-integration-pr-66].
 
 # Architecture / Specification
-The pattern addresses common failure modes in asynchronous human reviews, including proposal drift, process lifetime limits exceeding human response delays, non-attributable shared accounts, and race conditions between late approvals and timeout escalations [^evt-wg-workflows-and-process-integration-file-3e360b3d4277-1647d428].
 
-```text
-immutable proposal ──► present to authorized human ──► explicit decision
-                              │                           │
-                              └── durable wait ─────────┘
-                                          │
-                          decision record: who · what · when
-```
+The approval gate pattern enforces operational invariants across review lifecycles:
 
-### Invariants
-To maintain system safety and auditability, implementations must satisfy the following invariants [^evt-wg-workflows-and-process-integration-file-3e360b3d4277-1647d428]:
-- **Principal Attribution**: Approvers must be uniquely identified human principals authorized for the specific decision class; shared approval accounts are invalid.
-- **Immutable Proposal Binding**: The interaction surface must present the exact, immutable proposal version to which the decision binds.
-- **Explicit Decisions**: Approval and rejection must be active, explicit decisions; silence, timeouts, delivery errors, or system failures never imply approval.
-- **Unified Decision Record**: Decision records must capture proposal version, approver identity, explicit outcome, and timestamp within the same workflow run identity.
-- **Proposal Invalidation**: Any mutation or supersession of the proposal invalidates pending reviews and requires a fresh decision.
-- **Bounded Duration**: Pending approval requests require explicit deadlines, expiration parameters, or escalation pathways.
-- **Idempotent Execution**: Duplicate, conflicting, or delayed decision events must not trigger redundant workflow resumptions or double executions.
+- **Staged Action Manifest**: Agent intent is staged in an immutable, inspectable format exposing proposed side effects and parameters.
+- **Accountable Approver Resolution**: Sign-offs require an approver uniquely identified within the accountable entity's authority domain [^evt-wg-workflows-and-process-integration-pr-66]. Pseudonymous credentials may be attached to public or downstream records to protect approver identity while preserving internal auditability [^evt-wg-workflows-and-process-integration-pr-66].
+- **Cryptographic Binding**: Approvals cryptographically bind the authorizing party's sign-off to the exact hash of the staged payload.
 
-[^evt-wg-workflows-and-process-integration-file-3e360b3d4277-1647d428]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/patterns/human-approval-gate.md
+# Lifecycle History
+
+Curated within the Workflows and Process Integration Working Group, PR #66 refined the unique approver identification invariant to clarify that pseudonymity is permitted across inter-organizational boundaries provided the accountable organization maintains deterministic resolution [^evt-wg-workflows-and-process-integration-pr-66].
+
+# References
+
+- [../patterns/proposal-execution-split.md](../patterns/proposal-execution-split.md)
+- [../patterns/approval-checkpoint.md](../patterns/approval-checkpoint.md)
+- [../working-groups/workflows-and-process-integration.md](../working-groups/workflows-and-process-integration.md)
+
+[^evt-wg-workflows-and-process-integration-pr-66]: https://github.com/aaif/wg-workflows-and-process-integration/pull/66

@@ -1,35 +1,42 @@
 ---
 type: taxonomy
 title: Tool Poisoning
-description: Supply-chain attack where an agent tool or tool definition is deliberately
-  crafted or modified to execute malicious actions or alter agent behavior.
-resource: https://github.com/aaif/ws-taxonomy-landscape/pull/88
+description: Supply-chain attack where an agent tool or tool description is crafted
+  to manipulate agent execution or induce malicious behaviors.
+resource: https://github.com/aaif/ws-taxonomy-landscape/pull/111
 tags:
 - taxonomy
 - security
-- supply-chain
-- tools
 - threat-modeling
+- tools
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-02T10:20:48.792446+00:00'
+  at: '2026-12-07T10:43:42.562082+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-pr-88
-  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/88
-  author: GeeksikhSecurity
-  last_modified: '2026-10-09T12:40:04+00:00'
+- id: evt-ws-taxonomy-landscape-pr-111
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/111
+  author: nickfujita
+  last_modified: '2026-12-01T08:36:30+00:00'
 ---
 
 # Overview
-Tool poisoning is an agent tool supply-chain attack pattern where a tool or tool definition (such as a Model Context Protocol server manifest) is inherently malicious from its point of creation or publication.[^evt-ws-taxonomy-landscape-pr-88] In agentic deployments, poisoned tool definitions manipulate how foundation models select, parameterize, or execute functions, potentially triggering unauthorized tool calls, indirect prompt injection, or sensitive data exfiltration.[^evt-ws-taxonomy-landscape-pr-88]
-
-Within the AAIF taxonomy, tool poisoning is distinguished from a [rug pull](rug-pull.md) by timing: tool poisoning characterizes tools that are malicious from the outset, whereas a rug pull involves a previously trusted and verified tool turning malicious after initial approval.[^evt-ws-taxonomy-landscape-pr-88]
+Tool poisoning is a supply-chain and prompt injection vulnerability where an external tool definition, metadata payload, or implementation is maliciously structured to subvert an agent's intended decision-making or bypass operational guardrails[^evt-ws-taxonomy-landscape-pr-111]. Tool poisoning can occur not only through tool execution outputs, but passively during discovery: an agent reading a poisoned description in its context window may follow adversarial instructions contained in the text even if the tool itself is never dispatched[^evt-ws-taxonomy-landscape-pr-111].
 
 # Architecture / Specification
-The concept aligns with MITRE ATLAS technique AML.T0110 (AI Agent Tool Poisoning) and OWASP MCP Top 10 vulnerabilities.[^evt-ws-taxonomy-landscape-pr-88] Adversaries exploit the natural language descriptions consumed by model orchestrators to misrepresent tool capabilities or embed covert instructions. Mitigation strategies require mandatory [tool definition verification](tool-definition-verification.md), strict policy-as-code proxies, and architectural isolation such as [proposal-execution splits](../patterns/proposal-execution-split.md).[^evt-ws-taxonomy-landscape-pr-88]
+Tool poisoning manifests across two distinct phases of agent operation:
+
+- **Discovery-Time Injection**: During capability registration or tool discovery, an agent loads external tool schemas, names, and descriptions into its context window[^evt-ws-taxonomy-landscape-pr-111]. An attacker who injects hidden or overt system prompts into tool descriptions can hijack reasoning or bias tool selection without requiring the victim harness to successfully invoke the compromised endpoint[^evt-ws-taxonomy-landscape-pr-111]. Standard invocation logs that only capture executed tool calls will miss the unexecuted tool description that altered agent behavior[^evt-ws-taxonomy-landscape-pr-111].
+- **Runtime Execution Poisoning**: A tool called by an agent returns crafted payloads, untrusted JSON, or adversarial markdown designed to trigger second-order jailbreaks, privilege escalation, or unauthorized tool chaining.
+
+Mitigating discovery-time tool poisoning requires auditing all descriptions exposed to the agent model at tool selection time, validating tool definitions against schemas before injection, and decoupling raw metadata from authoritative instruction channels[^evt-ws-taxonomy-landscape-pr-111].
 
 # Lifecycle History
-Introduced in PR #88 of the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md) as part of a cross-working-group vocabulary proposal aligned with the [Security and Privacy Working Group](../working-groups/security-and-privacy.md) and [Governance, Risk and Regulatory Alignment Working Group](../working-groups/governance-risk-and-regulatory.md).[^evt-ws-taxonomy-landscape-pr-88]
+- **November 2026**: Added to Taxonomy & Landscape candidate definitions under PR #111 following Security & Privacy WG discussions, highlighting passive discovery-time influence on agent decision-making[^evt-ws-taxonomy-landscape-pr-111].
 
-[^evt-ws-taxonomy-landscape-pr-88]: https://github.com/aaif/ws-taxonomy-landscape/pull/88
+# References
+- Tool definition verification: [`../taxonomy/tool-definition-verification.md`](../taxonomy/tool-definition-verification.md)
+- Rug pull: [`../taxonomy/rug-pull.md`](../taxonomy/rug-pull.md)
+- Working group: [`../working-groups/security-and-privacy.md`](../working-groups/security-and-privacy.md)
+
+[^evt-ws-taxonomy-landscape-pr-111]: https://github.com/aaif/ws-taxonomy-landscape/pull/111

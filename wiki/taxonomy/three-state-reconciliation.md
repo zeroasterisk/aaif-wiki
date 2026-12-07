@@ -1,31 +1,45 @@
 ---
 type: taxonomy
 title: Three-State Reconciliation
-description: Evaluation model comparing an agent claim against independent observation
-  across agreement, contradiction, and absence of independent evidence.
-resource: https://github.com/aaif/ws-taxonomy-landscape/issues/54
+description: Evaluation model comparing agent self-reported claims against independent
+  boundary observations across agreement, contradiction, and no-independent-evidence
+  states.
+resource: https://github.com/aaif/wg-observability-and-traceability/issues/36
 tags:
 - taxonomy
-- evidence
-- verification
 - telemetry
-status: draft
+- observability
+- evidence
+- wg-observability-and-traceability
+status: deprecated
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:02:29.790385+00:00'
+  at: '2026-12-07T10:01:37.641549+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-issue-54
-  resource: https://github.com/aaif/ws-taxonomy-landscape/issues/54
+- id: evt-wg-observability-and-traceability-issue-36
+  resource: https://github.com/aaif/wg-observability-and-traceability/issues/36
   author: narko4u
-  last_modified: '2026-09-20T02:33:08+00:00'
+  last_modified: '2026-09-19T04:54:01+00:00'
 ---
 
 # Overview
-Three-state reconciliation is an evaluation model that compares an agent claim against an independent observation and resolves into one of three explicit states: agreement, contradiction, or no independent evidence[^evt-ws-taxonomy-landscape-issue-54].
+
+Three-state reconciliation is an evaluation and evidence model that assesses an agent's self-reported execution claims against independent boundary observations across three distinct states: agreement, contradiction, and the explicit absence of independent evidence[^evt-wg-observability-and-traceability-issue-36]. Rather than treating unobserved boundary events as silent confirmations or negative defaults, the framework requires independent witness channels to explicitly corroborate or disprove internal agent telemetry[^evt-wg-observability-and-traceability-issue-36].
 
 # Architecture / Specification
-Standard two-state reconciliation models collapse outcomes into binary matched or unmatched categories, treating the lack of an observation as a silent default[^evt-ws-taxonomy-landscape-issue-54]. Three-state reconciliation treats the absence of independent evidence as an explicit, first-class outcome so auditors can distinguish between a claim verified as consistent versus a claim where nothing observed or checked it[^evt-ws-taxonomy-landscape-issue-54].
 
-The model was formulated in the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md) in the context of using control-plane telemetry as an evidence source to reconcile agent action claims against independent boundary observations[^evt-ws-taxonomy-landscape-issue-54].
+The evaluation model separates evidence assessment along two primary dimensions prior to reconciliation[^evt-wg-observability-and-traceability-issue-36]:
 
-[^evt-ws-taxonomy-landscape-issue-54]: https://github.com/aaif/ws-taxonomy-landscape/issues/54
+1. **Observation Source:** Designates where the evidence originated across the system boundary, distinguishing internal agent/runtime self-reports from independent boundary observers such as tools, API gateways, proxies, or downstream infrastructure[^evt-wg-observability-and-traceability-issue-36].
+2. **Observation Relationship:** Categorizes the epistemological claim of the observed signal relative to the action, including direct observation, corroborating evidence, contradictory evidence, or derived telemetry[^evt-wg-observability-and-traceability-issue-36].
+
+Reconciliation evaluates agent claims against boundary signals into three discrete states:
+- **Agreement:** Independent control-plane telemetry directly corroborates and validates the claimed action[^evt-wg-observability-and-traceability-issue-36].
+- **Contradiction:** Independent control-plane telemetry conflicts with or disproves the agent's reported actions or parameter payloads[^evt-wg-observability-and-traceability-issue-36].
+- **No Independent Evidence:** Neither confirming nor disproving telemetry is available from boundary observers, preserving an explicit state of unknown assurance[^evt-wg-observability-and-traceability-issue-36].
+
+# Lifecycle History
+
+Formulated within the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md) to bridge trust gaps between self-reported agent spans and verifiable control-plane logging across runtime boundaries[^evt-wg-observability-and-traceability-issue-36].
+
+[^evt-wg-observability-and-traceability-issue-36]: https://github.com/aaif/wg-observability-and-traceability/issues/36

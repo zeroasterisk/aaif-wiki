@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-ws-taxonomy-landscape-pr-108",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/ws-taxonomy-landscape",
+  "reference_id": "PR#108",
+  "title": "Add culled Identity & Trust taxonomy terms",
+  "timestamp": "2026-12-01T14:41:56Z",
+  "author": "julianna-ciq",
+  "url": "https://github.com/aaif/ws-taxonomy-landscape/pull/108",
+  "summary": "## Summary\n- add `taxonomy/wg-idt.json`\n- include the nine Identity & Trust terms marked `CULL`\n- preserve the working group's definitions and match the `taxonomy.json` entry schema\n\n## Validation\n- `TAXONOMY_DATA_FILE=taxonomy/wg-idt.json node tools/validate-taxonomy.mjs`\n- `npm...",
+  "pointers": [],
+  "inline_text": "## Summary\n- add `taxonomy/wg-idt.json`\n- include the nine Identity & Trust terms marked `CULL`\n- preserve the working group's definitions and match the `taxonomy.json` entry schema\n\n## Validation\n- `TAXONOMY_DATA_FILE=taxonomy/wg-idt.json node tools/validate-taxonomy.mjs`\n- `npm test`",
+  "labels": []
+}

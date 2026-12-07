@@ -1,44 +1,42 @@
 ---
 type: resource
 title: Security and Privacy Design Patterns Catalog
-description: Architectural catalog documenting reusable security and privacy patterns
-  across runtime governance, attestation, and agent control planes.
-resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/reporting/2026-09-report.md
+description: Architectural catalog documenting reusable, implementation-independent
+  security and privacy design patterns for agentic systems.
+resource: https://github.com/aaif/wg-security-and-privacy/blob/a322f52eea70e3bc7c3a0e7d08007fc309ac4dc8/meeting-notes/README.md
 tags:
-- design-patterns
+- architecture
+- patterns
 - security
 - privacy
-- architecture
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:17:39.410204+00:00'
+  at: '2026-12-07T10:25:19.945985+00:00'
 sources:
-- id: evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/reporting/2026-09-report.md
+- id: evt-wg-security-and-privacy-file-d7a6875f36a3-a722423c
+  resource: https://github.com/aaif/wg-security-and-privacy/blob/a322f52eea70e3bc7c3a0e7d08007fc309ac4dc8/meeting-notes/README.md
   author: Alex Frazer
-  last_modified: '2026-10-09T08:54:25-06:00'
-- id: evt-wg-security-and-privacy-pr-25
-  resource: https://github.com/aaif/wg-security-and-privacy/pull/25
-  author: awfrazer
-  last_modified: '2026-10-09T14:54:26+00:00'
+  last_modified: '2026-10-19T09:09:02-04:00'
+- id: evt-wg-security-and-privacy-file-e3f78aaae09b-daf59b93
+  resource: https://github.com/aaif/wg-security-and-privacy/blob/a322f52eea70e3bc7c3a0e7d08007fc309ac4dc8/meeting-notes/2026-10-13.md
+  author: Alex Frazer
+  last_modified: '2026-10-19T09:09:02-04:00'
 ---
 
 # Overview
-The Security and Privacy Design Patterns Catalog is an architectural repository maintained by the [Security and Privacy Working Group](../working-groups/security-and-privacy.md) that formalizes reusable, battle-tested patterns for building secure autonomous agent systems [^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1]. Co-led by Dan Kommatas and Sagar Dashora, the catalog establishes standard structural templates and runtime requirements for agent isolation, authorization boundaries, and control planes [^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1].
-
-The catalog's initial cohort of foundational patterns merged on 2026-09-30 under `workstreams/design-patterns/`, establishing a normative pattern template and runtime pattern specifications [^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1].
+The Security and Privacy Design Patterns Catalog provides an open repository of implementation-independent architectural design patterns addressing security and privacy vulnerabilities in agentic AI deployments [^evt-wg-security-and-privacy-file-d7a6875f36a3-a722423c]. Developed under the Security and Privacy Working Group (`../working-groups/security-and-privacy.md`), the catalog establishes concrete operational templates for policy checkpoints, isolated trust zones, and emergency containment mechanisms [^evt-wg-security-and-privacy-file-e3f78aaae09b-daf59b93].
 
 # Architecture / Specification
-The catalog mandates a standardized architectural pattern template covering intent, threat context, structural participants, invariants, and implementation trade-offs [^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1]. Initial merged pattern entries include:
-- **[Approval Checkpoint](../patterns/approval-checkpoint.md)**: Runtime governance pattern binding execution proposals to human or policy sign-offs before downstream execution [^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1]. Follow-up PR #28 by Rul1an represents the first proposed refinement against the checkpoint model [^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1].
-- **[Kill Switch](../patterns/kill-switch.md)**: Architectural pattern establishing independent out-of-band containment loops to interrupt or terminate rogue or failing agent executions [^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1].
-- **[Attested Isolated Runtime](../patterns/attested-isolated-runtime.md)**: Hardware-enforced isolation pattern safeguarding policy evaluation and cryptographic signing logic from agent execution contexts (originated under PR #11 and consolidated into PR #26) [^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1].
-- **Memory Patterns**: Subsequent pattern development roadmap targets memory-specific isolation and privacy mechanisms [^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1].
 
-# Lifecycle History
-- **2026-07**: Overall catalog structure completed within the workstream [^evt-wg-security-and-privacy-file-440eb159591a-c575359e].
-- **2026-09-30**: PR #26 merged with landing page, mandatory pattern template, and the initial three pattern drafts (Approval Checkpoint, Kill Switch, Attested Isolated Runtime) reviewed by Aditya Gidh and Rul1an [^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1].
-- **2026-09-30**: Follow-up PR #28 opened against the Approval Checkpoint pattern, marking the first public amendment proposed against the catalog [^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1].
+## Pattern Inventory
+The catalog organizes patterns into structural governance, runtime isolation, and emergency control mechanisms [^evt-wg-security-and-privacy-file-d7a6875f36a3-a722423c]:
+- `../patterns/approval-checkpoint.md`: Enforces mandatory authorization checks and validation gates before sensitive agent actions execute [^evt-wg-security-and-privacy-file-e3f78aaae09b-daf59b93].
+- `../patterns/attested-isolated-runtime.md`: Isolates sensitive agent execution, policy decision points, and evidence signing inside attested hardware or sandboxed boundaries [^evt-wg-security-and-privacy-file-e3f78aaae09b-daf59b93].
+- `../patterns/kill-switch.md`: Implements an independent, out-of-band operational interrupt mechanism to immediately halt agent processes upon detected anomalies [^evt-wg-security-and-privacy-file-e3f78aaae09b-daf59b93].
 
-[^evt-wg-security-and-privacy-file-60f28464dd94-24e4fdf1]: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/reporting/2026-09-report.md
+## Lifecycle and Governance
+Pattern proposals undergo review within the Security and Privacy Working Group before merging into the main branch as foundational reference designs for cross-working-group adoption [^evt-wg-security-and-privacy-file-d7a6875f36a3-a722423c].
+
+[^evt-wg-security-and-privacy-file-d7a6875f36a3-a722423c]: https://github.com/aaif/wg-security-and-privacy/blob/a322f52eea70e3bc7c3a0e7d08007fc309ac4dc8/meeting-notes/README.md
+[^evt-wg-security-and-privacy-file-e3f78aaae09b-daf59b93]: https://github.com/aaif/wg-security-and-privacy/blob/a322f52eea70e3bc7c3a0e7d08007fc309ac4dc8/meeting-notes/2026-10-13.md

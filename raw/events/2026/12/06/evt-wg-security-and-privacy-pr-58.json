@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-pr-58",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "PR#58",
+  "title": "Best practices guide: worked example of a readOnlyHint that changed while the tool still writes (Section 3.1)",
+  "timestamp": "2026-12-06T18:39:25Z",
+  "author": "stafordtituss",
+  "url": "https://github.com/aaif/wg-security-and-privacy/pull/58",
+  "summary": "This adds a worked example to Section 3.1, following the discussion of hint drift on the WG list (Alex's introduction of HISTOR's data on 4 December) and the Section 4 thread in #31. It is a joint contribution with Alex (alexar76), and both parts are now in.\n\n**The case.** `proje...",
+  "pointers": [],
+  "inline_text": "This adds a worked example to Section 3.1, following the discussion of hint drift on the WG list (Alex's introduction of HISTOR's data on 4 December) and the Section 4 thread in #31. It is a joint contribution with Alex (alexar76), and both parts are now in.\n\n**The case.** `proje_getir` in `geoproje-mcp` switched `readOnlyHint` from false to true with its description and schemas unchanged, and it still writes a file when the caller passes `kaydet_yolu`. HISTOR recorded 321 tools on 78 servers making the same switch in one month.\n\n**What the example does.** It walks the case through three controls the guide already has:\n1. Section 3.1 asks for tool description hashes at session start. The example shows that a hash over the description and schemas misses this switch, and names the per-tool digest that covers annotations.\n2. Section 4 assigns tiers. The example asks the classifier to read the call, since the write depends on the arguments.\n3. Section 6 asks for evidence after the fact. The example gives four versions of the same call with their results, from published signed records and two reference verifiers.\n\n**The log part, by Alex.** It covers what HISTOR's witnessed log shows before and after its MTL/1.3 revision, the label for 0.8.24, and how a reviewer checks a host's recorded digests against a label with `pair_in_label.py`. Following Alex's suggestion, the runtime invariant above the example now asks for definition hashes covering description, schemas and annotations, which is what the example shows.\n\nThe deliverables README row's Last Modified date is updated.",
+  "labels": []
+}

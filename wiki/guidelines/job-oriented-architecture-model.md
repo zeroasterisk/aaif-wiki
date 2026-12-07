@@ -2,35 +2,40 @@
 type: guideline
 title: Job-Oriented Architecture Model
 description: Architectural guideline organizing AAIF reference architectures around
-  recognizable practitioner jobs rather than raw agent counts.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/decisions/job-oriented-architecture-model.md
+  recognizable practitioner jobs and machine-readable workflow specifications.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/issues/28
 tags:
-- guideline
+- architecture
 - workflows
 - patterns
-- reference-architectures
+- specification
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T09:45:41.098756+00:00'
+  at: '2026-12-07T10:04:24.407452+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-file-f035520d0488-6fefbf62
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/decisions/job-oriented-architecture-model.md
-  author: Zayne Turner
-  last_modified: '2026-08-05T23:05:12-04:00'
+- id: evt-wg-workflows-and-process-integration-issue-28
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/issues/28
+  author: mzagar
+  last_modified: '2026-09-24T00:09:43+00:00'
 ---
 
 # Overview
-The Job-Oriented Architecture Model is an architectural framework proposed within the Workflows and Process Integration Working Group that structures reference architectures around recognizable practitioner jobs rather than raw agent counts [^evt-wg-workflows-and-process-integration-file-f035520d0488-6fefbf62]. In this framework, reference architectures represent complete compositions of capabilities, operational boundaries, guarantees, and exit states designed to achieve a named practitioner objective, whereas workflow patterns serve as modular, independently adoptable solutions to recurring technical problems [^evt-wg-workflows-and-process-integration-file-f035520d0488-6fefbf62].
+The Job-Oriented Architecture Model organizes Agentic AI Foundation (AAIF) reference architectures around recognizable practitioner engineering jobs rather than abstract software patterns.[^evt-wg-workflows-and-process-integration-issue-28]
 
 # Architecture / Specification
-The specification establishes clear architectural relationships across reference artifacts [^evt-wg-workflows-and-process-integration-file-f035520d0488-6fefbf62]:
-- **Reference Architectures**: Composed of reusable patterns, explicit boundaries, operational guarantees, and clear terminal states aligned with a recognizable practitioner job (e.g., single-agent human approval) [^evt-wg-workflows-and-process-integration-file-f035520d0488-6fefbf62].
-- **Patterns**: Independently adoptable building blocks addressing a single recurring workflow concern (such as approval gates, durable waits, or convergence loops), preserving their own invariants, failure modes, and implementation examples across multiple architectures [^evt-wg-workflows-and-process-integration-file-f035520d0488-6fefbf62].
-- **Structural Roles**: Single-agent and multi-agent topologies are treated as structural implementation details within architectures rather than primary top-level taxonomy divisions [^evt-wg-workflows-and-process-integration-file-f035520d0488-6fefbf62].
-- **Validation Mechanics**: Operational use cases and deployment scenarios validate architectures; mismatches identify missing patterns, architecture variants, or distinct practitioner jobs [^evt-wg-workflows-and-process-integration-file-f035520d0488-6fefbf62].
+The model establishes a three-tier structural foundation linking execution problems to documented solutions:[^evt-wg-workflows-and-process-integration-issue-28]
+1. **Reusable Patterns**: Atomic building blocks that resolve recurring workflow challenges (e.g., [../patterns/durable-wait.md](../patterns/durable-wait.md), [../patterns/human-approval-gate.md](../patterns/human-approval-gate.md)).[^evt-wg-workflows-and-process-integration-issue-28]
+2. **Job-Oriented Reference Architectures**: Compositions combining patterns, capability roles, boundary controls, guarantees, and exit states into complete designs for specific engineering jobs (e.g., [../architectures/single-agent-human-approval.md](../architectures/single-agent-human-approval.md)).[^evt-wg-workflows-and-process-integration-issue-28]
+3. **Real-World Scenarios / Use Cases**: Empirical workflows and validation scenarios (e.g., automated invoice processing) demonstrating that a reference architecture satisfies concrete operational constraints.[^evt-wg-workflows-and-process-integration-issue-28]
+
+## North-Star Evolution: Workflow Design Specification (WDS)
+The workstream has introduced two strategic end-state options under review for architectural deliverables:[^evt-wg-workflows-and-process-integration-issue-28]
+- **Option A (Reusable Guidance Only)**: The reference architecture concludes as a human-readable knowledgebase of patterns, architectures, and scenarios, leaving workflow documentation formats to adopting organizations.[^evt-wg-workflows-and-process-integration-issue-28]
+- **Option B (Machine-Readable Workflow Design Specification)**: The reference architecture guides practitioners to compile concrete workflows into a canonical, versioned, schema-valid machine-readable artifact (e.g., YAML-based WDS). From this single source of truth, diagrams, execution views, review materials, and implementation handoffs are deterministically generated.[^evt-wg-workflows-and-process-integration-issue-28]
 
 # Lifecycle History
-Proposed on 2026-07-20 in the Workflows and Process Integration Working Group as a decision record replacing generic single-agent and multi-agent scaffolds with concrete practitioner job architectures [^evt-wg-workflows-and-process-integration-file-f035520d0488-6fefbf62].
+- Proposed and adopted within `wg-workflows-and-process-integration` as the baseline structure for AAIF reference architectures.
+- Expanded via Issue #28 to evaluate specification-driven evolution into machine-readable WDS artifacts.[^evt-wg-workflows-and-process-integration-issue-28]
 
-[^evt-wg-workflows-and-process-integration-file-f035520d0488-6fefbf62]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/decisions/job-oriented-architecture-model.md
+[^evt-wg-workflows-and-process-integration-issue-28]: https://github.com/aaif/wg-workflows-and-process-integration/issues/28

@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-ws-taxonomy-landscape-issue-114",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/ws-taxonomy-landscape",
+  "reference_id": "ISSUE#114",
+  "title": "Term Wizard still references removed taxonomy/taxonomy-data.js after #79",
+  "timestamp": "2026-12-02T22:18:11Z",
+  "author": "aksharprabhudesai",
+  "url": "https://github.com/aaif/ws-taxonomy-landscape/issues/114",
+  "summary": "PR #79 migrated the taxonomy data from `taxonomy/taxonomy-data.js` (`window.AAIF_TAXONOMY`) to `taxonomy/taxonomy.json`, and PR #90 merged shortly after with `taxonomy/wizard.js` still pointing at the old file.\n\nAs a result, the **Propose / Edit Term** tab on the live Taxonomy Ex...",
+  "pointers": [],
+  "inline_text": "PR #79 migrated the taxonomy data from `taxonomy/taxonomy-data.js` (`window.AAIF_TAXONOMY`) to `taxonomy/taxonomy.json`, and PR #90 merged shortly after with `taxonomy/wizard.js` still pointing at the old file.\n\nAs a result, the **Propose / Edit Term** tab on the live Taxonomy Explorer is currently broken:\n\n- `taxonomy/wizard.js` reads `window.AAIF_TAXONOMY || []` (line 62), so the term list is always empty, breaking term autocomplete, existing-term prefill, alias collision checks, and `relatedTerms`/`contrastsWith` validation.\n- `DATA_FILE` (line 24), `localRawText()` (line 559), and the GitHub `/edit/` fallback (line 601) all target `taxonomy/taxonomy-data.js`, which no longer exists (404).\n- Entry formatting (`spliceEntry`, lines 335-387) and the generated `create-pr.sh` script (`buildScript`, lines 396-485) emit JS object literals and search for `window.AAIF_TAXONOMY = [`, which fails against `taxonomy/taxonomy.json` and `npm run check`.\n- `taxonomy/index.html` (line 146) and `taxonomy/README.md` (lines 54-96) still reference `taxonomy/taxonomy-data.js`.\n\n### Proposed fix\n\nUpdate `taxonomy/wizard.js` to load `./taxonomy.json` via `fetch` (matching `taxonomy/app.js`), target `taxonomy/taxonomy.json`, serialize/splice entries as valid JSON in both the browser flow and `create-pr.sh`, and update the stale references in `taxonomy/index.html` and `taxonomy/README.md`.\n\nHappy to open a PR for this.",
+  "labels": []
+}

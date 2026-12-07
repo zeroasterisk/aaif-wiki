@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-governance-risk-and-regulatory-pr-18",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-governance-risk-and-regulatory",
+  "reference_id": "PR#18",
+  "title": "Add deliverables/ folder, template, and AGENTS.md",
+  "timestamp": "2026-12-05T22:31:00Z",
+  "author": "snrism",
+  "url": "https://github.com/aaif/wg-governance-risk-and-regulatory/pull/18",
+  "summary": "Establishes a unified deliverables/ directory for the Governance, Risk & Regulatory Alignment WG, adopting the wg-security-and-privacy AGENTS.md convention with AAIF-compatible YAML frontmatter:\n\n- deliverables/AGENTS.md: Lightweight Draft → Final workflow (WG consensus / Chair s...",
+  "pointers": [],
+  "inline_text": "Establishes a unified deliverables/ directory for the Governance, Risk & Regulatory Alignment WG, adopting the wg-security-and-privacy AGENTS.md convention with AAIF-compatible YAML frontmatter:\n\n- deliverables/AGENTS.md: Lightweight Draft → Final workflow (WG consensus / Chair sign-off, neutrality check, pointer to AAIF Technical Notes publication track).\n- deliverables/_TEMPLATE-deliverable.md: Standard deliverable template with AAIF YAML frontmatter (status, route, version, editors, description, feedback) and CC-BY-4.0 license.\n- deliverables/README.md: Alphabetical deliverables index and contributor quickstart.",
+  "labels": []
+}
