@@ -1,37 +1,40 @@
 ---
 type: taxonomy
 title: Activity
-description: A single, bounded task with defined inputs and outputs that can be tracked
-  to completion within a workflow.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/taxonomy/terms.md
+description: A single, bounded task with defined inputs and outputs tracked within
+  an agentic workflow, merged into agent step in central taxonomy.
+resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-26.md
 tags:
 - taxonomy
 - workflows
-- execution
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T09:50:59.525848+00:00'
+  at: '2026-12-07T10:44:30.253617+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/taxonomy/terms.md
-  author: Mario Zagar
-  last_modified: '2026-08-28T22:43:08-04:00'
-- id: evt-wg-workflows-and-process-integration-pr-31
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/31
-  author: mzagar
-  last_modified: '2026-08-29T02:43:08+00:00'
+- id: evt-ws-taxonomy-landscape-file-31f43c229316-28caca57
+  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-26.md
+  author: Junjie Bu
+  last_modified: '2026-12-01T10:57:10-08:00'
+- id: evt-ws-taxonomy-landscape-file-046f0824f830-2264b94e
+  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-11-16.md
+  author: Junjie Bu
+  last_modified: '2026-12-01T10:57:10-08:00'
 ---
 
 # Overview
-An Activity is a single, bounded task with defined inputs and outputs that can be tracked to completion within an agentic workflow.[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f] Standardized by the [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md), Activity serves as an autonomous primitive replacing previously fragmented terms such as 'Workflow Step' or 'Workflow Task'.[^evt-wg-workflows-and-process-integration-pr-31]
+An activity is a bounded unit of work with explicit inputs, execution logic, and outputs tracked within a broader agentic process. Originally proposed under the [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md), the concept represents discrete operations conducted either autonomously by an agent or through external tool invocations.
 
 # Architecture / Specification
-Activities provide foundational modularity across workflow systems:[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f]
+In agentic architectures, activities structure task execution:
 
-- **Bounded Scope**: Each activity enforces clear input contracts, bounded execution semantics, and observable outputs, ensuring its lifecycle and telemetry can be traced independently.[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f]
-- **Workflow Relationship**: A workflow is composed of one or more activities, their control flow dependencies, and runtime data exchanges to achieve a broader objective.[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f]
-- **Non-Circular Primitives**: Defining Activity independently of Workflow avoids circular dependency definitions between the unit of work and the orchestration mechanism.[^evt-wg-workflows-and-process-integration-pr-31]
+- **Execution Bounds**: Encapsulates a distinct operational step with validated preconditions and verifiable exit criteria.
+- **Workflow Context**: Distinguishes between autonomous agent reasoning loops and deterministic external service executions.
+- **Taxonomy Placement**: During workstream triage, general distributed workflow terms whose definitions matched pre-agentic computing were culled from the universal central taxonomy to be defined within local working-group documentation[^evt-ws-taxonomy-landscape-file-31f43c229316-28caca57]. In subsequent harmonization, `activity` and `action` were merged into the canonical concept of `agent step` (aliased to `step`)[^evt-ws-taxonomy-landscape-file-046f0824f830-2264b94e].
 
-[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/taxonomy/terms.md
-[^evt-wg-workflows-and-process-integration-pr-31]: https://github.com/aaif/wg-workflows-and-process-integration/pull/31
+# Lifecycle History
+- **October 2026**: Culled from the universal central taxonomy by workstream vote to allow local definition within Workflows and Process Integration reference architectures[^evt-ws-taxonomy-landscape-file-31f43c229316-28caca57].
+- **November 2026**: Harmonized alongside `action` and marked as merged into `agent step` (aliased to `step`) during final spreadsheet triage[^evt-ws-taxonomy-landscape-file-046f0824f830-2264b94e].
+
+[^evt-ws-taxonomy-landscape-file-046f0824f830-2264b94e]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-11-16.md
+[^evt-ws-taxonomy-landscape-file-31f43c229316-28caca57]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-26.md

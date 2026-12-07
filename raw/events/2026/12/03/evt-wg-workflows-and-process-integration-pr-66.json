@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-workflows-and-process-integration-pr-66",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-workflows-and-process-integration",
+  "reference_id": "PR#66",
+  "title": "Patterns: the parties a decision acts for, and \"uniquely identified\" approvers",
+  "timestamp": "2026-12-03T05:28:06Z",
+  "author": "smcd",
+  "url": "https://github.com/aaif/wg-workflows-and-process-integration/pull/66",
+  "summary": "Two small additions to the invariants of the proposal/execution split and the human approval gate, from the identity and evidence side (regulatory questions stay with GRR, per the charter).\n\n1. Proposal/execution split: when a policy decides, the parties the run acts for - the pr...",
+  "pointers": [],
+  "inline_text": "Two small additions to the invariants of the proposal/execution split and the human approval gate, from the identity and evidence side (regulatory questions stay with GRR, per the charter).\n\n1. Proposal/execution split: when a policy decides, the parties the run acts for - the principal, and the person directing the agent - are part of its evaluated inputs, and missing parties mean a failed decision. The pattern already says a failed decision never defaults to allow; this makes the parties explicit inputs. It lines up with #54's element 7 for `AgentFunction` (\"Whose authority the agent acts under\"), and it holds when the authority is a versioned policy, which #54 notes has no primitive yet.\n2. Human approval gate: \"uniquely identified\" means identified to the organization accountable for the decision, and the decision record can carry a pseudonymous identifier that only that organization resolves. Otherwise the invariant reads as requiring every reader of the evidence to learn the approver's name, which a hand-off to another organization often shouldn't do. #54's composition row for `HumanCheckpoint` (\"a named, authorized person\") would read the same way.\n\nI could fold this into #54 if that's better.",
+  "labels": []
+}

@@ -1,48 +1,43 @@
 ---
 type: architecture
-title: Bounded Autonomous Remediation
+title: Bounded Autonomous Remediation Reference Architecture
 description: Reference architecture executing autonomous remediation in isolated work
-  areas with deterministic validation gates and safe escalation on non-convergence.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md
+  environments governed by deterministic acceptance gates and explicit business task
+  boundaries.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/49
 tags:
 - architecture
 - workflows
-- autonomy
 - remediation
+- governance
+- gate
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:31:04.179876+00:00'
+  at: '2026-12-07T10:18:00.821456+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md
-  author: Yaron Schneider
-  last_modified: '2026-11-05T08:38:51-08:00'
-- id: evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/architectures/bounded-autonomous-remediation.md
-  author: Mario Zagar
-  last_modified: '2026-11-05T08:39:35-08:00'
+- id: evt-wg-workflows-and-process-integration-pr-49
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/49
+  author: mzagar
+  last_modified: '2026-10-09T11:27:17+00:00'
 ---
 
 # Overview
-Bounded Autonomous Remediation is an AAIF reference architecture designed to autonomously resolve small, bounded operational problems without requiring human sign-off for each iteration[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e]. It pairs autonomous agent iteration in an isolated work area with strict boundary controls, deterministic acceptance gates, and non-convergence escalation paths[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e].
 
-The architecture applies to business tasks with predetermined scopes, explicit resource budgets, reversible or low-impact effects, and objective acceptance conditions that can be evaluated programmatically without human discretion[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e].
+The Bounded Autonomous Remediation reference architecture defines an operational model for autonomous incident remediation and system repair governed by deterministic gates, isolated work environments, and explicit execution limits [^evt-wg-workflows-and-process-integration-pr-49]. Under this architecture, incoming business problems are admitted as bounded tasks and resolved via discrete, verifiable workflow activities to prevent uncontained production changes [^evt-wg-workflows-and-process-integration-pr-49].
 
 # Architecture / Specification
-The architecture composes three core patterns:
-- [Bounded Convergence Loop](../patterns/bounded-convergence-loop.md): Limits agent retry loops within predefined token, time, and tool budgets[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e].
-- [Deterministic Acceptance Gate](../patterns/deterministic-acceptance-gate.md): Validates candidate results via programmatic tests, schema checks, and policy rules prior to release[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e].
-- [Proposal/Execution Split](../patterns/proposal-execution-split.md): Isolates the candidate result from the external effect executor[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e].
 
-### Operational Invariants
-- **Bounded Autonomy**: Agent access is strictly constrained to the tools, data, credentials, and budget declared for the single business task[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e].
-- **Independent Acceptance**: A deterministic gate independent of the model verifies whether acceptance criteria have been satisfied[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e].
-- **Constrained Effect**: Effects are restricted to predeclared, low-impact, or reversible actions (such as opening draft pull requests or filing reconciled records)[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e].
-- **Safe Non-Convergence**: Unresolved failures, exceeded budgets, or ambiguous outcomes cleanly escalate to human operators[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e].
+The architecture formalizes a clean boundary between overall business scope and internal execution steps [^evt-wg-workflows-and-process-integration-pr-49]:
 
-# Lifecycle History
-Merged into the AAIF repository on August 29, 2026, the architecture was validated against real-world and synthetic maintenance workloads (PR #37)[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e]. Further refinement around deterministic gate minimum evidence criteria (PR #43) and terminology alignment (PR #49) was undertaken in September 2026[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e].
+- **Business Task**: The bounded business problem, ticket, or operational work item admitted to and handled by a run (for example, resolving a specific alert or fixing a drifted service configuration) [^evt-wg-workflows-and-process-integration-pr-49].
+- **Activity**: The bounded execution subunits and discrete workflow steps executed by the agent runtime to fulfill the business task (such as running diagnostics, preparing a patch, or executing local unit tests) [^evt-wg-workflows-and-process-integration-pr-49].
 
-[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e]: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/architectures/bounded-autonomous-remediation.md
-[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e]: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md
+## Governance Controls
+
+1. **Task Admission Boundary**: Enforces intake validation ensuring admitted business tasks adhere to approved operational domains and blast-radius constraints before triggering agent runs [^evt-wg-workflows-and-process-integration-pr-49].
+2. **Branch and Environment Isolation**: Confines all remediation activities to throwaway sandboxes using [Branch Isolation](../patterns/branch-isolation.md).
+3. **Deterministic Verification**: Evaluates generated patches against policy rules and automated test suites through a [Deterministic Acceptance Gate](../patterns/deterministic-acceptance-gate.md).
+4. **Human Review Gates**: Intercepts high-impact actions using an [Approval Checkpoint](../patterns/approval-checkpoint.md) or [Human Approval Gate](../patterns/human-approval-gate.md) whenever an activity exceeds autonomy thresholds.
+
+[^evt-wg-workflows-and-process-integration-pr-49]: https://github.com/aaif/wg-workflows-and-process-integration/pull/49

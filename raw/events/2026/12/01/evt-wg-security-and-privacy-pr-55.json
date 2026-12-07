@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-pr-55",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "PR#55",
+  "title": "Review checklist: notes on how each AAIF group works and where agentic commerce touches it (draft input)",
+  "timestamp": "2026-12-01T05:45:31Z",
+  "author": "frmoretto",
+  "url": "https://github.com/aaif/wg-security-and-privacy/pull/55",
+  "summary": "This adds two draft notes to the cross-WG review checklist workstream, following the decision recorded in the group's minutes of 2026-11-24 to bring the cross-WG document in as a PR.\n\n- `workstreams/review-checklist/DRAFT-how-each-aaif-wg-works.md` describes how each AAIF working...",
+  "pointers": [],
+  "inline_text": "This adds two draft notes to the cross-WG review checklist workstream, following the decision recorded in the group's minutes of 2026-11-24 to bring the cross-WG document in as a PR.\n\n- `workstreams/review-checklist/DRAFT-how-each-aaif-wg-works.md` describes how each AAIF working group and the Taxonomy workstream meets, where its work lives, how a contribution enters and how decisions are made, from the TC rules and each group's public repository.\n- `workstreams/review-checklist/DRAFT-agentic-commerce-cross-wg-seams.md` lists, for each group, where a purchase made by an agent touches its work, what is already open nearby and where Commerce input could help. It is offered as possible input to the list of cross-WG seams that Alex Frazer is collecting for the chairs' meetings, as recorded in the Security and Privacy minutes of 2026-11-10.\n- The workstream README gains an \"Inputs\" section that links both.\n\nBoth notes are my own readings, open for correction, and draw only on public sources read on 2026-11-30: the technical-committee repository and the public repositories, issues and pull requests of the AAIF groups. They sit next to the Agentic Commerce requirements map in #50. Both this PR and #50 add an \"Inputs\" section to the same README, so whichever merges second needs its lines combined with the other.\n\nFrancesco Marinoni Moretto",
+  "labels": []
+}

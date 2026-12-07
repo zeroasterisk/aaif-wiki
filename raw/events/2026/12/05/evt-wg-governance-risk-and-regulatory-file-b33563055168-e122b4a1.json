@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-governance-risk-and-regulatory-file-b33563055168-e122b4a1",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-governance-risk-and-regulatory",
+  "reference_id": "README.md",
+  "title": "README.md",
+  "timestamp": "2026-12-05T13:55:43-08:00",
+  "author": "Sriram Natarajan",
+  "url": "https://github.com/aaif/wg-governance-risk-and-regulatory/blob/4a97c5a4f6e8b332053d162c7836e52e39dcc405/README.md",
+  "summary": "Update README.md",
+  "pointers": [
+    {
+      "repo": "wg-governance-risk-and-regulatory",
+      "commit_sha": "4a97c5a4f6e8b332053d162c7836e52e39dcc405",
+      "path": "README.md",
+      "blob_sha": "e122b4a1a3d180373307cc0558505b8f3de76ce6",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

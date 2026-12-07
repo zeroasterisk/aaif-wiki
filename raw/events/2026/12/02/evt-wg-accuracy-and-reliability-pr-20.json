@@ -1,0 +1,17 @@
+{
+  "event_id": "evt-wg-accuracy-and-reliability-pr-20",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-accuracy-and-reliability",
+  "reference_id": "PR#20",
+  "title": "docs(report): add November 2026 report",
+  "timestamp": "2026-12-02T11:19:13Z",
+  "author": "jordanauge",
+  "url": "https://github.com/aaif/wg-accuracy-and-reliability/pull/20",
+  "summary": "Monthly report to the TC for November 2026, following the October\nformat:\n\n- Survey: two rounds planned well ahead of AgentCon (April 2027), the\n  first targeting AAIF members; asks the TC to confirm we can send it\n  and how AAIF support will be organised.\n- Deliverable 2: topic-...",
+  "pointers": [],
+  "inline_text": "Monthly report to the TC for November 2026, following the October\nformat:\n\n- Survey: two rounds planned well ahead of AgentCon (April 2027), the\n  first targeting AAIF members; asks the TC to confirm we can send it\n  and how AAIF support will be organised.\n- Deliverable 2: topic-based approach (core document plus one PR per\n  topic); durable execution and side-effect safety under way, failure\n  detection forming. First draft targeted for 2026-12-20, may slip to\n  early January.\n- Deliverable 1: first contributions accepted into the shared\n  taxonomy; D1 review to wrap up at the next meeting.",
+  "labels": [
+    "monthly-report"
+  ]
+}

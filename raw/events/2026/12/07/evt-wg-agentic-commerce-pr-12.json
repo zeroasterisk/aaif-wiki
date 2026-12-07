@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-agentic-commerce-pr-12",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-agentic-commerce",
+  "reference_id": "PR#12",
+  "title": "Input for Deliverable 1 (Capability Map): principal verification at checkout and the record of the check (C1-C6)",
+  "timestamp": "2026-12-07T07:55:10Z",
+  "author": "MarcMolas",
+  "url": "https://github.com/aaif/wg-agentic-commerce/pull/12",
+  "summary": "## Summary\nProposed input for Deliverable 1, the Capability Map, and for the Gap Analysis (charter §4), as offered on the list on 18 November 2026 (thread \"Oct 28th: principal behind an agent\", revised text of that day). It is participant input, not a claim on either deliverable,...",
+  "pointers": [],
+  "inline_text": "## Summary\nProposed input for Deliverable 1, the Capability Map, and for the Gap Analysis (charter §4), as offered on the list on 18 November 2026 (thread \"Oct 28th: principal behind an agent\", revised text of that day). It is participant input, not a claim on either deliverable, and it names no implementation.\n\n## What this adds\n`capability-map-input/principal-verification.md` with rows C1 to C6 (principal verification as a checkout step, binding to one request, scope and limit, revocation with a declared bound, the merchant's record of the check, the agent's record of the destination check), one rule for both records, the destination checks an attestation leaves open, how C5 and C6 sit in a shared evidence record, and one candidate gap. C5 takes Francesco Marinoni Moretto's point and his floor for how long the record is kept; C6 takes Inès Bedar's destination side.\n\n## Intent\nHappy to change placement, naming or row IDs to fit how the chairs assemble Deliverable 1, or to fold C5 into P5 of #6 if the chairs prefer.\n\nCloses: none (input for the Capability Map; issue #5 remains the tracking issue).\n\nDisclosure: I build MintID, an open-source identity protocol, and I run commercial initiatives on it, such as ZadQ. Nothing in this PR names or recommends either.",
+  "labels": []
+}

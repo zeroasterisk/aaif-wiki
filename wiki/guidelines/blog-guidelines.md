@@ -1,36 +1,45 @@
 ---
 type: guideline
-title: AAIF Blog Guidelines
-description: Editorial intake standards, contributor eligibility criteria, review
-  workflows, and style rules governing AAIF blog publications.
-resource: https://github.com/aaif/foundation/pull/7
+title: AAIF Blog Content Intake Guidelines
+description: Editorial policies, contributor eligibility, intake workflows, and lead
+  times governing technical content publication on aaif.io.
+resource: https://github.com/aaif/foundation/blob/8df4e5b4087f2dcd5fbc77b702f68b1fc7418693/policies-guidelines/blog-guidelines.md
 tags:
+- blog
 - guidelines
-- editorial
-- communications
 - governance
+- publishing
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:11:59.453206+00:00'
+  at: '2026-12-07T09:30:40.929707+00:00'
 sources:
-- id: evt-foundation-pr-7
-  resource: https://github.com/aaif/foundation/pull/7
-  author: steveaaif
-  last_modified: '2026-10-02T13:02:30+00:00'
+- id: evt-foundation-file-d56154a3412d-c180d87c
+  resource: https://github.com/aaif/foundation/blob/8df4e5b4087f2dcd5fbc77b702f68b1fc7418693/policies-guidelines/blog-guidelines.md
+  author: Angie Jones
+  last_modified: '2026-05-13T11:27:17-07:00'
 ---
 
 # Overview
-The AAIF Blog Guidelines establish editorial standards, contributor criteria, review processes, and stylistic conventions for publishing articles on the official Agentic AI Foundation blog [^evt-foundation-pr-7]. The publication serves to communicate technical deliverables, governance milestones, and ecosystem developments from groups such as the [Accuracy and Reliability Working Group](../working-groups/accuracy-and-reliability.md) and the [Security and Privacy Working Group](../working-groups/security-and-privacy.md).
+The AAIF Blog Content Intake Guidelines govern the submission, review, scheduling, and publication of technical and community content on aaif.io [^evt-foundation-file-d56154a3412d-c180d87c]. Hosted under the Linux Foundation, the blog serves as the central communications hub highlighting open-source projects, deployment case studies, architecture patterns, and ecosystem milestones across member organizations and open-source contributors [^evt-foundation-file-d56154a3412d-c180d87c].
 
 # Architecture / Specification
-Submissions to the AAIF blog must adhere to core stylistic and factual requirements [^evt-foundation-pr-7]:
-- **Sentence Case and Language**: Titles, headings, and copy follow US English spelling and sentence-case casing conventions [^evt-foundation-pr-7].
-- **Primary-Source Verification**: Technical assertions, standard citations, and governance actions must link directly to primary sources, such as repository files, PRs, or official specification texts [^evt-foundation-pr-7].
-- **Unsupported Claims**: Categorical statements regarding performance benchmarks, technology adoption, or absolute capabilities must be qualified or supported by empirical evidence [^evt-foundation-pr-7].
-- **Project Naming**: Foundation initiatives and external open-source technologies must use their official, unbranded open-source project names [^evt-foundation-pr-7].
+Publishing operations adhere to defined eligibility groups, procedural requirements, and lead times [^evt-foundation-file-d56154a3412d-c180d87c]:
+
+### Contributor Eligibility
+- **Member Companies:** Eligible to submit vendor-neutral posts aligned with foundation objectives; allowed one or two closing sentences with a single external link [^evt-foundation-file-d56154a3412d-c180d87c].
+- **Project Maintainers & Contributors:** Eligible for technical release posts, deep dives, and roadmaps regarding AAIF-hosted projects such as Model Context Protocol (MCP), [Goose](../resources/goose.md), and AGENTS.md [^evt-foundation-file-d56154a3412d-c180d87c].
+- **Working Groups & Technical Committee:** Authorized representatives submitting official workstream deliverables or progress updates [^evt-foundation-file-d56154a3412d-c180d87c].
+- **Community Contributors:** Open contributors sharing tutorials, ecosystem analysis, and tooling experiences, capped at two posts per month [^evt-foundation-file-d56154a3412d-c180d87c].
+- **Event Participants:** Recaps, program takeaways, and hackathon learnings [^evt-foundation-file-d56154a3412d-c180d87c].
+
+### Submission Standards and Lifecycle
+- **Lead Time:** Submissions require a mandatory two-week lead time prior to desired publication [^evt-foundation-file-d56154a3412d-c180d87c].
+- **Form Intake:** Submissions must be submitted through the Foundation's central content submission form in a final, stakeholder-approved state [^evt-foundation-file-d56154a3412d-c180d87c].
+- **Content Requirements:** Content must be original, vendor-neutral, non-promotional, and focused on recent work (generally within the preceding two months) [^evt-foundation-file-d56154a3412d-c180d87c].
+- **Automation Skill:** Contributors can use the [aaif-blog-guidelines](../skills/aaif-blog-guidelines.md) agent skill (`npx skills add aaif/public-agents --skill aaif-blog-guidelines --global`) to validate formatting, narrative flow, and compliance prior to submission [^evt-foundation-file-d56154a3412d-c180d87c].
 
 # Lifecycle History
-The guidelines were updated to incorporate explicit guidance on sentence-case conventions, US English standards, primary-source linking, and neutral project naming [^evt-foundation-pr-7].
+The blog intake process is administered by the Linux Foundation communications team, which maintains final editorial approval and distribution authority across aaif.io [^evt-foundation-file-d56154a3412d-c180d87c].
 
-[^evt-foundation-pr-7]: https://github.com/aaif/foundation/pull/7
+[^evt-foundation-file-d56154a3412d-c180d87c]: https://github.com/aaif/foundation/blob/8df4e5b4087f2dcd5fbc77b702f68b1fc7418693/policies-guidelines/blog-guidelines.md

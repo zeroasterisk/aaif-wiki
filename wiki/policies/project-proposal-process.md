@@ -1,47 +1,36 @@
 ---
 type: policy
 title: Project Proposal Process
-description: Operating procedure governing how open-source projects are proposed,
-  reviewed, approved, and onboarded into AAIF hosting stages.
-resource: https://github.com/aaif/project-proposals/blob/f95b796d901b553de20e37213c63f81f40a627a2/.github/ISSUE_TEMPLATE/project-proposal.yml
+description: Operating procedure defining the intake workflow, Technical Committee
+  evaluation bar, voting gates, and representation limits for AAIF project admissions.
+resource: https://github.com/aaif/project-proposals/blob/d37165b38cc839031d7022a9f7d1684b4392bfa8/.github/ISSUE_TEMPLATE/project-proposal.yml
 tags:
-- policy
 - governance
-- projects
-- intake
+- lifecycle
+- tc
+- process
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T09:53:26.207989+00:00'
+  at: '2026-12-07T10:47:47.691021+00:00'
 sources:
-- id: evt-project-proposals-file-6c7de919a622-a1bc6ba1
-  resource: https://github.com/aaif/project-proposals/blob/f95b796d901b553de20e37213c63f81f40a627a2/.github/ISSUE_TEMPLATE/project-proposal.yml
-  author: Manik Surtani
-  last_modified: '2026-09-06T17:37:26+08:00'
+- id: evt-project-proposals-file-6c7de919a622-dad215d9
+  resource: https://github.com/aaif/project-proposals/blob/d37165b38cc839031d7022a9f7d1684b4392bfa8/.github/ISSUE_TEMPLATE/project-proposal.yml
+  author: Christina Harter
+  last_modified: '2026-12-03T10:00:39-08:00'
 ---
 
 # Overview
-The Project Proposal Process defines the formal intake workflow, evaluation criteria, legal prerequisites, and voting gates governing open-source software projects seeking foundation hosting under the Agentic AI Foundation (AAIF)[^evt-project-proposals-file-6c7de919a622-a1bc6ba1]. The process accommodates projects entering at the Sandbox, Growth, or Impact lifecycle stages as defined in the [Project Lifecycle Policy](../policies/project-lifecycle-policy.md)[^evt-project-proposals-file-6c7de919a622-a1bc6ba1].
-
-Official hosting status requires structured review by the [Technical Committee](../governance/technical-committee.md), execution of a Linux Foundation Contribution Agreement, and formal ratification by the Governing Board[^evt-project-proposals-file-6c7de919a622-a1bc6ba1].
+The Project Proposal Process defines the operating procedure, review cadence, and voting gates required to submit and onboard projects into the Agentic AI Foundation (AAIF) across the Sandbox, Growth, and Impact lifecycle stages [^evt-project-proposals-file-6c7de919a622-dad215d9]. Administered by the [Technical Committee](../governance/technical-committee.md), the process establishes structured intake templates and admission requirements aligned with the [Project Lifecycle Policy](../policies/project-lifecycle-policy.md) [^evt-project-proposals-file-6c7de919a622-dad215d9].
 
 # Architecture / Specification
-
-## Intake Application Requirements
-Applicants initiate the onboarding process by submitting a standardized project proposal issue containing detailed disclosures[^evt-project-proposals-file-6c7de919a622-a1bc6ba1]:
-- **Project Name and Description**: Highlighting the technical scope, origin, historical background, and current adoption[^evt-project-proposals-file-6c7de919a622-a1bc6ba1].
-- **Alignment with AAIF Mission**: Demonstrating how the technology advances open, interoperable agentic systems[^evt-project-proposals-file-6c7de919a622-a1bc6ba1].
-- **Ecosystem Relationships**: Mapping relationships and architectural overlap with existing AAIF hosted projects and specifications[^evt-project-proposals-file-6c7de919a622-a1bc6ba1].
-- **Contact Details**: Designating primary administrative and technical contacts responsible for legal onboarding[^evt-project-proposals-file-6c7de919a622-a1bc6ba1].
-
-## Review and Governance Gates
-Project admission requires completing mandatory legal and governance milestones[^evt-project-proposals-file-6c7de919a622-a1bc6ba1]:
-1. **Technical Committee Evaluation**: The TC reviews the technical maturity, community engagement, and architectural alignment of the applicant project[^evt-project-proposals-file-6c7de919a622-a1bc6ba1].
-2. **Contribution Agreement Execution**: A standardized Contribution Agreement is issued to project contacts and must be signed prior to the Governing Board vote. The Linux Foundation countersigns following successful approval[^evt-project-proposals-file-6c7de919a622-a1bc6ba1].
-3. **Dual Vote Approval**: Acceptance as an official AAIF hosted project strictly mandates affirmative votes from both the Technical Committee (TC) and the Governing Board (GB)[^evt-project-proposals-file-6c7de919a622-a1bc6ba1].
-4. **Public Representation Prohibition**: Project maintainers are strictly prohibited from publicly representing their software as "donated", "contributed", or an official AAIF project until both voting bodies approve and the Contribution Agreement is finalized[^evt-project-proposals-file-6c7de919a622-a1bc6ba1].
+Project intake follows a structured submission and evaluation sequence through the foundation's issue tracker [^evt-project-proposals-file-6c7de919a622-dad215d9]:
+- **Formal Application Intake**: Applicants submit proposals using the standardized `project-proposal.yml` issue template, detailing project origin, architectural alignment, licensing (Apache-2.0 or compatible), governance models, and target lifecycle stage (Sandbox, Growth, or Impact) [^evt-project-proposals-file-6c7de919a622-dad215d9].
+- **Admission Caution and Representation Limits**: Submitted projects are strictly prohibited from announcing acceptance or representing themselves as donated or contributed AAIF projects until all formal conditions of the approval gate and legal contribution agreements are satisfied [^evt-project-proposals-file-6c7de919a622-dad215d9].
+- **Technical Committee Review and Stage Assignment**: The Technical Committee reviews project readiness, dependencies, and alignment. If the TC determines a project is better suited for a different stage, the proposal is declined with guidance to resubmit under the recommended tier [^evt-project-proposals-file-6c7de919a622-dad215d9].
+- **Onboarding and Agreement Execution**: Following TC approval, AAIF staff coordinates contribution agreements, IP transfers, and technical charter adoptions with designated contacts [^evt-project-proposals-file-6c7de919a622-dad215d9].
 
 # Lifecycle History
-- **Project Proposals Repo**: Standardized application schemas, contribution agreement prerequisites, and dual TC/GB voting guardrails via `.github/ISSUE_TEMPLATE/project-proposal.yml`[^evt-project-proposals-file-6c7de919a622-a1bc6ba1].
+The process was formalized and operationalized via GitHub issue forms in the `aaif/project-proposals` repository to govern open-source project admissions [^evt-project-proposals-file-6c7de919a622-dad215d9].
 
-[^evt-project-proposals-file-6c7de919a622-a1bc6ba1]: https://github.com/aaif/project-proposals/blob/f95b796d901b553de20e37213c63f81f40a627a2/.github/ISSUE_TEMPLATE/project-proposal.yml
+[^evt-project-proposals-file-6c7de919a622-dad215d9]: https://github.com/aaif/project-proposals/blob/d37165b38cc839031d7022a9f7d1684b4392bfa8/.github/ISSUE_TEMPLATE/project-proposal.yml

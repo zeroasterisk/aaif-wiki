@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-workflows-and-process-integration",
+  "reference_id": "reporting/2026-10-report.md",
+  "title": "2026-10-report.md",
+  "timestamp": "2026-11-30T20:42:07-08:00",
+  "author": "Yaron Schneider",
+  "url": "https://github.com/aaif/wg-workflows-and-process-integration/blob/3b26c3390db49bc14bfb71db79eebf41dc499948/reporting/2026-10-report.md",
+  "summary": "Create 2026-10-report.md (#64)",
+  "pointers": [
+    {
+      "repo": "wg-workflows-and-process-integration",
+      "commit_sha": "3b26c3390db49bc14bfb71db79eebf41dc499948",
+      "path": "reporting/2026-10-report.md",
+      "blob_sha": "9feaa022b6d22b7948fb851e43183392d60fb79e",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

@@ -1,49 +1,36 @@
 ---
 type: standard
 title: Control Surfaces for Agentic Harnesses
-description: Interoperable administrative profile standardizing harness lifecycle
-  event emission, external authorization checkpoints, and delegation controls.
-resource: https://github.com/aaif/wg-security-and-privacy/pull/44
+description: Standardized lifecycle hook, Policy Enforcement Point, and Policy Decision
+  Point specification governing agent execution environments.
+resource: https://github.com/aaif/wg-security-and-privacy/blob/753c03bf04b76f3966c5d723a6a29674a4b202c4/meeting-notes/2026-11-16.md
 tags:
 - security
-- governance
-- authorization
 - harness
-- authzen
-- ocsf
+- policy
+- specification
+- hooks
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:27:04.926545+00:00'
+  at: '2026-12-07T10:42:25.962631+00:00'
 sources:
-- id: evt-wg-security-and-privacy-pr-44
-  resource: https://github.com/aaif/wg-security-and-privacy/pull/44
-  author: awfrazer
-  last_modified: '2026-10-28T19:18:34+00:00'
-- id: evt-wg-security-and-privacy-pr-45
-  resource: https://github.com/aaif/wg-security-and-privacy/pull/45
-  author: awfrazer
-  last_modified: '2026-10-29T19:54:21+00:00'
+- id: evt-wg-security-and-privacy-file-046f0824f830-a24a7025
+  resource: https://github.com/aaif/wg-security-and-privacy/blob/753c03bf04b76f3966c5d723a6a29674a4b202c4/meeting-notes/2026-11-16.md
+  author: Alex Frazer
+  last_modified: '2026-11-23T10:41:21-05:00'
 ---
 
 # Overview
-
-Control Surfaces for Agentic Harnesses is an interoperable profile specification establishing administrative boundaries, audit event emissions, and external authorization checkpoints for autonomous execution harnesses.[^evt-wg-security-and-privacy-pr-44] Developed under the [Security and Privacy Working Group](../working-groups/security-and-privacy.md), the profile bridges high-level security patterns with implementation contracts by composing OpenID AuthZEN for authorization decisions, Open Cybersecurity Schema Framework (OCSF) for event records, Agent Plugins portable hook names, and OAuth token exchange for delegation.[^evt-wg-security-and-privacy-pr-44] [^evt-wg-security-and-privacy-pr-45]
+Control Surfaces for Agentic Harnesses is a draft technical specification defining standardized interception hooks, Policy Enforcement Points (PEPs), and Policy Decision Points (PDPs) within agent runtime environments [^evt-wg-security-and-privacy-file-046f0824f830-a24a7025]. It provides deterministic boundary controls to enforce runtime security policies, sandboxing, and execution mediation between models, tools, and underlying host infrastructure.
 
 # Architecture / Specification
-
-The profile defines normative contracts across client harnesses and external Policy Decision Points (PDPs):[^evt-wg-security-and-privacy-pr-44]
-
-- **Lifecycle Event Emission**: Harnesses record structured administrative and execution lifecycle events using standard portable hook names from [Agent Plugins](../standards/agent-plugins.md) mapped to OCSF AI Agent Activity event classes.[^evt-wg-security-and-privacy-pr-44]
-- **External Authorization Checkpoints**: Gating points invoke OpenID AuthZEN interfaces to evaluate execution viability before dispatching actions, implementing concrete [approval checkpoints](../patterns/approval-checkpoint.md) and runtime policy enforcement.[^evt-wg-security-and-privacy-pr-44]
-- **Invocation Chain and Monotonic Narrowing**: Tracks an asserted invocation chain rooted in server-issued authority, enforcing monotonic privilege narrowing across subagents and per-subagent scope token issuance.[^evt-wg-security-and-privacy-pr-44]
-- **Provenance and Integrity Labels**: Enforces session-wide metadata tagging (`untrusted` and `sensitive` labels) alongside `net:egress` scopes to enable external PDPs to evaluate the "Rule of Two" mandated in the [Agentic AI Security Best Practices](../guidelines/agentic-ai-security-best-practices.md).[^evt-wg-security-and-privacy-pr-44]
-- **Resilience and Discovery**: Mandates administrator-pinned PDP discovery endpoints, strict request timeouts, and default `fail_closed_deny` behaviors on communication failure.[^evt-wg-security-and-privacy-pr-44]
+The specification establishes an extensible interface model for agent harnesses:
+- **Lifecycle Interception**: Hooks into agent planning, dispatch, tool invocation, and reflection phases to evaluate state changes before execution.
+- **Policy Enforcement Points (PEP)**: Intermediaries intercepting outbound tool requests, data egress, or command executions to assert policy compliance prior to execution.
+- **Policy Decision Points (PDP)**: Pluggable or external engines evaluating authorization, parameter constraints, and contextual security rules.
 
 # Lifecycle History
+The specification originated from technical presentations at the Unprompted conference in San Francisco and was submitted as a draft proposal (PR #45) within the [Security and Privacy Working Group](../working-groups/security-and-privacy.md) [^evt-wg-security-and-privacy-file-046f0824f830-a24a7025]. As of November 2026, the specification is under evaluation for potential transfer or joint stewardship under a newly proposed Agent Harness working group aligned with runtime execution environments [^evt-wg-security-and-privacy-file-046f0824f830-a24a7025].
 
-- **2026-11**: Submitted as profile draft v0.3 under the Security and Privacy Working Group design patterns workstream for WG review and adoption consideration.[^evt-wg-security-and-privacy-pr-44] [^evt-wg-security-and-privacy-pr-45]
-- **Cross-WG Coordination**: Delegation-chain and token-exchange mechanics coordinate with the [Identity and Trust Working Group](../working-groups/identity-and-trust.md), while agent event classes interface with the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md).[^evt-wg-security-and-privacy-pr-44]
-
-[^evt-wg-security-and-privacy-pr-44]: https://github.com/aaif/wg-security-and-privacy/pull/44
-[^evt-wg-security-and-privacy-pr-45]: https://github.com/aaif/wg-security-and-privacy/pull/45
+[^evt-wg-security-and-privacy-file-046f0824f830-a24a7025]: https://github.com/aaif/wg-security-and-privacy/blob/753c03bf04b76f3966c5d723a6a29674a4b202c4/meeting-notes/2026-11-16.md

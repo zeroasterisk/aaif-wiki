@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-issue-56",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "ISSUE#56",
+  "title": "Propose an internal-channel privacy regression check for section 5",
+  "timestamp": "2026-12-01T23:25:30Z",
+  "author": "yagobski",
+  "url": "https://github.com/aaif/wg-security-and-privacy/issues/56",
+  "summary": "Could section 5 of the [draft guide](https://github.com/aaif/wg-security-and-privacy/blob/main/deliverables/DRAFT-agentic-ai-security-best-practices-guide.md#5-evaluation-frameworks) include a tool-neutral privacy regression check? A system can produce an acceptable final answer ...",
+  "pointers": [],
+  "inline_text": "Could section 5 of the [draft guide](https://github.com/aaif/wg-security-and-privacy/blob/main/deliverables/DRAFT-agentic-ai-security-best-practices-guide.md#5-evaluation-frameworks) include a tool-neutral privacy regression check? A system can produce an acceptable final answer even when a synthetic identifier appears in an internal handoff that is not authorized to receive it.\n\nSuggested text:\n\n> **Internal-channel privacy regression.** In an isolated test environment, use a synthetic identifier and document which recipients may receive it and which channels the test must observe. Compare two test fixtures with the same final answer: one respects the policy; the other contains a synthetic disclosure in an unauthorized internal handoff. The evaluator should distinguish the two, report missing required trace data as incomplete rather than passing, and identify the affected channel and event without copying the identifier into the report. Repeat the check after changes to agents, tools, or routing. A pass applies only to the observed channels and tested cases.\n\nI can turn this into a small documentation PR if it fits the guide. Disclosure: I co-authored [AgentLeak](https://www.agentleak.org/), which could serve as an optional offline example if the group wants one. The proposed check does not depend on it.",
+  "labels": []
+}

@@ -2,40 +2,41 @@
 type: working-group
 title: Attestation and Evidence Working Group
 description: Cross-cutting AAIF working group establishing standards, evidence classes,
-  and witness models for independent verification of agent behavior.
-resource: https://github.com/aaif/wg-security-and-privacy/blob/dae0a06fe4da39524d05fdc6cd7a63acf60f3c64/meeting-notes/2026-10-27.md
+  Merkle execution trees, and tamper-evident runtime attestation.
+resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-26.md
 tags:
+- working-group
 - attestation
 - evidence
-- working-group
-- verification
+- security
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:28:52.597540+00:00'
+  at: '2026-12-07T10:44:30.253617+00:00'
 sources:
-- id: evt-wg-security-and-privacy-file-faf61688d774-51e9e85a
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/dae0a06fe4da39524d05fdc6cd7a63acf60f3c64/meeting-notes/2026-10-27.md
-  author: Marc Molas Carol
-  last_modified: '2026-11-01T19:18:57-05:00'
+- id: evt-ws-taxonomy-landscape-file-31f43c229316-28caca57
+  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-26.md
+  author: Junjie Bu
+  last_modified: '2026-12-01T10:57:10-08:00'
+- id: evt-ws-taxonomy-landscape-file-046f0824f830-2264b94e
+  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-11-16.md
+  author: Junjie Bu
+  last_modified: '2026-12-01T10:57:10-08:00'
 ---
 
 # Overview
-The Attestation and Evidence Working Group establishes vendor-neutral standards, evidence taxonomies, and cryptographic verification frameworks for agent runtime behavior [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a]. The working group addresses how autonomous agent execution trails, context graphs, and action records can be witnessed, anchored, and independently reconciled against operational claims.
+The Attestation and Evidence Working Group is a proposed technical group within the Agentic AI Foundation established to define standardized evidence records, cryptographic attestation mechanisms, and tamper-evident audit substrates for autonomous agent workflows. It bridges runtime observation, security guardrails, and regulatory verification.
 
 # Architecture / Specification
-The group's technical scope intersects several core AAIF initiatives:
-- **Runtime Attestation and Replayability**: Evaluating architectures such as CIGAR (Context Intelligence Graph Agentic Runtime) and the Agent Action Capsule, which generate Merkle trees of execution states to guarantee replayability and immutability [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a].
-- **Decentralized Anchoring**: Integrating decentralized consensus networks and standards (such as HCS-27) for trustless Merkle root anchoring without centralized point-of-failure risks [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a].
-- **Cross-Cutting Witness Models**: Defining evidence classes across quality, safety, security, and identity, coordinating closely with [../working-groups/observability-and-traceability.md](../working-groups/observability-and-traceability.md) and [../working-groups/security-and-privacy.md](../working-groups/security-and-privacy.md) [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a].
+The working group proposal targets core attestation challenges in multi-agent and tool-augmented systems:
+
+- **Evidence Data Model**: Establishes testable schemas such as the [Evidence Record Spec](../standards/evidence-record-spec.md) to record agent observations, execution proofs, and runtime decisions.
+- **Attestation Frameworks**: Defines verifiable delegation proofs, cryptographic claims, and audit surfaces required by governance and security policies.
+- **Cross-WG Collaboration**: Coordinates closely with the [Observability and Traceability Working Group](observability-and-traceability.md), [Security and Privacy Working Group](security-and-privacy.md), and [Governance, Risk, and Regulatory Working Group](governance-risk-and-regulatory.md).
 
 # Lifecycle History
-In late October 2026, AAIF leadership approved a 90-day pilot for the Attestation and Verification working group to define its operational scope and structural integration across foundation bodies [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a]. A foundational proposal combining CIGAR, the Agent Action Capsule, and Trace was staged to formalize agent behavior verification [^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a].
+- **October 2026**: Steve Meyer submitted the initial proposal for an Attestation working group or workstream to the Technical Committee and working group chairs[^evt-ws-taxonomy-landscape-file-31f43c229316-28caca57].
+- **November 2026**: Tracked under issue #6 in `aaif/working-group-proposals` with consideration for a 90-day experimental model; Matthew Khouzam volunteered as interim co-chair under Ericsson's Gold membership to fulfill tier sponsorship requirements[^evt-ws-taxonomy-landscape-file-046f0824f830-2264b94e].
 
-# References
-- [../standards/evidence-record-spec.md](../standards/evidence-record-spec.md)
-- [../patterns/attested-isolated-runtime.md](../patterns/attested-isolated-runtime.md)
-- [../working-groups/security-and-privacy.md](../working-groups/security-and-privacy.md)
-- [../working-groups/observability-and-traceability.md](../working-groups/observability-and-traceability.md)
-
-[^evt-wg-security-and-privacy-file-faf61688d774-51e9e85a]: https://github.com/aaif/wg-security-and-privacy/blob/dae0a06fe4da39524d05fdc6cd7a63acf60f3c64/meeting-notes/2026-10-27.md
+[^evt-ws-taxonomy-landscape-file-046f0824f830-2264b94e]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-11-16.md
+[^evt-ws-taxonomy-landscape-file-31f43c229316-28caca57]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-26.md

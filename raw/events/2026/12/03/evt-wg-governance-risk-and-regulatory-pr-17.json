@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-governance-risk-and-regulatory-pr-17",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-governance-risk-and-regulatory",
+  "reference_id": "PR#17",
+  "title": "Add a discussion draft of the Legal Context Schema",
+  "timestamp": "2026-12-03T08:24:23Z",
+  "author": "smcd",
+  "url": "https://github.com/aaif/wg-governance-risk-and-regulatory/pull/17",
+  "summary": "Adding a discussion draft of the Legal Context Schema from the charter update in #14, as a starting point for the group. It's under `deliverables/` with a `DRAFT-` prefix, the way Security & Privacy keeps its drafts; happy to move it if you'd rather a different layout.\n\nWhat's in...",
+  "pointers": [],
+  "inline_text": "Adding a discussion draft of the Legal Context Schema from the charter update in #14, as a starting point for the group. It's under `deliverables/` with a `DRAFT-` prefix, the way Security & Privacy keeps its drafts; happy to move it if you'd rather a different layout.\n\nWhat's in it:\n\n1. What the schema carries for each charter term (jurisdiction, delegation of authority, compliance boundaries), and a closed list of engine actions.\n2. How it lines up with the Layer 2 settings of the companion guide, *Operational Telemetry vs. Legal Records*, through `legal_context_id`, and with other groups' work: the A&E boundary from the 12th, the Workflows approval gate, and the Observability telemetry rules.\n3. One worked example in YAML: a recruiting assistant with a subagent, and how one legal context covers candidates from anywhere.\n4. A first-cut JSON Schema in Appendix A, marked incomplete until the group has no open questions; the example validates against it.\n5. A proposed path to a revised schema in January, two small diagrams, and thirteen questions for the group in four areas.\n\nDisclosure: I work on UnGovr and LexLint. UnGovr publishes the `urn:ungovr:` jurisdiction identifiers the draft proposes as a candidate for places ISO 3166 doesn't code (question 9), free under CC BY 4.0. LexLint publishes a law library that could be one source of legal-context data, and the two open papers section 6 cites. I also proposed TRACE's `applicability-assessment` reference (agentrust-io/trace-spec#445) and GovOps' `x-jurisdictions` extension (GovOpsWG/GovOps#61), and I'm listed as a contributor to Cedar RFC 101, the draft policy store specification (cedar-policy/rfcs#101), for feedback on its `jurisdictions` field. Section 6 cites all three.",
+  "labels": []
+}

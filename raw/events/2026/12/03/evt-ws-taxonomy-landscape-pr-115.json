@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-ws-taxonomy-landscape-pr-115",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/ws-taxonomy-landscape",
+  "reference_id": "PR#115",
+  "title": "fix(taxonomy): update Term Wizard to use taxonomy.json",
+  "timestamp": "2026-12-03T00:53:01Z",
+  "author": "aksharprabhudesai",
+  "url": "https://github.com/aaif/ws-taxonomy-landscape/pull/115",
+  "summary": "Fixes #114\n\nUpdates the Term Wizard to target `taxonomy/taxonomy.json` instead of the removed `taxonomy/taxonomy-data.js` file from before #79.\n\n### Changes\n- `taxonomy/wizard.js`:\n  - Load `./taxonomy.json` via `fetch` on boot (matching `taxonomy/app.js`) instead of reading `win...",
+  "pointers": [],
+  "inline_text": "Fixes #114\n\nUpdates the Term Wizard to target `taxonomy/taxonomy.json` instead of the removed `taxonomy/taxonomy-data.js` file from before #79.\n\n### Changes\n- `taxonomy/wizard.js`:\n  - Load `./taxonomy.json` via `fetch` on boot (matching `taxonomy/app.js`) instead of reading `window.AAIF_TAXONOMY`, and refresh the term badge after loading.\n  - Point `DATA_FILE`, `localRawText()`, and the GitHub `/edit/` fallback to `taxonomy/taxonomy.json` (with distinct paste instructions for adding vs. updating an entry).\n  - Format entries as schema-compliant JSON (preserving canonical term casing, `category`, and `broaderTerm` on edits) and replace the regex splicer in both `spliceEntry()` and `create-pr.sh` with JSON parsing/serialization.\n- `taxonomy/index.html` & `taxonomy/README.md`: update stale `taxonomy/taxonomy-data.js` references and run instructions to `taxonomy/taxonomy.json`.\n\n### Verification\n- `npm ci --ignore-scripts && npm run check` passes (`taxonomy.json` valid, 7/7 validator tests pass).\n- Verified both \"add new term\" and \"edit existing term\" (including case-insensitive edit) wizard outputs produce valid JSON that passes `tools/validate-taxonomy.mjs`, and confirmed alias collision and `relatedTerms` validation work after loading `taxonomy.json`.",
+  "labels": []
+}

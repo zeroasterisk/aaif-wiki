@@ -1,39 +1,38 @@
 ---
 type: standard
 title: Agent Behavior Trace Model
-description: Vendor-neutral telemetry model and conformance framework validating causal
-  execution flows across continuity, tool calls, approvals, and effects.
-resource: https://github.com/aaif/wg-observability-and-traceability/blob/81dc934a316e97895677257cdc0977f5c3498ea2/reporting/2026-09-report.md
+description: Standardized telemetry and execution model establishing hierarchical
+  causal tracing and empirical verification across runtime attempts.
+resource: https://github.com/aaif/wg-observability-and-traceability/issues/82
 tags:
-- standard
-- observability
-- opentelemetry
 - tracing
-- causal-flows
+- telemetry
+- validation
+- otlp
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:26:15.312771+00:00'
+  at: '2026-12-07T10:48:04.482675+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869
-  resource: https://github.com/aaif/wg-observability-and-traceability/blob/81dc934a316e97895677257cdc0977f5c3498ea2/reporting/2026-09-report.md
-  author: Pavan Sudheendra
-  last_modified: '2026-10-27T05:12:49+00:00'
+- id: evt-wg-observability-and-traceability-issue-82
+  resource: https://github.com/aaif/wg-observability-and-traceability/issues/82
+  author: 91pavan
+  last_modified: '2026-12-07T01:31:53+00:00'
 ---
 
 # Overview
-The Agent Behavior Trace Model is an open telemetry model and conformance framework designed to capture causal execution flows and operational decisions across agentic systems [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869]. Developed under the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md), the model resolves telemetry gaps and structural inconsistencies across current OpenTelemetry GenAI implementations [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869].
+
+The Agent Behavior Trace Model establishes standardized telemetry conventions, span hierarchies, and trace semantics across agent runtimes, tool invocations, and external side-effects [^evt-wg-observability-and-traceability-issue-82].
 
 # Architecture / Specification
-The trace model framework targets four fundamental execution questions [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869]:
-1. **Continuity**: Correlating multi-turn reasoning steps, sessions, and child delegations across distributed process boundaries.
-2. **Calls and Retries**: Recording invocation semantics, backoff cycles, and error recovery transitions across model and tool interactions.
-3. **Approvals**: Formally capturing human-in-the-loop decisions, policy approvals, and authorization gates.
-4. **Effects**: Tracking state mutations, external tool side effects, and environment changes.
 
-Rather than defining an abstract specification de novo, the project uses an evidence-driven implementation methodology centered on [Goose](../resources/goose.md) as its primary reference implementation [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869]. Captured telemetry traces from real-world agent runs are evaluated to identify gaps in OpenTelemetry attributes, span schemas, and session identifiers, producing upstream enhancement proposals backed by empirical data [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869].
+The model incorporates reproducible, synthetic trace validation patterns [^evt-wg-observability-and-traceability-issue-82]:
+- **Proposal and Attempt Disambiguation**: Emitted OpenTelemetry traces must clearly distinguish between a proposed action, human approval records, repeated execution retries, and verified external outcome receipts.
+- **Independent Effect Verification**: Queries operating over exported telemetry must reconstruct execution outcomes without relying on internal runtime state; unconfirmed third-party receipts reflect unconfirmed status rather than non-existence.
+- **Stock vs. Extended Telemetry**: Standardizes what core runtime instrumentation exports by default versus requirements for specialized domain extensions.
 
 # Lifecycle History
-The execution plan for the trace model was merged in September 2026 following empirical reviews indicating that major coding agents and SDKs exhibit disjointed span hierarchies, divergent session IDs, and no standardized convention for recording approvals [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869]. A baseline capture rig using Goose was deployed in late September 2026 to generate initial comparative trace evidence [^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869].
 
-[^evt-wg-observability-and-traceability-file-60f28464dd94-2a91d869]: https://github.com/aaif/wg-observability-and-traceability/blob/81dc934a316e97895677257cdc0977f5c3498ea2/reporting/2026-09-report.md
+Issue #82 advanced empirical validation of the trace model whitepaper through runnable dual-runtime fixtures (Goose and secondary SDKs).
+
+[^evt-wg-observability-and-traceability-issue-82]: https://github.com/aaif/wg-observability-and-traceability/issues/82

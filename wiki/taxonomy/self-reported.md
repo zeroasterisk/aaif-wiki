@@ -9,7 +9,7 @@ tags:
 - observability
 - evidence
 - provenance
-status: draft
+status: deprecated
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
   at: '2026-10-12T10:18:02.502024+00:00'

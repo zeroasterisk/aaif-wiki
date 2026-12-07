@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-ws-taxonomy-landscape-file-52bb4d5679e5-c95843bf",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/ws-taxonomy-landscape",
+  "reference_id": "meeting-notes/2026-10-12.md",
+  "title": "2026-10-12.md",
+  "timestamp": "2026-12-01T10:57:10-08:00",
+  "author": "Junjie Bu",
+  "url": "https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-12.md",
+  "summary": "docs(meeting-notes): add processed meeting notes for 2026-09-28 through 2026-11-30",
+  "pointers": [
+    {
+      "repo": "ws-taxonomy-landscape",
+      "commit_sha": "f01fbfa3c779725da1a4df5e61adb89579b32fe2",
+      "path": "meeting-notes/2026-10-12.md",
+      "blob_sha": "c95843bfa6842927dab18775d05f675e1906eb70",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

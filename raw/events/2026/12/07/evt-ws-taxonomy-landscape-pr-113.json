@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-ws-taxonomy-landscape-pr-113",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/ws-taxonomy-landscape",
+  "reference_id": "PR#113",
+  "title": "[Report] WS-Taxonomy & Landscape – November 2026",
+  "timestamp": "2026-12-07T05:51:04Z",
+  "author": "mindpower",
+  "url": "https://github.com/aaif/ws-taxonomy-landscape/pull/113",
+  "summary": "Submits the November 2026 monthly progress report for the Taxonomy & Landscape Workstream (reporting/2026-11-report.md) and updates reporting/README.md for October and November 2026.",
+  "pointers": [],
+  "inline_text": "Submits the November 2026 monthly progress report for the Taxonomy & Landscape Workstream (reporting/2026-11-report.md) and updates reporting/README.md for October and November 2026.",
+  "labels": []
+}

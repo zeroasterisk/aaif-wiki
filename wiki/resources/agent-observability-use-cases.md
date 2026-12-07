@@ -1,33 +1,41 @@
 ---
 type: resource
 title: Agent Observability Use Cases
-description: Catalog of agent observability use cases, cross-cutting telemetry requirements,
-  evidence grades, and legal jurisdiction distinctions.
-resource: https://github.com/aaif/wg-observability-and-traceability/pull/56
+description: Comprehensive catalog of agent observability use cases, cross-cutting
+  telemetry requirements, and tamper-evident evidence retention models.
+resource: https://github.com/aaif/wg-observability-and-traceability/pull/68
 tags:
 - observability
 - use-cases
 - telemetry
 - evidence
-- compliance
+- gdpr
+- retention
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:08:12.931810+00:00'
+  at: '2026-12-07T10:35:24.803627+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-pr-56
-  resource: https://github.com/aaif/wg-observability-and-traceability/pull/56
+- id: evt-wg-observability-and-traceability-pr-68
+  resource: https://github.com/aaif/wg-observability-and-traceability/pull/68
   author: narko4u
-  last_modified: '2026-09-28T11:26:29+00:00'
+  last_modified: '2026-11-02T06:27:39+00:00'
 ---
 
 # Overview
-The Agent Observability Use Cases catalog defines operational, regulatory, and audit scenarios requiring standardized agent telemetry and execution tracing across heterogeneous environments [^evt-wg-observability-and-traceability-pr-56]. It articulates baseline use cases, cross-cutting telemetry requirements, and qualification criteria for evidence-grade auditability [^evt-wg-observability-and-traceability-pr-56].
+The Agent Observability Use Cases catalog defines empirical scenarios, cross-cutting telemetry requirements, and verification criteria for monitoring autonomous AI systems across complex execution environments.[^evt-wg-observability-and-traceability-pr-68] It documents production requirements spanning conversational tracing, tool execution monitoring, and legal compliance bounds for long-term evidence storage.[^evt-wg-observability-and-traceability-pr-68]
 
 # Architecture / Specification
-The catalog establishes core distinctions and cross-cutting requirements across evidence-grade workflows:
-- **Evidence-Grade Ladder Qualification**: Explicitly designates lettered tiers (such as rungs denoting cryptographic integrity or observation guarantees) as evidence grades rather than catalog use-case identifiers (such as E1 through E4), resolving structural taxonomy ambiguity [^evt-wg-observability-and-traceability-pr-56].
-- **Separation of Technical Integrity and Legal Weight**: Decouples the cryptographic or technical mechanism securing an action record from its legal effect [^evt-wg-observability-and-traceability-pr-56]. Cross-cutting telemetry requirements mandate stating the jurisdiction and legal role of the record holder whenever obligations are keyed to law, avoiding single enumerated values hardcoding individual legal systems [^evt-wg-observability-and-traceability-pr-56].
-- **Technical Scope of Timestamping**: Treats cryptographic timestamping (such as RFC 3161) as a technical verification mechanism for existence proofs, specifying that the legal evidentiary weight of the timestamp depends upon the relying party's legal regime rather than intrinsic technical claims [^evt-wg-observability-and-traceability-pr-56].
 
-[^evt-wg-observability-and-traceability-pr-56]: https://github.com/aaif/wg-observability-and-traceability/pull/56
+## Evidence Store Storage Semantics and Retention
+In forensic and consequential agent audit scenarios (such as use case E4), storage semantics must balance cryptographic tamper-evidence against statutory data protection regulations.[^evt-wg-observability-and-traceability-pr-68]
+- **Retention Basis vs. Immutable Write-Once Storage**: Traditional write-once-read-many (WORM) storage is irreconcilable with identity-bearing authorization chains under GDPR (specifically Art. 17(1) right to erasure and Art. 5(1)(e) purpose storage limitations) and EU AI Act retention ceilings (Art. 19(1) for providers and Art. 26(6) for deployers). Evidence stores must enforce a declared retention basis rather than indefinite, immutable storage.[^evt-wg-observability-and-traceability-pr-68]
+- **Verifiable Integrity without Indefinite Personal Data**: Tamper-evidence is preserved via cryptographic chain-linking and external trusted timestamping, confirming that records remain unaltered without freezing personal identifiers past authorized retention periods.[^evt-wg-observability-and-traceability-pr-68]
+- **Typed Tombstones**: When personal identifiers or authorization records are purged under policy or legal mandate, the evidence store records a typed tombstone. This mechanism enables downstream verifiers to definitively distinguish an expired record from an invalid or maliciously incomplete record that omitted identity fields.[^evt-wg-observability-and-traceability-pr-68]
+
+# References
+- `../working-groups/observability-and-traceability.md`
+- `../standards/evidence-record-spec.md`
+- `../taxonomy/action-record.md`
+
+[^evt-wg-observability-and-traceability-pr-68]: https://github.com/aaif/wg-observability-and-traceability/pull/68

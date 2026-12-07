@@ -1,47 +1,53 @@
 ---
 type: resource
-title: Agent-to-Tool Local CLI Boundary Observability Model
+title: Agent-to-Tool Local CLI Boundary Deep-Dive
 description: Observability reference matrix and telemetry propagation specification
-  mapping direct agent subprocess CLI tool invocations using OpenTelemetry environment-variable
-  context carriers and GenAI span conventions.
-resource: https://github.com/aaif/wg-observability-and-traceability/pull/35
+  mapping direct agent subprocess execution across operating system process boundaries.
+resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/working-documents/agent-tool-cli-boundary-deep-dive.md
+tags:
+- observability
+- telemetry
+- cli
+- tools
+- opentelemetry
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:01:43.024124+00:00'
+  at: '2026-12-07T09:54:33.784807+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-pr-35
-  resource: https://github.com/aaif/wg-observability-and-traceability/pull/35
-  author: fangxiu-wf
-  last_modified: '2026-09-19T04:53:44+00:00'
-- id: evt-wg-observability-and-traceability-issue-29
-  resource: https://github.com/aaif/wg-observability-and-traceability/issues/29
-  author: 91pavan
-  last_modified: '2026-09-19T04:53:41+00:00'
+- id: evt-wg-observability-and-traceability-file-1699fc75df72-8956556b
+  resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/working-documents/agent-tool-cli-boundary-deep-dive.md
+  author: Me1iodas
+  last_modified: '2026-09-10T12:16:43+01:00'
 ---
 
 # Overview
-The Agent-to-Tool Local CLI Boundary model defines the observability mechanics for AI agents executing direct local command-line interface (CLI) subprocesses as tools [^evt-wg-observability-and-traceability-pr-35]. While the canonical Agent-to-Tool boundary operates at an abstract semantic level, its operational realization as an Agent Runtime executing a local OS subprocess introduces concrete challenges in trace context injection, span parenting, and process lifetime tracking [^evt-wg-observability-and-traceability-issue-29].
+The Agent-to-Tool Local CLI Boundary Deep-Dive defines an observability reference model and telemetry propagation specification for autonomous agents that invoke command-line tools as direct operating system subprocesses without intermediary skills or protocol wrappers [^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b]. While semantic tool invocation is governed by runtime decision models, local CLI realization crosses into an operational process execution boundary where context must pass through process spawn mechanics rather than network headers [^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b].
 
-Standardizing this boundary ensures that downstream tool executions remain causally correlated with the invoking agent's GenAI execution spans without dropping trace identity across process execution boundaries [^evt-wg-observability-and-traceability-pr-35].
+This boundary addresses a critical failure mode in distributed tracing: when an agent runtime observes tool execution only retrospectively through post-hoc transcript parsing, child processes cannot establish causal parentage with the initiating tool execution span [^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b].
 
 # Architecture / Specification
-The boundary realization isolates eight telemetry properties across the runtime-process interface [^evt-wg-observability-and-traceability-issue-29]:
 
-- **Context Carrier**: Leverages the OpenTelemetry Environment Variable Context Carrier Release Candidate to inject W3C `traceparent` and `baggage` into subprocess environment variables (`TRACEPARENT`, `BAGGAGE`) prior to process fork/spawn [^evt-wg-observability-and-traceability-pr-35].
-- **Span Hierarchy**: Reconciles GenAI `execute_tool` spans with CLI caller execution spans. Runtimes must ensure proper span nesting or suppression to avoid fragmented or duplicate child traces [^evt-wg-observability-and-traceability-pr-35].
-- **Pre-execution Span Reservation**: Validated via pilot implementations (such as LoongSuite Pilot), the agent runtime reserves child span identifiers before process launch to correlate early spawn failures prior to external process bootstrap [^evt-wg-observability-and-traceability-pr-35].
-- **Decoupled Lifecycles**: Detached or background CLI executions use OpenTelemetry Span Links rather than strict synchronous parent-child spans to reflect asynchronous or out-of-band operational lifecycles [^evt-wg-observability-and-traceability-pr-35].
-- **Resource Bootstrap**: System-level resource attributes remain isolated outside the invocation context cell to maintain separation between agent-level execution context and host OS metadata [^evt-wg-observability-and-traceability-pr-35].
+## Structural Boundary Model
+The execution hierarchy across the local CLI realization separates semantic intent from operating-system mechanics [^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b]:
+- **Upstream Caller / Turn**: The governing agent turn or prompt context.
+- **Tool Execution Span (`Agent → Tool`)**: The semantic boundary where the model selects a tool, generating a tool call ID and arguments under runtime authorization.
+- **CLI Caller / Execution Span (`Agent Runtime → Local Process`)**: The operational boundary where the runtime constructs arguments and environment variables, spawns the child process, tracks its PID, and monitors termination [^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b].
 
-# Lifecycle History
-- **Drafting**: Scoped in Working Group Observability & Traceability issue #29 as part of the cross-boundary observability gap model [^evt-wg-observability-and-traceability-issue-29].
-- **Adoption**: Merged in pull request #35 as the initial concrete realization of the Agent-to-Tool interface [^evt-wg-observability-and-traceability-pr-35].
+## Observability Matrix
+The working group classifies observability requirements across six core telemetry dimensions [^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b]:
+1. **Identity**: Binds agent, principal, session, turn, `gen_ai.tool.name`, `gen_ai.tool.call.id`, resolved executable path, and operating system PID. Open gap: lack of a cross-runtime binding between tool invocation and cryptographic executable digest [^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b].
+2. **Context**: Injects active W3C Trace Context and Baggage via normalized environment variable carriers prior to process creation. Open gap: filtering or sanitization of environment variables by host runtimes disrupts propagation [^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b].
+3. **Relationship**: Establishes strict parent-child causality between `execute_tool` and the local CLI span. Detached or long-running background tasks require span links rather than blocking trees [^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b].
+4. **Lifecycle**: Captures state progression (`selected → authorized → context_prepared → spawn_requested → running → exited/timed_out/canceled`).
+5. **Outcome**: Records process exit codes, error classifications, partial output references, and observed side-effect manifests.
+6. **Provenance**: Attributes telemetry to runtime scopes, tool definitions, shell wrappers, and instrumentation libraries [^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b].
+
+## Implementation Validation
+The reference pattern has been validated through LoongSuite Pilot (PR #316) and Claude Code integration, demonstrating pre-execution trace context reservation and post-execution transcript reconciliation [^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b].
 
 # References
-- [../working-groups/observability-and-traceability.md](../working-groups/observability-and-traceability.md)
-- [../resources/cross-boundary-observability-model.md](../resources/cross-boundary-observability-model.md)
-- [../resources/opentelemetry.md](../resources/opentelemetry.md)
+- Cross-Boundary Observability Model: `../resources/cross-boundary-observability-model.md`
+- Working Group: `../working-groups/observability-and-traceability.md`
 
-[^evt-wg-observability-and-traceability-issue-29]: https://github.com/aaif/wg-observability-and-traceability/issues/29
-[^evt-wg-observability-and-traceability-pr-35]: https://github.com/aaif/wg-observability-and-traceability/pull/35
+[^evt-wg-observability-and-traceability-file-1699fc75df72-8956556b]: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/working-documents/agent-tool-cli-boundary-deep-dive.md

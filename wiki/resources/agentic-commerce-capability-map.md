@@ -1,45 +1,45 @@
 ---
 type: resource
 title: Agentic Commerce Capability Map
-description: Protocol-neutral reference framework defining commerce interfaces, payment
-  delivery rails, discovery, price quotes, and evidence reconciliation.
-resource: https://github.com/aaif/wg-agentic-commerce/pull/10
+description: Protocol-neutral reference framework defining commerce lifecycle capabilities,
+  cross-boundary evidence records, and principal verification requirements.
+resource: https://github.com/aaif/wg-agentic-commerce/pull/12
 tags:
-- resource
 - commerce
-- capability-map
-- specifications
+- capabilities
+- verification
+- standards
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:38:55.340813+00:00'
+  at: '2026-12-07T10:48:24.499329+00:00'
 sources:
-- id: evt-wg-agentic-commerce-pr-10
-  resource: https://github.com/aaif/wg-agentic-commerce/pull/10
-  author: evoleinik
-  last_modified: '2026-11-24T15:21:04+00:00'
+- id: evt-wg-agentic-commerce-pr-12
+  resource: https://github.com/aaif/wg-agentic-commerce/pull/12
+  author: MarcMolas
+  last_modified: '2026-12-07T07:55:10+00:00'
 ---
 
 # Overview
-
-The Agentic Commerce Capability Map is a protocol-neutral reference framework mapping functional capabilities, interfaces, and delivery rails across multi-stakeholder commercial transactions mediated by autonomous agents [^evt-wg-agentic-commerce-pr-10]. It evaluates existing protocols—including UCP, ACP, AP2, x402, Visa TAP, and Mastercard VI—against standard transaction requirements [^evt-wg-agentic-commerce-pr-10].
+The Agentic Commerce Capability Map provides a protocol-neutral reference framework defining operational capabilities, state transitions, and verification requirements across agent-mediated commercial transactions.[^evt-wg-agentic-commerce-pr-12] Under development by the [Agentic Commerce Working Group](../working-groups/agentic-commerce.md), the deliverable establishes baseline requirements for principal identification, transaction scoping, and bilateral verification logging between autonomous agents and merchants.[^evt-wg-agentic-commerce-pr-12]
 
 # Architecture / Specification
+The capability framework defines structured lifecycle rows spanning agent discovery, negotiation, and checkout execution, incorporating proposed principal verification requirements (C1–C6):[^evt-wg-agentic-commerce-pr-12]
 
-### Discovery and Negotiation Dimensions (DN1–DN6)
-Deliverable 1 defines six core capability rows governing pre-purchase discovery, merchant disclosures, and agent commitments [^evt-wg-agentic-commerce-pr-10]:
-1. **Fact Source (DN1)**: Verifiability and origin tracking for merchant product data [^evt-wg-agentic-commerce-pr-10].
-2. **Fact Check (DN2)**: Validation mechanisms ensuring product specifications have not been spoofed or degraded [^evt-wg-agentic-commerce-pr-10].
-3. **Fit Claims (DN3)**: Evaluation of merchant claims against buyer intent and operational constraints [^evt-wg-agentic-commerce-pr-10].
-4. **Price Disclosure (DN4)**: Transparent, complete disclosure of item pricing, taxes, and secondary fees before contract creation [^evt-wg-agentic-commerce-pr-10].
-5. **Quote and Acceptance (DN5)**: Structured negotiation, binding quote emission, and cryptographic or signed acceptance of checkout terms [^evt-wg-agentic-commerce-pr-10].
-6. **Record of Presentation (DN6)**: Verifiable, non-repudiable audit record of exactly what data, terms, and quotes were presented to and evaluated by the agent [^evt-wg-agentic-commerce-pr-10].
+- **C1: Principal Verification as Checkout Step**: Formal verification that the acting agent is authorized by a verified [principal](../taxonomy/principal.md) prior to transaction commitment.[^evt-wg-agentic-commerce-pr-12]
+- **C2: Request Binding**: Cryptographic or contextual binding of verification assertions to a single, specific checkout request to prevent replay attacks across merchant sessions.[^evt-wg-agentic-commerce-pr-12]
+- **C3: Scope and Limit Enforcement**: Evaluation of transaction parameters against explicit operational thresholds and [mandate](../taxonomy/mandate.md) limits defined for the agent.[^evt-wg-agentic-commerce-pr-12]
+- **C4: Revocation Bounds**: Authority validation incorporating verifiable revocation mechanisms with a declared upper time bound.[^evt-wg-agentic-commerce-pr-12]
+- **C5: Merchant Record of Check**: Retention requirements specifying how merchants store non-repudiable evidence of the authority check, including minimum record retention floors.[^evt-wg-agentic-commerce-pr-12]
+- **C6: Agent Record of Destination Check**: Reciprocal verification logging where the agent records proof of verifying merchant endpoint identity and checkout terms before releasing transaction state.[^evt-wg-agentic-commerce-pr-12]
 
-### Protocol Scoring and Gap Analysis
-Capabilities are evaluated using structured rubrics verified through blind multi-reviewer scoring to establish protocol coverage, missing capabilities, and gap analysis feeding into Deliverable 2 [^evt-wg-agentic-commerce-pr-10].
+### Bilateral Evidence and Gaps
+Rows C5 and C6 interface with cross-cutting [evidence records](../standards/evidence-record-spec.md) to ensure mutual accountability without requiring proprietary platform dependencies.[^evt-wg-agentic-commerce-pr-12] The framework also identifies candidate gaps in current specifications regarding destination checks that cryptographic attestations leave open at execution time.[^evt-wg-agentic-commerce-pr-12]
 
 # Lifecycle History
+- Proposed as participant input for Deliverable 1 (Capability Map) and Gap Analysis in `aaif/wg-agentic-commerce` PR #12, addressing tracking issue #5.[^evt-wg-agentic-commerce-pr-12]
 
-Established under the Agentic Commerce Working Group charter. Discovery and negotiation capabilities (DN1–DN6) were introduced via PR #10 as input for Deliverable 1 [^evt-wg-agentic-commerce-pr-10].
+# References
+- [WG Agentic Commerce PR #12](https://github.com/aaif/wg-agentic-commerce/pull/12)
 
-[^evt-wg-agentic-commerce-pr-10]: https://github.com/aaif/wg-agentic-commerce/pull/10
+[^evt-wg-agentic-commerce-pr-12]: https://github.com/aaif/wg-agentic-commerce/pull/12

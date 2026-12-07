@@ -2,39 +2,34 @@
 type: guideline
 title: Cross-Working Group Security Review Checklist
 description: Operational review checklist and intake framework guiding early identification
-  of security and privacy considerations across AAIF deliverables.
-resource: https://github.com/aaif/wg-security-and-privacy/pull/50
+  of security, privacy, and architectural overlaps across AAIF working groups.
+resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/reporting/2026-08-report.md
 tags:
-- guideline
 - security
 - governance
+- review-checklist
 - cross-wg
-- commerce
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:38:55.340813+00:00'
+  at: '2026-12-07T10:07:49.490983+00:00'
 sources:
-- id: evt-wg-security-and-privacy-pr-50
-  resource: https://github.com/aaif/wg-security-and-privacy/pull/50
-  author: frmoretto
-  last_modified: '2026-11-23T14:47:30+00:00'
+- id: evt-wg-security-and-privacy-file-922f59c26329-785b273f
+  resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/reporting/2026-08-report.md
+  author: Alex Frazer
+  last_modified: '2026-09-28T08:37:25-04:00'
 ---
 
 # Overview
-
-The Cross-Working Group Security Review Checklist is an operational intake and evaluation framework designed to assist AAIF working groups in identifying, mitigating, and documenting security and privacy risks early in the lifecycle of specifications, reference architectures, and taxonomy terms [^evt-wg-security-and-privacy-pr-50].
+The Cross-Working Group Security Review Checklist is an operational framework and intake mechanism managed by the [Security and Privacy Working Group](../working-groups/security-and-privacy.md) to detect security, privacy, and data-protection considerations across Foundation deliverables.[^evt-wg-security-and-privacy-file-922f59c26329-785b273f]
 
 # Architecture / Specification
-
-### Intake Structure and Domain Mappings
-The checklist aggregates domain-specific requirements to provide clear, actionable inquiry sets for reviewers evaluating technical artifacts [^evt-wg-security-and-privacy-pr-50]:
-- **Domain Specific Inputs**: Specialized working group requirements feed into centralized checklist tables, establishing baseline questions for deliverable evaluations [^evt-wg-security-and-privacy-pr-50].
-- **Agentic Commerce Requirements Map**: Incorporates purchase lifecycle checks (`workstreams/review-checklist/agentic-commerce-requirements.md`) covering agent-mediated commercial actions [^evt-wg-security-and-privacy-pr-50]. For each stage of an agent-driven purchase—including product discovery, quote validation, and payment execution—the checklist defines structured questions assessing authorization constraints, transactional non-repudiation, and financial boundary controls [^evt-wg-security-and-privacy-pr-50].
-- **Traceability**: All review steps correlate with public domain sources and protocol mappings across the relevant technical domains [^evt-wg-security-and-privacy-pr-50].
+The checklist workstream identifies potential risks, boundary conflicts, and specification overlaps across AAIF groups.[^evt-wg-security-and-privacy-file-922f59c26329-785b273f] Key operational components include:
+- **Cross-Group Overlap Checklist**: Catalogs intersections between working group charters, technical deliverables, and threat exposure surfaces.[^evt-wg-security-and-privacy-file-922f59c26329-785b273f]
+- **Chair Direct Engagement**: Establishes bilateral engagement with working group chairs to clarify ambiguous scope and deliverables where public repository documentation is incomplete.[^evt-wg-security-and-privacy-file-922f59c26329-785b273f]
+- **Review Triggers**: Integrates security reviews into the lifecycle of reference architectures, protocols, and taxonomy definitions.[^evt-wg-security-and-privacy-file-922f59c26329-785b273f]
 
 # Lifecycle History
+The review checklist workstream, led by Govindaraj Palanisamy, commenced coordination meetings with AAIF group leads in August 2026, establishing early overlap inventories across Foundation workstreams.[^evt-wg-security-and-privacy-file-922f59c26329-785b273f]
 
-Managed by the Security and Privacy Working Group. Draft input for Agentic Commerce requirements was contributed via PR #50 as part of cross-working group alignment between Security & Privacy and Agentic Commerce [^evt-wg-security-and-privacy-pr-50].
-
-[^evt-wg-security-and-privacy-pr-50]: https://github.com/aaif/wg-security-and-privacy/pull/50
+[^evt-wg-security-and-privacy-file-922f59c26329-785b273f]: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/reporting/2026-08-report.md

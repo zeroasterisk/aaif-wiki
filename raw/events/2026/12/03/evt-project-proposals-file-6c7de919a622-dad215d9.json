@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-project-proposals-file-6c7de919a622-dad215d9",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/project-proposals",
+  "reference_id": ".github/ISSUE_TEMPLATE/project-proposal.yml",
+  "title": "project-proposal.yml",
+  "timestamp": "2026-12-03T10:00:39-08:00",
+  "author": "Christina Harter",
+  "url": "https://github.com/aaif/project-proposals/blob/d37165b38cc839031d7022a9f7d1684b4392bfa8/.github/ISSUE_TEMPLATE/project-proposal.yml",
+  "summary": "Revise preferred lifecycle stage description",
+  "pointers": [
+    {
+      "repo": "project-proposals",
+      "commit_sha": "d37165b38cc839031d7022a9f7d1684b4392bfa8",
+      "path": ".github/ISSUE_TEMPLATE/project-proposal.yml",
+      "blob_sha": "dad215d9ddf2ecc41a5480edd89b9ac063eeb9df",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

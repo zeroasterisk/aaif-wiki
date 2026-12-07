@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-observability-and-traceability",
+  "reference_id": "reporting/2026-10-report.md",
+  "title": "2026-10-report.md",
+  "timestamp": "2026-12-01T09:15:04Z",
+  "author": "Matt Lee",
+  "url": "https://github.com/aaif/wg-observability-and-traceability/blob/91b9b2a6d19736816db2d4511ec9c43ec83894d8/reporting/2026-10-report.md",
+  "summary": "[Report] 2026-10 (#74)",
+  "pointers": [
+    {
+      "repo": "wg-observability-and-traceability",
+      "commit_sha": "91b9b2a6d19736816db2d4511ec9c43ec83894d8",
+      "path": "reporting/2026-10-report.md",
+      "blob_sha": "723db6b6763839970d2b058a0ff1abe466f898ac",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

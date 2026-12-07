@@ -1,48 +1,39 @@
 ---
 type: resource
-title: Agentic AI Ecosystem Landscape
-description: Interactive ecosystem map, categorical taxonomy, and validated registry
-  structuring open-source agent runtimes, protocols, and developer tooling.
-resource: https://github.com/aaif/ws-taxonomy-landscape/pull/27
+title: Agentic AI Landscape
+description: Interactive CNCF Landscape 2 deployment cataloging agent runtimes, protocols,
+  security guardrails, and regulatory regimes.
+resource: https://github.com/aaif/ws-taxonomy-landscape/issues/67
 tags:
 - landscape
-- ecosystem
+- governance
+- regulation
 - taxonomy
-- tooling
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:22:03.770715+00:00'
+  at: '2026-12-07T10:04:24.407452+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-pr-27
-  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/27
-  author: thc1006
-  last_modified: '2026-10-12T03:30:56+00:00'
-- id: evt-ws-taxonomy-landscape-pr-28
-  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/28
-  author: thc1006
-  last_modified: '2026-10-12T03:30:59+00:00'
+- id: evt-ws-taxonomy-landscape-issue-67
+  resource: https://github.com/aaif/ws-taxonomy-landscape/issues/67
+  author: smcd
+  last_modified: '2026-09-23T23:46:13+00:00'
 ---
 
 # Overview
-The Agentic AI Ecosystem Landscape is an interactive map and categorical catalog curating open-source agent runtimes, multi-agent frameworks, protocols, and infrastructure projects across the agentic AI domain. Maintained by the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md), the landscape indexes both external ecosystem technologies and AAIF-hosted foundational projects.[^evt-ws-taxonomy-landscape-pr-27]
+The Agentic AI Landscape is an interactive ecosystem map and directory deployed via CNCF Landscape 2, cataloging agent runtimes, developer frameworks, protocol boundaries, security guardrails, and regulatory governance regimes.[^evt-ws-taxonomy-landscape-issue-67]
 
 # Architecture / Specification
+The landscape structures ecosystem projects, specifications, and regulatory frameworks across functional categories and jurisdictional sectors.[^evt-ws-taxonomy-landscape-issue-67]
 
-## Catalog Taxonomy and Project Hosting
-Entries in the landscape are categorized into domain clusters, including:
-- **Autonomous Agent Frameworks**: Houses agent runtimes and developer environments such as [Goose](../resources/goose.md) (donated to AAIF and hosted under `github.com/aaif-goose/goose`).[^evt-ws-taxonomy-landscape-pr-27]
-- **Protocols and Standards**: Open specifications and protocols, including the Model Context Protocol (MCP). Hosted projects carry member status metadata reflecting their foundation affiliation.[^evt-ws-taxonomy-landscape-pr-27]
-- **Control Planes and Gateways**: Intermediary routing and policy enforcement tools like [agentgateway](../resources/agentgateway.md).[^evt-ws-taxonomy-landscape-pr-27]
-
-## Automated CI Schema and Data Validation
-The landscape data file (`landscape/landscape.yml`) is continuously validated through automated continuous integration (`scripts/validate-landscape.mjs`) to maintain structural and security guarantees:[^evt-ws-taxonomy-landscape-pr-28]
-- **Parser Parity**: Evaluated with `js-yaml` using `FAILSAFE_SCHEMA` and matching browser runtime options to ensure string scalars and numeric keys are not misparsed.[^evt-ws-taxonomy-landscape-pr-28]
-- **Resource and Complexity Bounds**: Enforces a strict 512 KB file cap, maximum 500 items, and budgets of 5,000 container nodes and 20,000 references to block hostile YAML expansion attacks.[^evt-ws-taxonomy-landscape-pr-28]
-- **Integrity Constraints**: Enforces HTTPS URLs, bans credentials and whitespace in endpoints, rejects duplicate names across Unicode normalization forms, and prohibits symlinks via deployment guards.[^evt-ws-taxonomy-landscape-pr-28]
+## Governance & Regulatory Corrections
+Issue #67 identified specific jurisdictional and classification adjustments across the Global Governance & Regulatory Regimes sector:[^evt-ws-taxonomy-landscape-issue-67]
+- **Colorado Automated Decision-Making Technology**: Colorado SB 24-205 did not take effect as originally scheduled; its operative date was delayed by SB 25B-004 to June 30, 2026, and it was superseded by SB 26-189 (the Automated Decision-Making Technology Act, effective January 1, 2027). The landscape entry reflects SB 26-189 with its authoritative legislative source.[^evt-ws-taxonomy-landscape-issue-67]
+- **Voluntary Framework Classification**: Singapore's Model AI Governance Framework for Agentic AI is categorized under "Standards & Risk Frameworks" rather than "Enacted Legislation & Acts", reflecting its non-binding guidance status.[^evt-ws-taxonomy-landscape-issue-67]
+- **Authoritative Provenance and Neutral Language**: Regulatory summaries adhere to neutral editorial constraints (removing promotional superlatives) and link directly to authoritative primary legislative repositories, such as EUR-Lex for the EU AI Act (Regulation (EU) 2024/1689).[^evt-ws-taxonomy-landscape-issue-67]
 
 # Lifecycle History
-Curated by the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md). Pull requests expanded hosted framework coverage to include Goose[^evt-ws-taxonomy-landscape-pr-27] and instituted automated CI parser validation and complexity bounds.[^evt-ws-taxonomy-landscape-pr-28]
+- Maintained as an active catalog by `ws-taxonomy-landscape`.
+- Issue #67 initiated corrections for legislative status tracking, framework classification, and authoritative legal source URIs.[^evt-ws-taxonomy-landscape-issue-67]
 
-[^evt-ws-taxonomy-landscape-pr-27]: https://github.com/aaif/ws-taxonomy-landscape/pull/27
-[^evt-ws-taxonomy-landscape-pr-28]: https://github.com/aaif/ws-taxonomy-landscape/pull/28
+[^evt-ws-taxonomy-landscape-issue-67]: https://github.com/aaif/ws-taxonomy-landscape/issues/67
