@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-agentic-commerce-pr-14",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-agentic-commerce",
+  "reference_id": "PR#14",
+  "title": "Input for Deliverable 1 (Capability Map): booked services: hold, deposit, withdrawal, reschedule, no-show, and the instant a sale becomes final (S1-S6)",
+  "timestamp": "2026-12-10T12:43:56Z",
+  "author": "saschawitaseck",
+  "url": "https://github.com/aaif/wg-agentic-commerce/pull/14",
+  "summary": "## Summary\nProposed input for Deliverable 1, the Capability Map, and for the Gap Analysis (charter §4). It covers booked services: something reserved before payment, often paid as a deposit and a balance, and able to change after checkout. That covers much of what people buy from...",
+  "pointers": [],
+  "inline_text": "## Summary\nProposed input for Deliverable 1, the Capability Map, and for the Gap Analysis (charter §4). It covers booked services: something reserved before payment, often paid as a deposit and a balance, and able to change after checkout. That covers much of what people buy from local businesses, in nearly every trade. This is participant input. It is not a claim on either deliverable, and it names no implementation.\n\n## What this adds\n`capability-map-input/booked-services.md` with:\n\n- §2. Six rows, S1 to S6: hold, deposit and balance, withdrawal as an instant, reschedule, no-show terms, and earliest finality. Each row is flagged for UCP, ACP and AP2, plus Wix's Universal Scheduling Protocol, which is written for exactly this and isn't on the map yet.\n- §3. The one rule under the rows. Every row moves the same instant, the earliest time a booked sale can be final, and every other expiry in the flow has to outlast it.\n- §4. A worked example run against the published schemas. One result: a \"14 days\" field validates, and for a sale on 18 Dec in Germany, counted from the booking date, it gives a last day three days early.\n- §5. One candidate gap for Deliverable 2. §6. Sources, pinned to a commit per protocol.\n\n## How the cells were checked\nEach cell comes from the pinned source text. The worked example comes from one offline script that validates the same booking against UCP's and ACP's JSON schemas and AP2's Python models, and runs USP's own `usp_check`. Script and output: https://gist.github.com/saschawitaseck/527faad96ba1dd1677a936acd21b0a6b. Corrections from maintainers are welcome, especially on UCP S1 and S5, where the lodging vertical covers part of it.\n\n## Intent\nCells are initial flags pending the WG's protocol mapping task. Happy to change placement, naming or row IDs to fit how the chairs assemble Deliverable 1, or to fold S5 into the post-purchase rows of #6.\n\nCloses: none (input for the Capability Map).\n\nI used AI tools to help run the checks and draft this; I verified every cell against the pinned sources.\n\n— Sascha Witaseck, Carver",
+  "labels": []
+}

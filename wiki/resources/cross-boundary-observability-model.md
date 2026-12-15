@@ -1,38 +1,42 @@
 ---
 type: resource
 title: Cross-Boundary Observability Model
-description: Coordination framework structuring agent observability across LLM primitives,
-  protocol boundaries, and an evidence-backed gap register.
-resource: https://github.com/aaif/wg-observability-and-traceability/issues/81
+description: Multi-layer observability framework mapping trace propagation, asynchronous
+  causal continuity, and telemetry gaps across agent and system boundaries.
+resource: https://github.com/aaif/wg-observability-and-traceability/issues/80
 tags:
 - observability
+- tracing
 - telemetry
-- cross-boundary
-- a2a
+- agent-to-agent
+- causality
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:48:04.482675+00:00'
+  at: '2026-12-15T08:03:37.856366+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-issue-81
-  resource: https://github.com/aaif/wg-observability-and-traceability/issues/81
+- id: evt-wg-observability-and-traceability-issue-80
+  resource: https://github.com/aaif/wg-observability-and-traceability/issues/80
   author: 91pavan
-  last_modified: '2026-12-06T17:21:52+00:00'
+  last_modified: '2026-12-06T17:18:30+00:00'
 ---
 
 # Overview
 
-The Cross-Boundary Observability Model is an analytical framework that structures observability requirements and telemetry propagation across heterogeneous agent protocol boundaries [^evt-wg-observability-and-traceability-issue-81]. It establishes boundary matrices and evidence-backed gap registers to evaluate agent-to-agent (A2A) interactions and callback tracking.
+The Cross-Boundary Observability Model defines architectural patterns and verification criteria for preserving trace propagation, contextual lineage, and causal continuity across heterogeneous agent interfaces[^evt-wg-observability-and-traceability-issue-80]. Developed within the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md), the framework identifies telemetry failure modes that occur when agent executions span asynchronous network calls, system restarts, and decoupled callback boundaries.
 
 # Architecture / Specification
 
-The model maintains an evidence-backed gap register evaluating operational boundaries [^evt-wg-observability-and-traceability-issue-81]:
-- **Correlation vs. Explicit Causal Linkage**: Distinguishes superficial task ID correlation from explicit causal tracking when callers restart or redeliver terminal callbacks.
-- **Evidence Evaluation**: Records what specifications currently define, what implementations demonstrate under test, and marks unverified behavior as explicitly not evaluated.
-- **Action Tracking**: Identifies next operational actions, including reproduction runs, upstream implementation issues, and spec clarification requirements.
+The model establishes diagnostic criteria to distinguish authentic causal relationships from incidental correlations across [Agent-to-Agent](../taxonomy/agent-to-agent.md) protocol interactions[^evt-wg-observability-and-traceability-issue-80]:
+
+- **Asynchronous Callback Redelivery**: Telemetry exporters must explicitly distinguish between duplicate notifications of a single task outcome versus multiple independent task executions when peers redeliver terminal updates[^evt-wg-observability-and-traceability-issue-80].
+- **Caller Restart Resiliency**: When an orchestrator or caller restarts while remote asynchronous subtasks execute, trace reconstruction must rely on explicit exported relationship links rather than coincidental identifier matching[^evt-wg-observability-and-traceability-issue-80].
+- **Causal Continuity Verification**: If exported telemetry connects a callback to an original task solely via shared task identifiers without cryptographic or structured trace parentage, the model mandates classifying the link as *correlated; causality unconfirmed* rather than asserting proven causality[^evt-wg-observability-and-traceability-issue-80].
+
+These constraints ensure integration with standardized execution specifications such as the [Agent Behavior Trace Model](../standards/agent-behavior-trace-model.md) without introducing unverified assumptions into audit trails.
 
 # Lifecycle History
 
-Proposed under the Observability and Traceability Working Group (Issue #81) to transform static boundary matrices into testable, evidence-backed evaluation registers.
+The cross-boundary model was established to map telemetry propagation gaps across agent runtimes. Issue #80 defined empirical test requirements utilizing isolated client-server pairings, OTLP receivers, and independent fixture logs to measure whether stock instrumentation correctly captures causal continuity across restart and redelivery events[^evt-wg-observability-and-traceability-issue-80].
 
-[^evt-wg-observability-and-traceability-issue-81]: https://github.com/aaif/wg-observability-and-traceability/issues/81
+[^evt-wg-observability-and-traceability-issue-80]: https://github.com/aaif/wg-observability-and-traceability/issues/80

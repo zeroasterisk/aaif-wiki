@@ -1,48 +1,44 @@
 ---
 type: working-group
 title: Accuracy and Reliability Working Group
-description: AAIF technical working group establishing evaluation methodologies, failure
-  benchmarks, quality thresholds, and durable execution standards.
-resource: https://github.com/aaif/wg-accuracy-and-reliability/pull/20
+description: Technical working group establishing standards, benchmarks, and failure
+  taxonomies for AI agents in production environments.
+resource: https://github.com/aaif/wg-accuracy-and-reliability/pull/24
 tags:
-- working-group
 - accuracy
 - reliability
-- evaluation
+- benchmarks
+- failure-detection
+- evidence-integrity
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:46:43.453972+00:00'
+  at: '2026-12-15T08:07:49.453547+00:00'
 sources:
-- id: evt-wg-accuracy-and-reliability-pr-20
-  resource: https://github.com/aaif/wg-accuracy-and-reliability/pull/20
-  author: jordanauge
-  last_modified: '2026-12-02T11:19:13+00:00'
+- id: evt-wg-accuracy-and-reliability-pr-24
+  resource: https://github.com/aaif/wg-accuracy-and-reliability/pull/24
+  author: tubban1
+  last_modified: '2026-12-14T08:54:06+00:00'
 ---
 
 # Overview
 
-The Accuracy and Reliability Working Group develops vendor-neutral evaluation frameworks, benchmarks, and operational standards to measure, verify, and improve the consistency and correctness of agentic systems [^evt-wg-accuracy-and-reliability-pr-20].
+The Accuracy and Reliability Working Group establishes standardized methodologies, evaluation benchmarks, and failure mode taxonomies for assessing the operational correctness and stability of autonomous agent workflows.[^evt-wg-accuracy-and-reliability-pr-24] It focuses on systematic measurement of multi-step agent execution, tool-calling precision, side-effect safety, and silent failure propagation.[^evt-wg-accuracy-and-reliability-pr-24]
 
-The working group structures its deliverables across three primary tracks: a foundational taxonomy of accuracy and reliability concepts (Deliverable 1), a topic-based standard addressing durable execution, side-effect safety, and failure detection (Deliverable 2), and empirical practitioner surveys benchmarked ahead of AgentCon 2027 [^evt-wg-accuracy-and-reliability-pr-20].
+The group produces concrete evaluation question cards and test harness requirements that enable implementers to verify agent assertions against independent evidence layers.[^evt-wg-accuracy-and-reliability-pr-24]
 
 # Architecture / Specification
 
-The working group's technical scope covers:
+## Deliverable 2: Failure Detection and Evidence Integrity (Q-PRD-03)
 
-- **Evaluation Deliverables**: Authoring core guidelines and topic-specific specifications covering durable execution invariants, side-effect safety controls, and automated failure detection [^evt-wg-accuracy-and-reliability-pr-20].
-- **Taxonomy Integration**: Submitting vetted accuracy and reliability terms into the Foundation-wide shared taxonomy [^evt-wg-accuracy-and-reliability-pr-20].
-- **Empirical Surveys**: Conducting two survey cycles targeting AAIF members and broader industry practitioners to evaluate real-world agent failure modes and reliability practices [^evt-wg-accuracy-and-reliability-pr-20].
+Under Deliverable 2 (D2), the working group expanded its evaluation framework with question card Q-PRD-03, addressing the detection of silently incorrect outcomes and the integrity of supporting execution evidence:[^evt-wg-accuracy-and-reliability-pr-24]
 
-# Lifecycle History
-
-In November 2026 (PR #20), the group transitioned Deliverable 2 to a topic-based structure, integrated initial definitions into Deliverable 1, and scheduled empirical survey rounds preceding AgentCon in April 2027 [^evt-wg-accuracy-and-reliability-pr-20].
+- **Controlled Test Cases**: Employs paired ambiguous/explicit intent tasks, semantic counterfactuals, and exact-fit versus overflow boundary tests to evaluate agent discrimination under varying context conditions.[^evt-wg-accuracy-and-reliability-pr-24]
+- **Evidence Integrity Verification**: Establishes claim/outcome matrices and cross-run companion-evidence swap controls to detect fabricated or mismatched proof artifacts emitted during execution.[^evt-wg-accuracy-and-reliability-pr-24]
+- **Multi-System Verification**: Incorporates empirical findings and trace patterns across diverse runtime and evaluation engines (including ARE, Radiolaria, and RumoKit) to derive standardized requirement/test (REQ/TEST) specification pairs.[^evt-wg-accuracy-and-reliability-pr-24]
 
 # References
 
-- [../taxonomy/accuracy.md](../taxonomy/accuracy.md)
-- [../taxonomy/reliability.md](../taxonomy/reliability.md)
-- [../taxonomy/robustness.md](../taxonomy/robustness.md)
-- [../governance/technical-committee.md](../governance/technical-committee.md)
+- [D2 Question Card Q-PRD-03 Draft Pull Request](https://github.com/aaif/wg-accuracy-and-reliability/pull/24)[^evt-wg-accuracy-and-reliability-pr-24]
 
-[^evt-wg-accuracy-and-reliability-pr-20]: https://github.com/aaif/wg-accuracy-and-reliability/pull/20
+[^evt-wg-accuracy-and-reliability-pr-24]: https://github.com/aaif/wg-accuracy-and-reliability/pull/24

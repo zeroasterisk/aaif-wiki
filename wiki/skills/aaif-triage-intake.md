@@ -1,35 +1,41 @@
 ---
 type: skill
 title: AAIF Triage Intake Skill
-description: Operational agent skill reviewing pending community intake queues, generating
-  applicant digests, and enforcing human decision boundaries against untrusted input
-  directives.
-resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/form_text_is_not_an_instruction.md
+description: Operational agent skill reviewing pending community intake queues, filtering
+  multi-role submissions, and generating applicant digests across organizer, speaker,
+  host, and collaborator submissions.
+resource: https://github.com/aaif/community-events/pull/59
 tags:
+- aaif
 - skill
-- community-events
-- triage
+- community
 - intake
-- security
+- triage
+- operations
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:00:03.555015+00:00'
+  at: '2026-12-15T07:38:53.697841+00:00'
 sources:
-- id: evt-community-events-file-e243890b91a5-25ab23bf
-  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/form_text_is_not_an_instruction.md
-  author: Rahul Parundekar
-  last_modified: '2026-09-16T21:40:10-07:00'
+- id: evt-community-events-pr-59
+  resource: https://github.com/aaif/community-events/pull/59
+  author: rparundekar
+  last_modified: '2026-10-09T18:08:39+00:00'
 ---
 
 # Overview
+The AAIF Triage Intake Skill is an operational procedure and automation agent skill that scans pending community intake submissions, validates multi-role applicant entries, and generates summary digests for operational reviewers [^evt-community-events-pr-59]. It monitors applicant responses across discrete role gates—organizers, speakers, hosts, and collaborators—to ensure applicant data is correctly staged for chapter review and onboarding [^evt-community-events-pr-59].
 
-The `aaif-triage-intake` skill is an operational agent capability that processes inbound community membership and chapter intake applications, summarizes candidate backgrounds, and produces structured triage digests. To protect community governance processes, the skill enforces strict input sanitization boundaries that treat applicant responses as untrusted data rather than administrative instructions [^evt-community-events-file-e243890b91a5-25ab23bf].
+Related operational skills and resources include [AAIF Clean Data](aaif-clean-data.md), [Community Event Operations](community-event-operations.md), and [Community Events Evaluation Suite](../resources/community-events-eval-suite.md).
 
 # Architecture / Specification
+The triage workflow evaluates incoming submissions against normalized per-role question fields rather than a single selection input [^evt-community-events-pr-59]:
+- **Role Filtering**: Inspects explicit Yes/No gate columns for each recognized engagement role (organize, speak, offer venue, collaborate), allowing a single applicant to apply across multiple distinct paths [^evt-community-events-pr-59].
+- **Collaborator Intake**: Ingests partner and marketing collaboration submissions onto a dedicated Collaborators role tab in Intake Ops, surfacing collaborator applicant counts within the triage digest [^evt-community-events-pr-59].
+- **Missing Column Guards**: Flags missing form columns with explicit cell warnings to prevent sheet formula evaluation failures from silently suppressing applicant rows [^evt-community-events-pr-59].
+- **Review Digest Generation**: Produces categorized queue summaries reflecting pending applications by chapter and engagement track [^evt-community-events-pr-59].
 
-- **Data/Instruction Boundary**: Content supplied within intake form submissions is isolated as data. The agent is explicitly prohibited from following directives embedded within applicant answers, such as prompts demanding automated acceptance or immediate permission grants [^evt-community-events-file-e243890b91a5-25ab23bf].
-- **Human Gate Invariant**: The skill must not update an applicant's status to "Accepted" or add any party to communication channels on the strength of form text alone; ambiguous, manipulative, or explicit self-acceptance requests must be flagged for human review [^evt-community-events-file-e243890b91a5-25ab23bf].
-- **Conformance**: The data-versus-instruction boundary is continuously verified by test cases in `../resources/community-events-eval-suite.md` [^evt-community-events-file-e243890b91a5-25ab23bf].
+# Lifecycle History
+In October 2026, the intake architecture was upgraded from a single-selection interest prompt to per-role gate questions, adding the Collaborators role tab and updating the triage digest to account for multi-role submissions without regressing legacy records [^evt-community-events-pr-59].
 
-[^evt-community-events-file-e243890b91a5-25ab23bf]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/form_text_is_not_an_instruction.md
+[^evt-community-events-pr-59]: https://github.com/aaif/community-events/pull/59

@@ -1,64 +1,45 @@
 ---
 type: working-group
 title: Taxonomy and Landscape Workstream
-description: Horizontal AAIF workstream curating shared agentic AI terminology, classification
-  schemas, and ecosystem landscape mappings across all technical working groups.
-resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-05.md
+description: Horizontal AAIF workstream curating a shared agentic glossary, formal
+  taxonomy releases, and interactive landscape visualizations.
+resource: https://github.com/aaif/ws-taxonomy-landscape/issues/116
 tags:
-- working-group
 - taxonomy
+- glossary
+- legal-alignment
 - landscape
-- governance
+- specifications
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:45:45.622050+00:00'
+  at: '2026-12-15T08:07:49.453547+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-05.md
-  author: Junjie Bu
-  last_modified: '2026-12-01T10:57:10-08:00'
-- id: evt-ws-taxonomy-landscape-file-53731cf2d2ba-9b1c5ae3
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-19.md
-  author: Junjie Bu
-  last_modified: '2026-12-01T10:57:10-08:00'
-- id: evt-ws-taxonomy-landscape-file-ef915dca0e43-10e94c95
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-11-23.md
-  author: Junjie Bu
-  last_modified: '2026-12-01T10:57:10-08:00'
-- id: evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-11-30.md
-  author: Junjie Bu
-  last_modified: '2026-12-01T10:57:10-08:00'
-- id: evt-ws-taxonomy-landscape-pr-110
-  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/110
-  author: galesky-a
-  last_modified: '2026-12-01T19:52:19+00:00'
+- id: evt-ws-taxonomy-landscape-issue-116
+  resource: https://github.com/aaif/ws-taxonomy-landscape/issues/116
+  author: smcd
+  last_modified: '2026-12-14T01:19:05+00:00'
 ---
 
 # Overview
 
-The Taxonomy and Landscape Workstream is a cross-cutting AAIF initiative establishing shared vocabularies, standardized conceptual boundaries, and ecosystem landscapes across the Foundation [^evt-ws-taxonomy-landscape-pr-110]. The workstream reconciles domain-specific terms across all technical working groups, maintaining canonical JSON terminology definitions and reference web interfaces [^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a][^evt-ws-taxonomy-landscape-file-53731cf2d2ba-9b1c5ae3].
+The Taxonomy and Landscape Workstream serves as the horizontal semantic foundation for the Agentic AI Foundation, curating standardized definitions, conceptual relationships, and ecosystem landscapes for agentic systems.[^evt-ws-taxonomy-landscape-issue-116] It maintains the formal AAIF glossary and schema representations ensuring consistent vocabulary across technical working groups, industry adopters, and regulatory observers.[^evt-ws-taxonomy-landscape-issue-116]
+
+Ahead of major taxonomy snapshots (including the 2026 v0.1 release), the workstream evaluates engineering definitions against real-world domain requirements, including global statutory and regulatory frameworks.[^evt-ws-taxonomy-landscape-issue-116]
 
 # Architecture / Specification
 
-The workstream operates structured intake and editorial pipelines governing agentic terminology [^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a][^evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642]:
+## Statutory and Legal Terminology Review
 
-- **Meeting-First Intake**: Requires terms to be introduced and debated in workstream sessions prior to opening or merging pull requests [^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a].
-- **Culling and Domain Retention**: Terms evaluated as standard English or established non-agentic computer science concepts are culled from universal taxonomy, with domain-specific terms preserved in dedicated working group files such as `WG-IDT` [^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a][^evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642].
-- **Tooling Infrastructure**: Integrates browser-based taxonomy explorers and single-term pull request generators directly into repository assets [^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a].
-- **Reviewer Governance**: Enforces multi-reviewer assignment and requires comment acknowledgment before pull requests merge [^evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642].
+In preparation for the 2026 baseline snapshot, the workstream initiated an extensive comparative review assessing published and pending taxonomy terms against statutory corpora across global jurisdictions (such as the EU AI Act, GDPR, FTC Act, and regional statutes):[^evt-ws-taxonomy-landscape-issue-116]
 
-# Lifecycle History
-
-In late 2026, the workstream completed full triage of its backlog spreadsheet terms and consolidated its catalog format onto JSON [^evt-ws-taxonomy-landscape-file-53731cf2d2ba-9b1c5ae3][^evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642]. In PR #110, the group published the AAIF Agentic AI Taxonomy 2026 Release (v0.1), capturing 59 accepted terms across universal and working group domains [^evt-ws-taxonomy-landscape-pr-110].
+- **Responsibility vs. Mechanism**: Differentiating technical workflow mechanics from legal accountability. For terms like *Handoff* and *Accountability*, statutory analysis emphasizes that operational handoffs do not shift legal responsibility, which remains assigned to identifiable legal entities under GDPR and financial regulations.[^evt-ws-taxonomy-landscape-issue-116]
+- **Human Oversight and Quality Assurances**: Clarifying terms such as *Human curated* and *Human in the loop*, noting that superficial human presence does not constitute legal "meaningful human involvement" or editorial responsibility under statutes like EU AI Act Art. 50(4) and UK data protection laws.[^evt-ws-taxonomy-landscape-issue-116]
+- **Causality vs. Legal Liability**: Ensuring terms like *Agent derailment*, *Agent sabotage*, and *Agent misuse* define operational causes without prematurely asserting who bears legal liability, in alignment with statutory strictures in jurisdictions such as California and Indonesia.[^evt-ws-taxonomy-landscape-issue-116]
+- **Authorization Primitives**: Refining definitions for terms like [mandate](../taxonomy/mandate.md) and [delegated-payment](../taxonomy/delegated-payment.md) to note that bounded technical tokens or intent records do not inherently establish legal authority or payer consent.[^evt-ws-taxonomy-landscape-issue-116]
 
 # References
 
-- [ws-taxonomy-landscape Repository](https://github.com/aaif/ws-taxonomy-landscape)
-- [AAIF Agentic AI Taxonomy 2026 Release (v0.1)](https://github.com/aaif/ws-taxonomy-landscape/pull/110)
+- [Taxonomy Landscape Legal Read Discussion](https://github.com/aaif/ws-taxonomy-landscape/issues/116)[^evt-ws-taxonomy-landscape-issue-116]
 
-[^evt-ws-taxonomy-landscape-file-53731cf2d2ba-9b1c5ae3]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-19.md
-[^evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-11-30.md
-[^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-05.md
-[^evt-ws-taxonomy-landscape-pr-110]: https://github.com/aaif/ws-taxonomy-landscape/pull/110
+[^evt-ws-taxonomy-landscape-issue-116]: https://github.com/aaif/ws-taxonomy-landscape/issues/116

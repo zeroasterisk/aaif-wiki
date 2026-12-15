@@ -1,49 +1,36 @@
 ---
 type: guideline
-title: AAIF Brand and Design System Guidelines
-description: Visual identity standards, design tokens, typography specifications,
-  logo asset inventories, and surface rules governing AAIF properties and reporting
-  outputs.
-resource: https://github.com/aaif/community-events/blob/a411604181e6a15dc2278221bc7501c8bb3c49fc/DESIGN.md
+title: Brand Guidelines
+description: Visual identity standards, design tokens, asset inventories, logo usage
+  rules, and automated rendering policies across AAIF digital and physical touchpoints.
+resource: https://github.com/aaif/community-events/pull/41
 tags:
 - brand
-- design-system
-- tokens
-- typography
-- governance
+- design
+- guidelines
+- assets
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:35:24.803627+00:00'
+  at: '2026-12-15T07:36:22.355077+00:00'
 sources:
-- id: evt-community-events-file-3dc5dd454e08-bbae69b7
-  resource: https://github.com/aaif/community-events/blob/a411604181e6a15dc2278221bc7501c8bb3c49fc/DESIGN.md
-  author: Rahul Parundekar
-  last_modified: '2026-11-01T22:38:32-08:00'
+- id: evt-community-events-pr-41
+  resource: https://github.com/aaif/community-events/pull/41
+  author: Suryals
+  last_modified: '2026-10-07T19:22:24+00:00'
 ---
 
 # Overview
-The Agentic AI Foundation (AAIF) visual design system defines the official visual identity, design tokens, typography, and layout rules across foundation web properties, generated reports, and community assets.[^evt-community-events-file-3dc5dd454e08-bbae69b7] Enforced via automated token extraction and continuous integration checks, the system establishes a flat editorial aesthetic grounded in black-and-white contrast, hairline borders, and strict surface containment without drop shadows or dark mode toggles.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
+The AAIF Brand Guidelines govern the visual identity, design tokens, typographic hierarchy, and asset usage rules across all Agentic AI Foundation initiatives.[^evt-community-events-pr-41] These standards provide canonical specifications for human designers and autonomous agents generating digital media, presentation decks, and community event collateral.
 
-# Architecture / Specification
+# Asset Inventory and Logo Usage
+All implementations must ingest canonical vector brand marks directly from the designated repository assets inventory rather than recreating or synthesizing brand graphics:[^evt-community-events-pr-41]
 
-## Source of Truth and Pipeline
-The canonical source of truth for the AAIF design language is packaged in `design/aaif-design-system.html`, which bundles tokens, component specifications, one-pager layouts, and the agent motif.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
-- **Token Extraction**: The `:root` CSS block is extracted to `design/aaif-tokens.css` using `scripts/extract_design_tokens.py` and prepended verbatim into reporting engines. Direct manual edits to `aaif-tokens.css` are prohibited, and CI enforces freshness with `--check` flags.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
-- **Logomarks**: Official vector assets reside in `assets/` and must never be redrawn: `assets/aaif-mark.svg` (full lockup), `assets/aaif-mark-square.svg` (isolated mark for headers, avatars, and favicons), and `assets/aaif-logo-white.svg` (reversed mark for black plates). Only fill recoloring is permitted.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
+- **Canonical Asset Inventory**: Official vector assets are cataloged in the top-level design specification and stored within `assets/`. Sourcing brand marks from outside this inventory or deriving them from raster imagery is strictly prohibited.
+- **Prohibition on Mark Redrawing**: Automated tools and autonomous agents must never attempt to redraw, approximate, or synthesize the AAIF logo mark from screenshots or external media.[^evt-community-events-pr-41] Agents must resolve canonical SVG files directly from the asset table in one hop.
+- **Lockup Disambiguation**: The vector file `aaif-mark.svg` serves as the complete, full horizontal/vertical lockup despite its filename designation, ensuring consistent brand presence across community collateral.[^evt-community-events-pr-41]
 
-## Color Palettes and Surface Hierarchy
-- **Black Primary Accent**: The primary action accent is pure black (`--accent: var(--ink)`). Colored spectrum hues (`--spec-1` through `--spec-10`) provide accents within individual surfaces, with coral (`--spec-8`) strictly treated as a surface accent rather than an organizational brand color.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
-- **Surface Containment**: The system defines two distinct, designer-chosen surfaces: white editorial pages and black plates. Dynamic `prefers-color-scheme` dark mode is explicitly barred. The page ground is white (`--paper`), warm off-white (`--paper-2`) is restricted to section banding, and tinted panels use `--paper-3`.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
+# Design System Alignment
+The visual identity coordinates design tokens, color palettes, and typography to maintain uniform presentation across community event platforms, slides, and documentation portals.[^evt-community-events-pr-41]
 
-## Typography and Geometry
-- **Single Typeface**: Instrument Sans (OFL) in weights 400, 500, 600, and 700 serves as the single typeface for both display and interface copy. A system monospace stack is reserved exclusively for metadata, labels, and eyebrows; it is never used for body text.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
-- **Heading Styles**: Headings use weight 500, line heights between 1.05 and 1.15, and tracking set to `-0.02em`. Bold headings are prohibited, except for h5 and h6 elements styled at weight 600.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
-- **Flat Elevation**: Drop shadows are entirely absent. Structural depth is expressed using 1px hairlines, surface tint transitions, and inset strokes. Visual cards, data tables, metrics, and chips enforce sharp corners (`border-radius: 0`). Rounded corner radii (`--radius-pill`) are restricted exclusively to genuine button pills, badges, and counter indicators.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
-- **Agent Motif Restriction**: The stylized agent motif constructed from mark primitives is approved only for empty states, loaders, event collateral, and section dividers. Its application to governance, board, regulatory, or audit reports is strictly forbidden.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
-
-# References
-- `../skills/aaif-brand-guidelines.md`
-- `../guidelines/blog-guidelines.md`
-
-[^evt-community-events-file-3dc5dd454e08-bbae69b7]: https://github.com/aaif/community-events/blob/a411604181e6a15dc2278221bc7501c8bb3c49fc/DESIGN.md
+[^evt-community-events-pr-41]: https://github.com/aaif/community-events/pull/41

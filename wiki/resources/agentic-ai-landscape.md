@@ -1,39 +1,45 @@
 ---
 type: resource
 title: Agentic AI Landscape
-description: Interactive CNCF Landscape 2 deployment cataloging agent runtimes, protocols,
-  security guardrails, and regulatory regimes.
-resource: https://github.com/aaif/ws-taxonomy-landscape/issues/67
+description: Interactive ecosystem map, categorical visualization framework, and automated
+  data validation pipeline tracking agent runtimes, protocols, and control planes.
+resource: https://github.com/aaif/ws-taxonomy-landscape/pull/27
 tags:
 - landscape
-- governance
-- regulation
+- ecosystem
 - taxonomy
+- ci-validation
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:04:24.407452+00:00'
+  at: '2026-12-15T07:43:34.564863+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-issue-67
-  resource: https://github.com/aaif/ws-taxonomy-landscape/issues/67
-  author: smcd
-  last_modified: '2026-09-23T23:46:13+00:00'
+- id: evt-ws-taxonomy-landscape-pr-27
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/27
+  author: thc1006
+  last_modified: '2026-10-12T03:30:56+00:00'
+- id: evt-ws-taxonomy-landscape-pr-28
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/28
+  author: thc1006
+  last_modified: '2026-10-12T03:30:59+00:00'
 ---
 
 # Overview
-The Agentic AI Landscape is an interactive ecosystem map and directory deployed via CNCF Landscape 2, cataloging agent runtimes, developer frameworks, protocol boundaries, security guardrails, and regulatory governance regimes.[^evt-ws-taxonomy-landscape-issue-67]
+
+The Agentic AI Landscape is an interactive reference catalog and visualization framework published by the Taxonomy and Landscape workstream to track frameworks, runtimes, protocols, and developer tools across the agentic AI ecosystem[^evt-ws-taxonomy-landscape-pr-27]. It classifies both third-party and Foundation-hosted initiatives into standard taxonomy categories using structured YAML metadata validated through continuous integration pipelines[^evt-ws-taxonomy-landscape-pr-28].
 
 # Architecture / Specification
-The landscape structures ecosystem projects, specifications, and regulatory frameworks across functional categories and jurisdictional sectors.[^evt-ws-taxonomy-landscape-issue-67]
 
-## Governance & Regulatory Corrections
-Issue #67 identified specific jurisdictional and classification adjustments across the Global Governance & Regulatory Regimes sector:[^evt-ws-taxonomy-landscape-issue-67]
-- **Colorado Automated Decision-Making Technology**: Colorado SB 24-205 did not take effect as originally scheduled; its operative date was delayed by SB 25B-004 to June 30, 2026, and it was superseded by SB 26-189 (the Automated Decision-Making Technology Act, effective January 1, 2027). The landscape entry reflects SB 26-189 with its authoritative legislative source.[^evt-ws-taxonomy-landscape-issue-67]
-- **Voluntary Framework Classification**: Singapore's Model AI Governance Framework for Agentic AI is categorized under "Standards & Risk Frameworks" rather than "Enacted Legislation & Acts", reflecting its non-binding guidance status.[^evt-ws-taxonomy-landscape-issue-67]
-- **Authoritative Provenance and Neutral Language**: Regulatory summaries adhere to neutral editorial constraints (removing promotional superlatives) and link directly to authoritative primary legislative repositories, such as EUR-Lex for the EU AI Act (Regulation (EU) 2024/1689).[^evt-ws-taxonomy-landscape-issue-67]
+Data curation and automated publication of the landscape adhere to strict data constraints and pipeline controls[^evt-ws-taxonomy-landscape-pr-28]:
+
+- **Data Schema and Categorization**: Entries require standard attributes including `name`, `homepage_url`, `description`, and `project` status (`member`, `incubating`, or `graduated`)[^evt-ws-taxonomy-landscape-pr-27]. Projects such as [goose](../resources/goose.md) are categorized under Autonomous Agent Frameworks with repository attribution to Foundation-hosted namespaces (`github.com/aaif-goose/goose`)[^evt-ws-taxonomy-landscape-pr-27].
+- **CI Validation Engine**: A dedicated validator (`validate-landscape.mjs`) parses `landscape.yml` using strict failsafe schemas matching client browser parsing rules (`FAILSAFE_SCHEMA`, `maxDepth`)[^evt-ws-taxonomy-landscape-pr-28].
+- **Denial-of-Service and Security Bounds**: The validator enforces a 512 KB file cap, limits total items to 500, restricts the object graph to 5,000 objects and 20,000 references, and rejects YAML aliases, cycles, and merge keys[^evt-ws-taxonomy-landscape-pr-28].
+- **Artifact Sanitization**: Build pipelines execute symlink verification (`check-no-symlinks.sh`) across staging and `dist` artifacts to prevent credential and host filesystem leaks when packaging web assets via dereferencing archive tools[^evt-ws-taxonomy-landscape-pr-28].
 
 # Lifecycle History
-- Maintained as an active catalog by `ws-taxonomy-landscape`.
-- Issue #67 initiated corrections for legislative status tracking, framework classification, and authoritative legal source URIs.[^evt-ws-taxonomy-landscape-issue-67]
 
-[^evt-ws-taxonomy-landscape-issue-67]: https://github.com/aaif/ws-taxonomy-landscape/issues/67
+PR #27 added [goose](../resources/goose.md) to the Autonomous Agent Frameworks category, noting foundation donation metadata[^evt-ws-taxonomy-landscape-pr-27]. PR #28 introduced CI failsafe validation rules, resource budgets, and symlink security checks[^evt-ws-taxonomy-landscape-pr-28].
+
+[^evt-ws-taxonomy-landscape-pr-27]: https://github.com/aaif/ws-taxonomy-landscape/pull/27
+[^evt-ws-taxonomy-landscape-pr-28]: https://github.com/aaif/ws-taxonomy-landscape/pull/28

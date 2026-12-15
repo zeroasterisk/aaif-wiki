@@ -1,59 +1,45 @@
 ---
 type: policy
 title: Project Lifecycle Policy
-description: Technical governance policy defining AAIF project lifecycle stages, submission
-  requirements, progression criteria, and annual review procedures.
-resource: https://github.com/aaif/technical-committee/blob/684c3d2a07da3a8d55f87647bc125b2fcd5631be/governance/project-lifecycle-policy.md
-tags:
-- governance
-- projects
-- lifecycle
-- technical-committee
+description: Technical governance policy defining AAIF project lifecycle stages, intake
+  requirements, progression criteria, and annual review processes.
+resource: https://github.com/aaif/technical-committee/blob/fe99a96791381e68eb40e8e5885690ddd08fbfb1/governance/project-lifecycle-policy.md
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:23:31.352803+00:00'
+  at: '2026-12-15T06:59:54.262805+00:00'
 sources:
-- id: evt-technical-committee-file-8f732085cd4f-04c1d0b2
-  resource: https://github.com/aaif/technical-committee/blob/684c3d2a07da3a8d55f87647bc125b2fcd5631be/governance/project-lifecycle-policy.md
+- id: evt-technical-committee-file-8f732085cd4f-49330cd0
+  resource: https://github.com/aaif/technical-committee/blob/fe99a96791381e68eb40e8e5885690ddd08fbfb1/governance/project-lifecycle-policy.md
   author: Manik Surtani
-  last_modified: '2026-10-15T16:14:10+11:00'
-- id: evt-project-proposals-file-6c7de919a622-15a00e3a
-  resource: https://github.com/aaif/project-proposals/blob/24210e3c136914c2df3bd643c1c717eabcb33ff5/.github/ISSUE_TEMPLATE/project-proposal.yml
-  author: Manik Surtani
-  last_modified: '2026-10-15T16:13:53+11:00'
+  last_modified: '2026-08-17T13:10:25+10:00'
 ---
 
 # Overview
-The Project Lifecycle Policy serves as the governing technical policy for admitting, categorizing, and graduating open-source software projects within the Agentic AI Foundation (AAIF)[^evt-technical-committee-file-8f732085cd4f-04c1d0b2]. It defines four distinct lifecycle stages—Sandbox, Growth, Impact, and Emeritus—matching Foundation mentorship, operational infrastructure, and governance oversight to project maturity[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
-
-All prospective projects enter the Foundation via the [Project Proposal Process](../policies/project-proposal-process.md) using the centralized project proposals tracker, requiring permissive open licensing and transparent public governance[^evt-technical-committee-file-8f732085cd4f-04c1d0b2][^evt-project-proposals-file-6c7de919a622-15a00e3a]. Progression across stages is evaluated periodically to reflect multi-organization adoption and operational sustainability[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
+The Project Lifecycle Policy governs how open technical projects formally enter, progress through, and conclude within the Agentic AI Foundation (AAIF) [^evt-technical-committee-file-8f732085cd4f-49330cd0]. Effective March 18, 2026, the policy defines the requirements for submitting project proposals to the Technical Committee (TC), the operational expectations across maturity stages, and the annual review process governing project graduation or retirement [^evt-technical-committee-file-8f732085cd4f-49330cd0].
 
 # Architecture / Specification
+The policy establishes a unified four-stage maturity model evaluated through documented acceptance and graduation criteria [^evt-technical-committee-file-8f732085cd4f-49330cd0]:
+
 ## Lifecycle Stages
-- **Sandbox Stage**: Entry-level stage intended for nascent projects, experimental standards implementations, or exploratory technologies seeking foundation alignment, initial community contribution, and collaborative development[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
-- **Growth Stage**: Intermediate stage for projects demonstrating active multi-organizational adoption, documented release cadences, structured governance practices, and a growing contributor base[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
-- **Impact Stage**: Flagship tier reserved for mature, mission-critical technologies with broad industry deployment, high security hygiene, automated release mechanisms, and resilient, independent maintainer communities[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
-- **Emeritus Stage**: End-of-life status for projects that have achieved their goals, merged into successor architectures, or ceased active community maintenance[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
+- **Sandbox Stage**: Entry-level stage intended for early-stage, experimental, or emerging projects seeking foundation alignment, initial community growth, and mentorship [^evt-technical-committee-file-8f732085cd4f-49330cd0].
+- **Growth Stage**: Intermediate stage for projects demonstrating sustained development velocity, structured governance, multi-organizational contributor diversity, and documented production adoption [^evt-technical-committee-file-8f732085cd4f-49330cd0].
+- **Impact Stage**: Mature stage for industry-standard flagship projects with broad ecosystem adoption, high operational stability, and self-sustaining governance structures [^evt-technical-committee-file-8f732085cd4f-49330cd0].
+- **Emeritus Stage**: End-of-life status for inactive or deprecated projects that have completed their lifecycle, preserving historical assets while retiring active maintenance obligations [^evt-technical-committee-file-8f732085cd4f-49330cd0].
 
-## Mandatory Submission Requirements
-Proposals submitted to the Foundation must provide comprehensive technical disclosures[^evt-technical-committee-file-8f732085cd4f-04c1d0b2][^evt-project-proposals-file-6c7de919a622-15a00e3a]:
-- Project identity, mission alignment, origin history, and relationship to existing AAIF technical initiatives[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
-- Release under an OSI-approved permissive open-source license[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
-- Public repository location, publicly accessible issue tracker, and documented contribution processes[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
-- Publicly visible automated validation, release methodology, and dependency licensing inventories[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
-- Core maintainer identification, documented governance models (`GOVERNANCE.md`), official communication forums, and existing financial sponsorship or infrastructure requests[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
-
-## Annual Review Governance
-The [Technical Committee](../governance/technical-committee.md) conducts an annual review of all hosted projects to assess ongoing health, verify open governance compliance, review graduation requests, and transition inactive projects into the Emeritus stage[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
+## Proposal Submission Requirements
+Project onboarding requires submitting a formal contribution proposal via the `aaif/project-proposals` repository detailing [^evt-technical-committee-file-8f732085cd4f-49330cd0]:
+- Project name, functional scope, origin, and mission alignment statement.
+- Demonstrated adoption evidence and existing relationship to AAIF projects.
+- OSI-approved permissive open-source license and public repository location.
+- Automated continuous delivery, public validation mechanics, and specification release workflows.
+- Public issue trackers, external dependencies, maintainer rosters, and documented governance guidelines (`GOVERNANCE.md`).
+- TC sponsor nomination, communication channels, financial sponsorship disclosures, and infrastructure requirements.
 
 # Lifecycle History
-First established on March 18, 2026, the policy was updated on October 15, 2026, formalizing criteria for stage progression, review cadences, and integration with the automated proposal workflow[^evt-technical-committee-file-8f732085cd4f-04c1d0b2].
+The policy took effect on March 18, 2026, ratified by the Technical Committee to standardize technical project governance and harmonize intake across foundation initiatives [^evt-technical-committee-file-8f732085cd4f-49330cd0]. Annual formal reviews assess project compliance against maturity stage expectations [^evt-technical-committee-file-8f732085cd4f-49330cd0].
 
 # References
-- AAIF Project Lifecycle Policy (Updated 2026-10-15)[^evt-technical-committee-file-8f732085cd4f-04c1d0b2]
-- [Project Proposal Process](../policies/project-proposal-process.md)
-- [Technical Committee](../governance/technical-committee.md)
+- [AAIF Project Proposals Repository](https://github.com/aaif/project-proposals)
 
-[^evt-project-proposals-file-6c7de919a622-15a00e3a]: https://github.com/aaif/project-proposals/blob/24210e3c136914c2df3bd643c1c717eabcb33ff5/.github/ISSUE_TEMPLATE/project-proposal.yml
-[^evt-technical-committee-file-8f732085cd4f-04c1d0b2]: https://github.com/aaif/technical-committee/blob/684c3d2a07da3a8d55f87647bc125b2fcd5631be/governance/project-lifecycle-policy.md
+[^evt-technical-committee-file-8f732085cd4f-49330cd0]: https://github.com/aaif/technical-committee/blob/fe99a96791381e68eb40e8e5885690ddd08fbfb1/governance/project-lifecycle-policy.md

@@ -1,43 +1,38 @@
 ---
 type: working-group
 title: Agentic Commerce Working Group
-description: AAIF technical working group establishing protocol-neutral capability
-  models, lifecycle architectures, and transaction boundaries across agentic commerce.
-resource: https://github.com/aaif/wg-agentic-commerce/blob/3e7f24d4a4b6b9e75b2493887a04eb5156cacd00/reporting/2026-09-report.md
+description: AAIF technical working group establishing open, protocol-neutral capability
+  maps, interoperability standards, and governance patterns for commercial AI agent
+  transactions.
+resource: https://github.com/aaif/wg-agentic-commerce/blob/ee7be8500b8aefa949f0b8f6d1606f2a1d5e0809/reporting/2026-08-report.md
 tags:
-- working-group
 - commerce
 - payments
-- onx
-- mpp
-- ucp
+- working-group
+- disputes
+- x402
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:22:14.171909+00:00'
+  at: '2026-12-15T07:06:35.016381+00:00'
 sources:
-- id: evt-wg-agentic-commerce-file-60f28464dd94-cf7d9447
-  resource: https://github.com/aaif/wg-agentic-commerce/blob/3e7f24d4a4b6b9e75b2493887a04eb5156cacd00/reporting/2026-09-report.md
+- id: evt-wg-agentic-commerce-file-922f59c26329-125f7307
+  resource: https://github.com/aaif/wg-agentic-commerce/blob/ee7be8500b8aefa949f0b8f6d1606f2a1d5e0809/reporting/2026-08-report.md
   author: Ilya Grigorik
-  last_modified: '2026-10-12T21:19:45-07:00'
-- id: evt-wg-agentic-commerce-pr-9
-  resource: https://github.com/aaif/wg-agentic-commerce/pull/9
-  author: igrigorik
-  last_modified: '2026-10-13T08:27:46+00:00'
+  last_modified: '2026-09-01T19:33:08-07:00'
 ---
 
 # Overview
-The Agentic Commerce Working Group is a technical working group within the Agentic AI Foundation focused on developing protocol-neutral capability models, lifecycle architectures, and boundary specifications for agent-mediated transactions.[^evt-wg-agentic-commerce-file-60f28464dd94-cf7d9447] Chaired by representatives from Shopify and OpenAI, the group evaluates emerging specifications and integration architectures spanning the full commercial lifecycle from discovery and checkout to headless payments and back-office fulfillment.[^evt-wg-agentic-commerce-file-60f28464dd94-cf7d9447]
+The Agentic Commerce Working Group establishes vendor-neutral capability models, integration patterns, and operational boundaries for AI agents executing commercial transactions on behalf of human principals.[^evt-wg-agentic-commerce-file-922f59c26329-125f7307] Chaired by representatives from Shopify and OpenAI, the group addresses end-to-end purchasing flows spanning conversational shopping sessions, autonomous micropayments, and dispute adjudication.[^evt-wg-agentic-commerce-file-922f59c26329-125f7307]
 
 # Architecture / Specification
-The working group analyzes agentic commerce across three complementary architectural layers:[^evt-wg-agentic-commerce-file-60f28464dd94-cf7d9447]
-- **Agent-to-Business Layer:** Exemplified by the Universal Commerce Protocol (UCP), addressing discovery, cart, checkout, and order capture between agents and merchants, including resumable actions (such as out-of-band 3-D Secure challenges), structured disclosure obligations, and federated identity integration.[^evt-wg-agentic-commerce-file-60f28464dd94-cf7d9447]
-- **Headless Payment Step:** Exemplified by the Machine Payments Protocol (MPP), framing payment as an HTTP primitive using HTTP 402 challenge-response mechanisms for metered sessions, data retrieval, and inference without human form interaction.[^evt-wg-agentic-commerce-file-60f28464dd94-cf7d9447]
-- **Fulfillment and Operations Layer:** Exemplified by the Order Network eXchange (onX) stewarded by the Commerce Operations Foundation, standardizing post-order capture state, inventory promises, shipment, and returns across order management, warehouse, and ERP systems using Model Context Protocol tools and shared resources.[^evt-wg-agentic-commerce-file-60f28464dd94-cf7d9447]
+The group's workstream focuses on protocol-neutral commerce primitives and post-purchase accountability:[^evt-wg-agentic-commerce-file-922f59c26329-125f7307]
 
-Key technical deliverables include the [Agentic Commerce Capability Map](../resources/agentic-commerce-capability-map.md) and an accompanying Gap Analysis cataloging open challenges in consent attestation, cross-boundary authorization, and asynchronous merchant interactions.[^evt-wg-agentic-commerce-file-60f28464dd94-cf7d9447]
+- **Capability Mapping and Payment Rails**: Mapping commercial capabilities across HTTP, MCP, and A2A transports, integrating protocol primitives such as x402—an abstracted single-transaction payment specification structured across scheme, network, asset, and mechanism layers.[^evt-wg-agentic-commerce-file-922f59c26329-125f7307]
+- **Dispute and Evidence Architecture**: Reconstructing authorization, identity, and intent when the cardholder is absent during delegated agent execution.[^evt-wg-agentic-commerce-file-922f59c26329-125f7307] In delegated agent flows, conventional click trails and device fingerprinting are superseded by verifiable-intent records, Know Your Agent (KYA) identity credentials, and explicit consent surface capture.[^evt-wg-agentic-commerce-file-922f59c26329-125f7307]
+- **Autonomous and Micropayment Flows**: Accommodating machine-driven access fees, pay-per-use context retrieval, and single-unit digital commerce alongside traditional cart-shaped shopping checkouts.[^evt-wg-agentic-commerce-file-922f59c26329-125f7307]
 
 # Lifecycle History
-The group conducted deep dives into onX, MPP, and the UCP August 2026 edition in September 2026, achieving full end-to-end coverage across the commercial transaction lifecycle and preparing the first unified Capability Map draft.[^evt-wg-agentic-commerce-file-60f28464dd94-cf7d9447] Planned collaborations include joint initiatives with the [Identity & Trust Working Group](identity-and-trust.md) and [Security & Privacy Working Group](security-and-privacy.md) regarding agent authentication and authority delegation in commercial transactions.[^evt-wg-agentic-commerce-file-60f28464dd94-cf7d9447]
+In August 2026, the working group reviewed payment delivery using the Linux Foundation's x402 specification, identifying boundaries where policy enforcement and intent verification remain within the agent layer.[^evt-wg-agentic-commerce-file-922f59c26329-125f7307] Concurrently, the group initiated post-transaction accountability research with payment service providers (PSPs), setting upcoming reviews for the Order Network eXchange (OnX) standard and Machine Payment Protocol (MPP).[^evt-wg-agentic-commerce-file-922f59c26329-125f7307] Related work connects to the [Agentic Commerce Capability Map](../resources/agentic-commerce-capability-map.md) and [Delegated Authority Conformance Cases](../resources/delegated-authority-conformance-cases.md).
 
-[^evt-wg-agentic-commerce-file-60f28464dd94-cf7d9447]: https://github.com/aaif/wg-agentic-commerce/blob/3e7f24d4a4b6b9e75b2493887a04eb5156cacd00/reporting/2026-09-report.md
+[^evt-wg-agentic-commerce-file-922f59c26329-125f7307]: https://github.com/aaif/wg-agentic-commerce/blob/ee7be8500b8aefa949f0b8f6d1606f2a1d5e0809/reporting/2026-08-report.md

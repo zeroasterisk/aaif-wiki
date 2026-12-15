@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-aaif-landscape-issue-27",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/aaif-landscape",
+  "reference_id": "ISSUE#27",
+  "title": "Missing logos",
+  "timestamp": "2026-12-15T04:24:30Z",
+  "author": "maniksurtani",
+  "url": "https://github.com/aaif/aaif-landscape/issues/27",
+  "summary": "We have a number of AAIF members who are not represented on https://landscape.aaif.io - possibly some broken integration with LFX. \n\nFurther, AAIF projects that have been onboarded are also not reflected here, probably to do with the same broken integration. \n\nDetails: https://do...",
+  "pointers": [],
+  "inline_text": "We have a number of AAIF members who are not represented on https://landscape.aaif.io - possibly some broken integration with LFX. \n\nFurther, AAIF projects that have been onboarded are also not reflected here, probably to do with the same broken integration. \n\nDetails: https://docs.google.com/spreadsheets/d/1k5xKcz9Qoa_aEIY3WFS_PJaHGOZcpT0qWkQfwLvZmG8/edit?usp=drivesdk",
+  "labels": []
+}

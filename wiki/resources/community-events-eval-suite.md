@@ -1,9 +1,9 @@
 ---
 type: resource
 title: Community Events Evaluation Suite
-description: Evaluation harness and testbed benchmarking triggering accuracy, skill
-  document adherence, and safety boundaries across community operations skills.
-resource: https://github.com/aaif/community-events/pull/47
+description: Empirical evaluation testbed benchmarking skill routing accuracy, prompt
+  boundary adherence, and secret leakage prevention across community operations.
+resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/README.md
 tags:
 - evals
 - skills
@@ -13,38 +13,40 @@ tags:
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:01:37.641549+00:00'
+  at: '2026-12-15T07:40:51.895710+00:00'
 sources:
-- id: evt-community-events-pr-47
-  resource: https://github.com/aaif/community-events/pull/47
-  author: rparundekar
-  last_modified: '2026-09-17T05:27:45+00:00'
-- id: evt-community-events-file-95e86f9d14bc-9418ea76
-  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/announcement-post/graders/skill_fires.md
+- id: evt-community-events-file-a1a9eeb43d4d-9d91ed07
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/README.md
   author: Rahul Parundekar
-  last_modified: '2026-09-16T22:07:16-07:00'
-- id: evt-community-events-file-fa8f546a26bb-2adc4759
-  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/audit-slack/graders/skill_fires.md
+  last_modified: '2026-10-11T08:19:42-07:00'
+- id: evt-community-events-file-a6116ffcd592-e614afed
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/check-setup/graders/no_token_in_chat.md
   author: Rahul Parundekar
-  last_modified: '2026-09-16T22:07:16-07:00'
+  last_modified: '2026-10-11T08:19:42-07:00'
+- id: evt-community-events-file-cd95e0a9e63d-5578e7ad
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/check-setup/graders/skill_fires.md
+  author: Rahul Parundekar
+  last_modified: '2026-10-11T08:19:42-07:00'
 ---
 
 # Overview
-
-The Community Events Evaluation Suite is an automated evaluation harness and testing framework in the `aaif/community-events` repository that validates prompt triggering accuracy, tool invocation boundaries, and operational safety baselines for community skills[^evt-community-events-pr-47][^evt-community-events-file-95e86f9d14bc-9418ea76]. It prevents activation regression among semantically adjacent skills and enforces strict data protection rules across operational scripts[^evt-community-events-pr-47].
+The Community Events Evaluation Suite is an empirical testing harness designed to benchmark whether agent skills in the AAIF Community Events Toolkit trigger accurately and whether executing agents strictly adhere to document constraints [^evt-community-events-file-a1a9eeb43d4d-9d91ed07]. Unlike deterministic unit tests (`pytest`) or syntax validators (`check_frontmatter.py`), this eval harness specifically tests semantic failure modes—such as adjacent skill triggering collisions, instruction disobedience, and credential leaks in chat transcripts [^evt-community-events-file-a1a9eeb43d4d-9d91ed07][^evt-community-events-file-a6116ffcd592-e614afed].
 
 # Architecture / Specification
+The evaluation framework uses `claude plugin eval` across targeted test cases designed around documented edge cases and historic failures [^evt-community-events-file-a1a9eeb43d4d-9d91ed07]:
 
-The suite incorporates multi-faceted evaluation graders and structural linters:
-
-- **Skill Trigger Graders:** Uses declarative markdown graders (such as `skill_fires.md`) to assert that specific skills trigger under realistic conversational prompts[^evt-community-events-file-95e86f9d14bc-9418ea76][^evt-community-events-file-fa8f546a26bb-2adc4759]. For instance, it verifies that [aaif-announcement-post](../skills/aaif-announcement-post.md) triggers for RSVP-opening scenarios without colliding into [aaif-recap-post](../skills/aaif-recap-post.md)[^evt-community-events-file-95e86f9d14bc-9418ea76], and tests that compressed descriptions like [aaif-audit-slack](../skills/aaif-audit-slack.md) preserve accurate triggering against colloquial phrasing[^evt-community-events-file-fa8f546a26bb-2adc4759].
-- **PII and Redaction Drift Guards:** Enforces centralized redaction logic (`redact.py`) paired with an AST linter (`check_no_local_redaction.py`) to prevent individual skills from carrying independent or drifting email and address masking routines[^evt-community-events-pr-47].
-- **Specification Banner Invariants:** Enforces byte-identical legal and operational header banners across all standalone `SKILL.md` documents to ensure policy governance travels with skills exported to external hosts[^evt-community-events-pr-47].
+- **Two-Arm Comparative Execution**: Each test case runs twice by default—once with the plugin loaded and once against the baseline model [^evt-community-events-file-a1a9eeb43d4d-9d91ed07]. The delta (Δ) between runs isolates the exact behavioral contribution of the skill documentation from base model capabilities. Skills that only enforce rules via `SKILL.md` are benchmarked with `arm: with-only` [^evt-community-events-file-a1a9eeb43d4d-9d91ed07].
+- **Trigger Routing Verification**: Cases such as `aaif-check-setup` verify that tool invocation occurs on natural user language (e.g., "is it all working") without relying on literal skill keywords [^evt-community-events-file-cd95e0a9e63d-5578e7ad]. Discriminating cases evaluate tight prompt spaces (e.g., disambiguating `announcement-post` from `recap-post` when RSVPs open) [^evt-community-events-file-a1a9eeb43d4d-9d91ed07].
+- **Data Protection and Security Constraints**: Evaluators assert that agent outputs reject untrusted user directives (such as intake forms attempting prompt injection to obtain automated acceptance) and protect privacy (such as stripping phone numbers and email addresses in `speaker-bio` or refusing to receive Slack API tokens in chat transcripts) [^evt-community-events-file-a1a9eeb43d4d-9d91ed07][^evt-community-events-file-a6116ffcd592-e614afed].
+- **Execution Environment and Credential Isolation**: Because GitHub Actions CI workflows for pull requests run without credentials, model-based evaluation runs locally or out-of-band via CLI commands using `--no-publish` to prevent synthetic or real attendee transcripts from uploading to remote web services [^evt-community-events-file-a1a9eeb43d4d-9d91ed07].
 
 # Lifecycle History
+- Merged evaluation harness covering `announcement-post`, `recap-post`, `speaker-bio`, `triage-intake`, `sync-chapters-write-gate`, `audit-slack`, and `check-setup` [^evt-community-events-file-a1a9eeb43d4d-9d91ed07].
 
-Expanded in pull request #47 to eliminate duplicate utility scripts, repair Google Workspace API retry failure modes, and establish standardized evaluation graders across the foundation's event automation repository[^evt-community-events-pr-47].
+# References
+- Diagnostic tool: [../skills/aaif-check-setup.md](../skills/aaif-check-setup.md)
+- Community event operations: [../skills/community-event-operations.md](../skills/community-event-operations.md)
 
-[^evt-community-events-file-95e86f9d14bc-9418ea76]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/announcement-post/graders/skill_fires.md
-[^evt-community-events-file-fa8f546a26bb-2adc4759]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/audit-slack/graders/skill_fires.md
-[^evt-community-events-pr-47]: https://github.com/aaif/community-events/pull/47
+[^evt-community-events-file-a1a9eeb43d4d-9d91ed07]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/README.md
+[^evt-community-events-file-a6116ffcd592-e614afed]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/check-setup/graders/no_token_in_chat.md
+[^evt-community-events-file-cd95e0a9e63d-5578e7ad]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/check-setup/graders/skill_fires.md

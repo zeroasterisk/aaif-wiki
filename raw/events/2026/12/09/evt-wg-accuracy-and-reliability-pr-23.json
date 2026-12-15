@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-accuracy-and-reliability-pr-23",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-accuracy-and-reliability",
+  "reference_id": "PR#23",
+  "title": "D5: propose an outline for the Corrective Action Framework",
+  "timestamp": "2026-12-09T20:41:42Z",
+  "author": "pramodbn27",
+  "url": "https://github.com/aaif/wg-accuracy-and-reliability/pull/23",
+  "summary": "Adds a proposed outline for D5, the Corrective Action Framework, as a starting point for WG discussion. It is not a WG decision, and it does not change the charter; ownership is for the chairs to confirm.\n\n**What it covers:** three response categories (autonomous correction, resi...",
+  "pointers": [],
+  "inline_text": "Adds a proposed outline for D5, the Corrective Action Framework, as a starting point for WG discussion. It is not a WG decision, and it does not change the charter; ownership is for the chairs to confirm.\n\n**What it covers:** three response categories (autonomous correction, resilience patterns, human intervention), the decision inputs for choosing between them, autonomy bounds that force a handoff, minimum failure-signal and state-handoff content, SLA/QoS reporting for recovery, a recovery pattern catalogue, and tool-neutral conformance scenarios, mapped to the D5 scope and Definition of Done in the charter.\n\n**How it relates to existing work:** it reuses D1 terms from PR #8 (failure classes, attribution order, response lifecycle) rather than redefining them, and links to Q-PRD-01 (durable execution) and Q-PRD-02 (side-effect safety) instead of repeating them. Signal emission stays with the Observability & Traceability WG.\n\n**Timing:** D5 is a Phase 3 item. I propose agreeing the outline after D1's first version on 2026-12-20, so it does not pull effort from D1 and D2.\n\n**Open questions for review:** whether D5 should start as a report until D4 thresholds exist, whether three categories is the right granularity, and who would like to co-author.\n\n**Declared interest:** I maintain Agentic Chaos, an open-source fault-injection toolkit for agentic workflows. The outline is tool-neutral; Agentic Chaos is named only as one possible way to run the conformance scenarios.",
+  "labels": []
+}

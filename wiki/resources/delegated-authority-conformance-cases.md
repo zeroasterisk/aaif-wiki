@@ -1,38 +1,46 @@
 ---
 type: resource
 title: Delegated Authority Conformance Cases
-description: Evaluation framework and test cases verifying agent delegation chains,
-  cascading revocation bounds, and authority-at-dispatch validation.
-resource: https://github.com/aaif/wg-identity-and-trust/issues/25
+description: Empirical test suite verifying agent delegation chains against Reference
+  Architecture v1 invariants and standardized case-record schemas.
+resource: https://github.com/aaif/wg-identity-and-trust/pull/31
 tags:
+- resource
 - identity
 - delegation
 - conformance
-- authority
 - testing
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:39:26.630881+00:00'
+  at: '2026-12-15T08:01:51.325984+00:00'
 sources:
-- id: evt-wg-identity-and-trust-issue-25
-  resource: https://github.com/aaif/wg-identity-and-trust/issues/25
-  author: kevinhammond
-  last_modified: '2026-11-15T10:54:44+00:00'
+- id: evt-wg-identity-and-trust-pr-31
+  resource: https://github.com/aaif/wg-identity-and-trust/pull/31
+  author: wlad232
+  last_modified: '2026-11-30T04:50:02+00:00'
+- id: evt-wg-identity-and-trust-issue-32
+  resource: https://github.com/aaif/wg-identity-and-trust/issues/32
+  author: wlad232
+  last_modified: '2026-11-30T04:50:05+00:00'
 ---
 
 # Overview
-The Delegated Authority Conformance Cases define an evaluation framework and testable verification suite for agent delegation chains, authority attenuation, and runtime revocation within the [Identity and Trust Working Group](../working-groups/identity-and-trust.md)[^evt-wg-identity-and-trust-issue-25]. The suite evaluates how authority, accountability, and limits propagate across multi-agent execution graphs, providing candidate test cases for the Identity Reference Architecture[^evt-wg-identity-and-trust-issue-25].
+
+The Delegated Authority Conformance Cases suite is an empirical verification harness maintained within `../working-groups/identity-and-trust.md`. It provides standard test vectors, replay traces, and machine-readable case records that evaluate whether agent runtime implementations correctly enforce delegated boundaries, validate cryptographic mandates, and respect refusal policies across delegation chains.
+
+The test suite serves as the reference benchmark for implementations adhering to foundational identity specifications including `../standards/agent-identity-primitives.md`.
 
 # Architecture / Specification
-The suite aligns with the draft ISO/IEC/IEEE 42010 operational viewpoint for agent identity, translating operational delegation rules into checked properties and behavioral test cases[^evt-wg-identity-and-trust-issue-25]:
 
-- **Delegation Invariants**: Verifies core delegation mechanics, including authority attenuation, shared invocation limits, multi-parent delegation structures, cross-organizational boundary crossing, and mandate finalisation[^evt-wg-identity-and-trust-issue-25].
-- **Candidate Scenarios (S1–S12)**: Structured behavioral sequences modeling agent interactions, authority propagation, and failure states, proposed as candidate conformance cases for the Reference Architecture appendix[^evt-wg-identity-and-trust-issue-25].
-- **Authority-at-Dispatch Alignment**: Maps operational scenarios against dispatch failure modes, specifically covering valid authority assertion, lost responses (S12), and authority unreachability across distributed agents[^evt-wg-identity-and-trust-issue-25].
-- **Operational Rules (R1–R13)**: Formal constraints governing role assignments (such as proposed approver and auditor roles), renewed versus reused root authority, and delegation tree invalidation[^evt-wg-identity-and-trust-issue-25].
+The suite standardizes machine-verifiable records for delegation scenarios through a formal schema format (`case-record.schema.json`) equipped with dependency-free verification [^evt-wg-identity-and-trust-pr-31] [^evt-wg-identity-and-trust-issue-32]:
+- **Record Fields**: Standardized fields encode the initiating event, status version and timestamp age, declared authority bound, refusal justification, active policy evaluation state, and residual parameters [^evt-wg-identity-and-trust-pr-31].
+- **Cryptographic Evidence Digest**: Records link execution outcomes directly to tamper-evident SHA-256 evidence digests, ensuring independent verifiability without relying on harness self-reporting [^evt-wg-identity-and-trust-pr-31] [^evt-wg-identity-and-trust-issue-32].
+- **Baseline Replay Bundles**: Conformance mappings trace implementation results (such as the Radiolaria reference release) across standard appendix test cases, documenting supporting source paths and identifying edge-case delegation gaps [^evt-wg-identity-and-trust-pr-31] [^evt-wg-identity-and-trust-issue-32].
 
 # Lifecycle History
-- Proposed candidate operational viewpoint scenarios (S1–S12) and rules (R1–R13) under ISO/IEC/IEEE 42010 to serve as executable conformance test cases in wg-identity-and-trust Issue #25[^evt-wg-identity-and-trust-issue-25].
 
-[^evt-wg-identity-and-trust-issue-25]: https://github.com/aaif/wg-identity-and-trust/issues/25
+Following initial Round 1 appendix development, Round 2 introduced structured machine-readable validation schemas and dedicated maintainer roles for incoming vendor records and SHA-256 digest indexes [^evt-wg-identity-and-trust-pr-31] [^evt-wg-identity-and-trust-issue-32].
+
+[^evt-wg-identity-and-trust-issue-32]: https://github.com/aaif/wg-identity-and-trust/issues/32
+[^evt-wg-identity-and-trust-pr-31]: https://github.com/aaif/wg-identity-and-trust/pull/31

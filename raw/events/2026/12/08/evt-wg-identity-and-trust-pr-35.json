@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-identity-and-trust-pr-35",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-identity-and-trust",
+  "reference_id": "PR#35",
+  "title": "Add a per-agent certificate and tool-call receipts run to the presentation queue",
+  "timestamp": "2026-12-08T03:17:28Z",
+  "author": "0xShortx",
+  "url": "https://github.com/aaif/wg-identity-and-trust/pull/35",
+  "summary": "Adds one entry to the presentation queue in AGENDA.md, in the same form as #16. It proposes a 20-minute run of per-agent certificates that carry a signed mandate (operator, responsible person, allowed actions, amount limits), with signed, hash-chained receipts for each tool call,...",
+  "pointers": [],
+  "inline_text": "Adds one entry to the presentation queue in AGENDA.md, in the same form as #16. It proposes a 20-minute run of per-agent certificates that carry a signed mandate (operator, responsible person, allowed actions, amount limits), with signed, hash-chained receipts for each tool call, and asks whether hash-only receipts are enough for the dispute evidence in #33. Code and specs: github.com/Vantar-AI/stet (MIT). Proposed for the first free slot in January 2027. No other file is changed.",
+  "labels": []
+}

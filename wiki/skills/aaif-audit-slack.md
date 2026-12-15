@@ -1,44 +1,42 @@
 ---
 type: skill
-title: AAIF Audit Slack
-description: Read-only community operations skill auditing Slack chapter channels,
-  organizer rosters, topic rooms, and member engagement.
-resource: https://github.com/aaif/community-events/blob/a411604181e6a15dc2278221bc7501c8bb3c49fc/skills/aaif-audit-slack/SKILL.md
+title: AAIF Slack Audit Skill
+description: Operational agent skill auditing community Slack workspace coverage,
+  channel rosters, and member sales solicitation or account rental spam.
+resource: https://github.com/aaif/community-events/pull/61
 tags:
-- community
 - slack
+- community-operations
 - audit
-- operations
-- skills
+- moderation
+- spam-detection
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:34:03.901136+00:00'
+  at: '2026-12-15T07:46:04.287667+00:00'
 sources:
-- id: evt-community-events-file-91886a9e0653-92673e4e
-  resource: https://github.com/aaif/community-events/blob/a411604181e6a15dc2278221bc7501c8bb3c49fc/skills/aaif-audit-slack/SKILL.md
-  author: Rahul Parundekar
-  last_modified: '2026-11-01T11:56:54-08:00'
+- id: evt-community-events-pr-61
+  resource: https://github.com/aaif/community-events/pull/61
+  author: rparundekar
+  last_modified: '2026-10-15T19:42:34+00:00'
 ---
 
 # Overview
-`aaif-audit-slack` is an operational agent skill that audits the community Slack workspace and generates a unified HTML report detailing chapter channel coverage, organizer rosters, topic room activity, and membership composition [^evt-community-events-file-91886a9e0653-92673e4e]. It serves as phase 8 of the estate synchronization pipeline (`aaif-sync`), providing an independent read-only check on state populated by preceding sync stages [^evt-community-events-file-91886a9e0653-92673e4e].
+
+The AAIF Slack Audit Skill provides operational, read-only inspection scripts that assess channel coverage, organizer channel rosters, and community spam signals across public Slack conversations [^evt-community-events-pr-61]. Its primary objective is to equip community moderators with automated operational visibility without modifying channel state or exposing private communications [^evt-community-events-pr-61].
+
+Within the broader community toolchain, this skill operates as a specialized audit diagnostic alongside [Community Event Operations](community-event-operations.md) and [Data Cleaning](aaif-clean-data.md) routines.
 
 # Architecture / Specification
-The skill executes through three primary reporting engines, a shared measurement layer, and an on-demand detection utility, strictly enforcing read-only operation [^evt-community-events-file-91886a9e0653-92673e4e]:
 
-- **Organizers Report (`audit_organizers.py`):** Verifies that every local chapter has public and organizer channels populated with accepted community organizers [^evt-community-events-file-91886a9e0653-92673e4e].
-- **Topics Report (`audit_topics.py`):** Identifies inactive, redundant, or orphaned subject-matter channels and evaluates newcomer discoverability [^evt-community-events-file-91886a9e0653-92673e4e].
-- **Members Report (`audit_members.py`):** Analyzes the workspace from the perspective of standard community members [^evt-community-events-file-91886a9e0653-92673e4e].
-- **Activity Measurement Layer (`audit_activity.py`):** Supplies channel metrics including last human message timestamp, overall message volume, and distinct poster counts [^evt-community-events-file-91886a9e0653-92673e4e].
-- **Spam Engine (`audit_spam.py`):** Conducts on-demand heuristic scans across public channels, message threads, and authorized searches for spam patterns, unauthorized partnership solicitations, or token abuse [^evt-community-events-file-91886a9e0653-92673e4e]. Deactivation remains an explicit human administrative action [^evt-community-events-file-91886a9e0653-92673e4e].
-- **Summary Deliverable (`summarize_audits.py`):** Synthesizes engine outputs into a consolidated HTML index highlighting priority action items for community operations [^evt-community-events-file-91886a9e0653-92673e4e].
+The skill includes dedicated scripts such as `audit_spam.py` that perform heuristic analysis against workspace conversations [^evt-community-events-pr-61]:
+- **Pattern Detection**: Identifies pitch signals including unsolicited service and partnership proposals, repetitive "DM me" bait, LinkedIn account rental offers, and multi-channel cross-posting (posting identical messages across three or more channels) [^evt-community-events-pr-61].
+- **Scope Boundaries**: Inspects public channels, associated thread replies, and token-owner direct messages accessed via `search.messages` [^evt-community-events-pr-61]. Shared vendor rooms (`ext-*`) and organizer coordination channels (`*-organizers`) are strictly excluded from moderation scoring [^evt-community-events-pr-61].
+- **Output Sandboxing**: Results print exclusively to standard output with message snippets enclosed in explicit boundary delimiters (`<<msg>>`) to prevent prompt injection or terminal manipulation [^evt-community-events-pr-61]. Message text is never written to disk [^evt-community-events-pr-61].
+- **API Paging Reliability**: To prevent Slack API message-dropping anomalies observed when querying with `oldest=`, scanning routines page conversations from recent history backwards to the window threshold without relying on the API parameter [^evt-community-events-pr-61].
 
-Tooling rules mandate interaction exclusively via Python and the `gws` Google Workspace CLI, using native Google APIs for document rendering and prohibiting LibreOffice or headless office suites to avoid typography and formatting corruption [^evt-community-events-file-91886a9e0653-92673e4e].
+# Lifecycle History
 
-# References
-- [AAIF Sync](../skills/aaif-sync.md)
-- [AAIF Clean Data](../skills/aaif-clean-data.md)
-- [Community Event Operations](../skills/community-event-operations.md)
+Originally introduced to track channel roster activity, the skill expanded in October 2026 under PR #61 to incorporate sales pitch and account rental detection, adding `conversations.replies` and `search.messages` to the authorized Slack API method allowlist [^evt-community-events-pr-61].
 
-[^evt-community-events-file-91886a9e0653-92673e4e]: https://github.com/aaif/community-events/blob/a411604181e6a15dc2278221bc7501c8bb3c49fc/skills/aaif-audit-slack/SKILL.md
+[^evt-community-events-pr-61]: https://github.com/aaif/community-events/pull/61

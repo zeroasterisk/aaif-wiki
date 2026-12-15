@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-workflows-and-process-integration-pr-68",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-workflows-and-process-integration",
+  "reference_id": "PR#68",
+  "title": "Enhance single-agent architecture documentation",
+  "timestamp": "2026-12-09T10:26:59Z",
+  "author": "CasperGN",
+  "url": "https://github.com/aaif/wg-workflows-and-process-integration/pull/68",
+  "summary": "Added a checklist and flowchart to clarify the architecture's requirements for human approval.\n\nReworking the 1 through 4 steps into a flow chart to increase readability. Ensure activities are stated as a pre-req rather than gate 4.",
+  "pointers": [],
+  "inline_text": "Added a checklist and flowchart to clarify the architecture's requirements for human approval.\n\nReworking the 1 through 4 steps into a flow chart to increase readability. Ensure activities are stated as a pre-req rather than gate 4.",
+  "labels": []
+}

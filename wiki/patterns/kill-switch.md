@@ -2,47 +2,40 @@
 type: pattern
 title: Kill Switch Pattern
 description: Architectural control plane pattern establishing out-of-band containment
-  loops and cryptographic revocation of agent identity and authority.
-resource: https://github.com/aaif/wg-identity-and-trust/pull/34
+  loops and immediate authorization revocation across enterprise and open-network
+  agent systems.
+resource: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/2026-10-27.md
 tags:
+- pattern
 - security
-- patterns
-- identity
+- control-plane
 - revocation
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:46:43.453972+00:00'
+  at: '2026-12-15T07:59:43.383695+00:00'
 sources:
-- id: evt-wg-identity-and-trust-pr-34
-  resource: https://github.com/aaif/wg-identity-and-trust/pull/34
-  author: tejaduggaraju
-  last_modified: '2026-12-03T08:20:23+00:00'
+- id: evt-wg-security-and-privacy-file-faf61688d774-40179adf
+  resource: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/2026-10-27.md
+  author: Alex Frazer
+  last_modified: '2026-11-16T11:50:26-05:00'
 ---
 
 # Overview
 
-The Kill Switch pattern establishes independent, out-of-band control channels capable of terminating agent execution, revoking delegated authorities, or invalidating agent identity without requiring the target agent's cooperation [^evt-wg-identity-and-trust-pr-34].
-
-Reference architecture experimentation demonstrates that kill-switch mechanisms must separate the revocation of authority delegations from the revocation of the agent identity itself [^evt-wg-identity-and-trust-pr-34]. Furthermore, operational enforcement depends heavily on observation vantages: while advisory dispatch builders may refuse revoked agent actions immediately, public resolution layers may experience propagation latencies before showing revoked status [^evt-wg-identity-and-trust-pr-34].
+The Kill Switch pattern provides an authoritative, out-of-band containment and revocation mechanism capable of immediately halting agent execution, invalidating runtime credentials, and preventing downstream side effects.[^evt-wg-security-and-privacy-file-faf61688d774-40179adf] It addresses situations where an autonomous agent exhibits anomalous behavior, policy violations, or compromised state, bypassing standard model-directed conversational controls.[^evt-wg-security-and-privacy-file-faf61688d774-40179adf]
 
 # Architecture / Specification
 
-The kill-switch architecture isolates control planes from normal agent operation:
+Implementing an effective agent kill switch requires decoupling execution containment from probabilistic agent loop orchestration:
 
-- **Out-of-Band Revocation**: Revocation is triggered directly by the accountable principal or designated safety monitor without relying on agent runtime cooperation [^evt-wg-identity-and-trust-pr-34].
-- **Decoupled Revocation Objects**: Revocation operates across multiple discrete levels, distinguishing between narrow task delegations and root identity lifecycles [^evt-wg-identity-and-trust-pr-34].
-- **Observation Point Dependencies**: Revocation time bounds vary across system tiers; immediate refusal at builder or gateway layers must be distinguished from propagation delays across distributed resolvers [^evt-wg-identity-and-trust-pr-34].
-- **Cryptographic Invalidation**: Cryptographic session tokens, hardware-bound keys, or on-chain authorization records are revoked to prevent downstream tool or transaction execution [^evt-wg-identity-and-trust-pr-34].
-
-# Lifecycle History
-
-Explored across the Security & Privacy and Identity & Trust Working Groups, the pattern was empirically evaluated via PR #34 on the Apex Fusion Vector mainnet, verifying unilateral principal revocation and highlighting resolver latency dynamics [^evt-wg-identity-and-trust-pr-34].
+- **Revocation Triggers**: Trigger mechanisms can originate from local agent self-revocation, operator interventions through out-of-band administrative interfaces, or automated anomaly detection systems.[^evt-wg-security-and-privacy-file-faf61688d774-40179adf]
+- **Credential Invalidation**: Revocation signals invalidate short-lived authorization tokens, access keys, or public verification credentials registered across external gateways or Model Context Protocol (MCP) endpoints.[^evt-wg-security-and-privacy-file-faf61688d774-40179adf]
+- **Propagation Substrates**: Within enterprise environments, revocation leverages centralized identity providers or Continuous Access Evaluation Profile (CAEP) and Shared Signals Framework event buses; on the open internet, decentralized ledgers or cryptographic roots provide resilient, partition-tolerant propagation without relying on single identity provider availability.[^evt-wg-security-and-privacy-file-faf61688d774-40179adf]
+- **Cascade Revocation**: A revocation issued against a parent identity or principal automatically cascades to revoke all delegated subagents, ephemeral sessions, and operational mandates.[^evt-wg-security-and-privacy-file-faf61688d774-40179adf]
 
 # References
 
-- [../standards/agent-identity-primitives.md](../standards/agent-identity-primitives.md)
-- [../working-groups/identity-and-trust.md](../working-groups/identity-and-trust.md)
-- [../working-groups/security-and-privacy.md](../working-groups/security-and-privacy.md)
+Related runtime controls and isolation boundaries are specified in [Approval Checkpoint](approval-checkpoint.md) and [Attested Isolated Runtime](attested-isolated-runtime.md).
 
-[^evt-wg-identity-and-trust-pr-34]: https://github.com/aaif/wg-identity-and-trust/pull/34
+[^evt-wg-security-and-privacy-file-faf61688d774-40179adf]: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/2026-10-27.md

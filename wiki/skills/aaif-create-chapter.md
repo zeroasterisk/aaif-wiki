@@ -1,70 +1,52 @@
 ---
 type: skill
-title: aaif-create-chapter
-description: Operational provisioning and renaming skill automating local AAIF chapter
-  asset cloning, OOXML rebranding, map dot positioning, and banner rendering.
-resource: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/skills/aaif-create-chapter/SKILL.md
+title: AAIF Create Chapter Skill
+description: Operational provisioning skill that spins up new AAIF city chapters by
+  cloning template Drive assets, executing token rebrands, and geolocating event deck
+  map coordinates.
+resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-create-chapter/SKILL.md
 tags:
 - community
 - operations
 - skills
 - provisioning
-- chapters
+- google-drive
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:35:50.893348+00:00'
+  at: '2026-12-15T07:43:06.472895+00:00'
 sources:
-- id: evt-community-events-file-d236c244f6dc-7c3a1e3a
-  resource: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/skills/aaif-create-chapter/SKILL.md
+- id: evt-community-events-file-d236c244f6dc-0c36b708
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-create-chapter/SKILL.md
   author: Rahul Parundekar
-  last_modified: '2026-11-03T13:48:31-08:00'
-- id: evt-community-events-file-ec8a86dec4ad-ba23000c
-  resource: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/skills/aaif-create-chapter/references/rename-chapter.md
-  author: Rahul Parundekar
-  last_modified: '2026-11-03T13:48:31-08:00'
-- id: evt-community-events-pr-65
-  resource: https://github.com/aaif/community-events/pull/65
-  author: rparundekar
-  last_modified: '2026-11-03T21:50:00+00:00'
+  last_modified: '2026-10-11T08:48:58-07:00'
 ---
 
 # Overview
-The `aaif-create-chapter` operational skill provisions and renames local Agentic AI Foundation (AAIF) city chapters within Google Drive by cloning the `TemplateCity` directory or executing multi-surface in-place rebrands[^evt-community-events-file-d236c244f6dc-7c3a1e3a][^evt-community-events-file-ec8a86dec4ad-ba23000c]. It governs token replacement across Office and native Google documents, repositions geographic indicator pins, and generates validated web banners while enforcing strict non-destructive tooling constraints[^evt-community-events-pr-65].
+The `aaif-create-chapter` skill provisions new regional Agentic AI Foundation city chapters by cloning the canonical `TemplateCity` directory within the Foundation's Google Drive and rebranding standard chapter assets [^evt-community-events-file-d236c244f6dc-0c36b708]. It orchestrates template document cloning, tokenized text replacements across Office documents, and geospatial repositioning of network map markers.
 
-Prerequisites such as authentication and environment readiness are verified in advance using [aaif-check-setup](aaif-check-setup.md)[^evt-community-events-file-d236c244f6dc-7c3a1e3a].
+Prerequisite validation is performed via [aaif-check-setup](../skills/aaif-check-setup.md) to ensure authenticated Google Workspace (`gws`) CLI access prior to executing modifications [^evt-community-events-file-d236c244f6dc-0c36b708].
 
 # Architecture / Specification
 
-## Tooling Constraints
-All reads, edits, and writes against Google Drive resources strictly execute via the `gws` CLI driven by Python[^evt-community-events-file-d236c244f6dc-7c3a1e3a]:
-- **Native Formats:** Google Docs, Sheets, and Slides are modified directly through their respective APIs.
-- **Stored Office Files:** Stored `.docx`, `.pptx`, and `.xlsx` artifacts are updated via byte-level Open Packaging Conventions (OOXML) zip-part manipulation to preserve embedded fonts and unedited components.
-- **Renderer Restrictions:** Desktop office suites and headless conversion tools such as LibreOffice (`soffice`) and `unoconv` are explicitly prohibited due to local font substitutions and incomplete OOXML preservation. Preview rendering must occur via Google Drive API exports or native slide image renderers (`aaif_events.slides_export.render_slide_png`).
+## Tooling and Rendering Constraints
+The provisioning engine strictly mandates the `gws` CLI driven by Python for all Google Drive interactions [^evt-community-events-file-d236c244f6dc-0c36b708]:
+- **Native Drive Assets**: Files matching `application/vnd.google-apps.*` must be altered directly via Google Docs, Sheets, or Slides APIs [^evt-community-events-file-d236c244f6dc-0c36b708].
+- **OOXML Assets**: Stored Office formats (`.docx`, `.pptx`, `.xlsx`) are updated via direct byte-level OOXML zip manipulation to preserve embedded fonts and untouched parts [^evt-community-events-file-d236c244f6dc-0c36b708].
+- **Strict Prohibition on Headless Office Tools**: Third-party conversion suites such as LibreOffice (`soffice`) and `unoconv` are strictly forbidden for editing, conversion, or preview rendering because they substitute local system fonts for brand typography and drop unhandled OOXML elements [^evt-community-events-file-d236c244f6dc-0c36b708]. Previews must be generated via API slide renders or Drive PDF export workflows [^evt-community-events-file-d236c244f6dc-0c36b708].
 
-## Token Replacement and Geocoding
-During chapter creation, standard template assets (`Event Tracker.docx`, `Attendee CRM.xlsx`, and design assets under `Event Template/` and `Banners (...)`) undergo targeted token replacement[^evt-community-events-file-d236c244f6dc-7c3a1e3a]:
-- `San Francisco` / `SAN FRANCISCO` maps to the new city name matching casing.
-- `SF` abbreviations (`AAIF · SF`, `SF CHAPTER`, etc.) map to the full city name in uppercase or title case depending on context.
-- Luma slugs (`aaif-sanfrancisco`) map to `aaif-<slug>` across text and hyperlink targets.
-- Slide 5 ("THE NETWORK") of `Event Template/Slides.pptx` updates its green indicator dot and `<CITY> · TONIGHT` label to the target city's coordinates using `--lat`/`--lon` arguments or Nominatim geocoding.
-- Event-specific placeholders (dates, speaker names, venue details) are preserved untouched for subsequent population by event-specific operational skills.
+## Asset Rebranding and Map Coordinate Repositioning
+The provisioning process performs targeted replacements without altering localized event placeholders (e.g., dates, speakers, venue details) [^evt-community-events-file-d236c244f6dc-0c36b708]:
+1. **City Identifiers**: Maps `San Francisco` to the new city name, matching casing rules across prose and all-caps headings [^evt-community-events-file-d236c244f6dc-0c36b708].
+2. **Abbreviation Normalization**: Replaces `SF` abbreviations with the full target city name in title case or uppercase contexts [^evt-community-events-file-d236c244f6dc-0c36b708].
+3. **Platform Slugs**: Transforms `aaif-sanfrancisco` Luma slugs and outbound hyperlinks into normalized target slugs (`aaif-<slug>`) [^evt-community-events-file-d236c244f6dc-0c36b708].
+4. **Slide Deck Map Repositioning**: Repositions the green indicator dot and `<CITY> · TONIGHT` marker on slide 5 ("THE NETWORK") of `Event Template/Slides.pptx` [^evt-community-events-file-d236c244f6dc-0c36b708]. Target coordinates are extracted from explicit `--lat`/`--lon` arguments or via Nominatim geocoding; if resolution fails, the marker defaults to San Francisco with an explicit warning [^evt-community-events-file-d236c244f6dc-0c36b708].
 
-## Four-Surface Chapter Renaming
-Renaming an existing chapter requires synchronizing four distinct surfaces via `rename_chapter.py` to prevent broken directory matching and corrupt zip relationships[^evt-community-events-file-ec8a86dec4ad-ba23000c]:
-1. **Chapter Folder:** Updating the root directory name.
-2. **File and Subfolder Names:** Renaming all child items containing old city tokens.
-3. **OOXML Text:** Rewriting text runs inside document payloads.
-4. **Document Metadata:** Updating properties within `docProps`.
+## Execution Flags
+The skill accepts arguments including `--slug <lumaslug>`, `--lat <deg>`, `--lon <deg>`, `--write` (to execute mutations), `--resume` (to recover interrupted cloning jobs), and `--repair-existing` [^evt-community-events-file-d236c244f6dc-0c36b708].
 
-To safeguard against broken external redirects, Luma slugs are never modified during a rename unless explicitly declared with `--slug-from` and `--slug-to`. Relationship files (`.rels`) only receive slug substitutions to avoid dangling internal target references. Pre-upload snapshots are preserved in `backups/rename-<UTC>/`[^evt-community-events-file-ec8a86dec4ad-ba23000c].
+# References
+- [Community Event Operations](../skills/community-event-operations.md)
+- [AAIF Check Setup Skill](../skills/aaif-check-setup.md)
 
-## Web Banner Rendering
-Chapter branding includes an automated web banner generation workflow driven by `render_web_banner.py`[^evt-community-events-pr-65]:
-- The 2000x2000 `Web Banner.png` is generated directly from slide 4 of the chapter's `Square Logo.pptx` deck via `slides_export.render_slide_png`.
-- Pre-render guards verify that the deck slide contains the exact phrase `AAIF Community Events` alongside the chapter name.
-- Upon upload, the banner file is stamped with the source presentation's `md5Checksum` and chapter name inside `appProperties`, enabling idempotent sweeps to skip current assets and re-render only upon deck edits or renames.
-
-[^evt-community-events-file-d236c244f6dc-7c3a1e3a]: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/skills/aaif-create-chapter/SKILL.md
-[^evt-community-events-file-ec8a86dec4ad-ba23000c]: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/skills/aaif-create-chapter/references/rename-chapter.md
-[^evt-community-events-pr-65]: https://github.com/aaif/community-events/pull/65
+[^evt-community-events-file-d236c244f6dc-0c36b708]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-create-chapter/SKILL.md

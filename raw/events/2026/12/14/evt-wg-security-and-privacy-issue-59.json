@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-issue-59",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "ISSUE#59",
+  "title": "Section 2: add local-first credential proxy notes and decision-table row for workstation agents",
+  "timestamp": "2026-12-14T07:07:34Z",
+  "author": "duolaAmengweb3",
+  "url": "https://github.com/aaif/wg-security-and-privacy/issues/59",
+  "summary": "Section 2 of the draft guide (https://github.com/aaif/wg-security-and-privacy/blob/main/deliverables/DRAFT-agentic-ai-security-best-practices-guide.md#2-secrets-management) covers cloud workload identity and dynamic vault secrets well, and frames Pattern 3 (network-layer injectio...",
+  "pointers": [],
+  "inline_text": "Section 2 of the draft guide (https://github.com/aaif/wg-security-and-privacy/blob/main/deliverables/DRAFT-agentic-ai-security-best-practices-guide.md#2-secrets-management) covers cloud workload identity and dynamic vault secrets well, and frames Pattern 3 (network-layer injection) mainly as a temporary containment step for legacy systems.\n\nFor local-first / developer-workstation agents (like local coding CLIs or desktop MCP hosts), cluster OIDC usually isn't available and most third-party SaaS APIs still only issue static keys or long-lived OAuth tokens. In those environments, a local capability-scoped credential proxy ends up being the main practical way to keep raw secrets out of the agent process and prompt context, rather than just a legacy bridge.\n\nAlso, Pattern 3 is currently missing from the \"Decision framework: blast radius by pattern\" table at the bottom of Section 2.\n\nSuggested addition (under Pattern 3 and the decision table):\n\n> For local-first or workstation agents without cluster workload identity, an origin-allowlisted local credential proxy can serve as a primary control rather than only a legacy workaround. The agent invokes a named connector or sends requests through the proxy, which injects credentials out-of-band only for approved origins and actions and logs each call. Because the agent process never reads the plaintext secret, prompt injection cannot exfiltrate raw tokens, though the proxy still needs strict origin allowlists, method/path scoping, and kill-switch revocation so a compromised agent cannot abuse the proxy as a confused deputy.\n\nAnd a matching row in the blast-radius table:\n- **Pattern**: Origin-scoped credential proxy (network/connector layer)\n- **Maximum Exposure Window**: No raw secret exposure; live proxy abuse bounded until route/connector is revoked\n- **Blast Radius Scope**: Restricted to proxy-allowlisted origins, actions, and rate/budget limits (no lateral movement with raw key)\n\nHappy to open a small PR for Section 2 if this fits the scope of the guide.\n\nDisclosure: I build DuolaWork (https://github.com/duolaAmengweb3/duolawork), a local-first multi-agent workspace that uses this proxy pattern for local tools. The suggestion above is tool-neutral and doesn't depend on it.",
+  "labels": []
+}
