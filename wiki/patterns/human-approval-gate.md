@@ -1,47 +1,49 @@
 ---
 type: pattern
-title: Human Approval Gate Pattern
-description: Workflow governance pattern requiring authorized sign-off on staged agent
-  actions with accountable pseudonymous approver resolution.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/66
+title: Human Approval Gate
+description: Workflow governance pattern requiring an authorized human decision on
+  an exact immutable proposal before downstream tool execution, constrained by fatigue
+  thresholds.
+resource: https://github.com/aaif/wg-security-and-privacy/issues/35
 tags:
+- pattern
 - governance
-- patterns
-- workflows
-- approvals
+- human-in-the-loop
+- authorization
+- verification
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:46:43.453972+00:00'
+  at: '2026-12-15T07:34:00.946546+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-pr-66
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/66
-  author: smcd
-  last_modified: '2026-12-03T05:28:06+00:00'
+- id: evt-wg-security-and-privacy-issue-35
+  resource: https://github.com/aaif/wg-security-and-privacy/issues/35
+  author: barka-bee
+  last_modified: '2026-10-05T07:57:34+00:00'
 ---
 
 # Overview
-
-The Human Approval Gate pattern pauses automated execution at sensitive transition boundaries, requiring explicit review and sign-off by an authorized human approver before agent actions can execute [^evt-wg-workflows-and-process-integration-pr-66].
-
-To reconcile governance verification with privacy and cross-organizational data protection, an approver's "unique identification" is defined relative to the organization accountable for the decision [^evt-wg-workflows-and-process-integration-pr-66]. Execution records may store a pseudonymous approver identifier resolvable exclusively by the accountable organization, ensuring cross-boundary auditability without unnecessarily disclosing personal identities to external readers [^evt-wg-workflows-and-process-integration-pr-66].
+The Human Approval Gate pattern establishes an explicit workflow governance boundary requiring an authorized human decision on an exact, immutable proposal before downstream operations proceed. While intended to prevent unauthorized or destructive agent actions, empirical evaluations show that flat approval interfaces suffer from rapid reviewer fatigue, high rubber-stamping rates, and sharp drops in anomaly detection [^evt-wg-security-and-privacy-issue-35].
 
 # Architecture / Specification
 
-The approval gate pattern enforces operational invariants across review lifecycles:
+## Governance Flow
+1. **Proposal Staging**: The agent prepares a candidate execution plan, including target parameters, intended effects, and cryptographic digests of the payload.
+2. **Out-of-Band Presentation**: The proposal is routed to a designated human reviewer through an interface decoupled from the primary agent loop.
+3. **Decision Binding**: The downstream execution harness executes the action only if accompanied by an explicit, cryptographically verifiable sign-off matching the proposal digest.
 
-- **Staged Action Manifest**: Agent intent is staged in an immutable, inspectable format exposing proposed side effects and parameters.
-- **Accountable Approver Resolution**: Sign-offs require an approver uniquely identified within the accountable entity's authority domain [^evt-wg-workflows-and-process-integration-pr-66]. Pseudonymous credentials may be attached to public or downstream records to protect approver identity while preserving internal auditability [^evt-wg-workflows-and-process-integration-pr-66].
-- **Cryptographic Binding**: Approvals cryptographically bind the authorizing party's sign-off to the exact hash of the staged payload.
+## Reviewer Fatigue and Failure Dynamics
+Relying exclusively on manual human reviews introduces critical behavioral failure modes [^evt-wg-security-and-privacy-issue-35]:
+- **Rubber-Stamping Behavior**: Field studies demonstrate that flat confirmation dialogs train reviewers to approve reflexively, with permission prompts reaching an overall approval rate of 97% [^evt-wg-security-and-privacy-issue-35].
+- **Fatigue Decay**: In empirical testing, human reviewers detected dangerous commands in agent sessions only 13.6% of the time, degrading to approximately 5% after 50 prior prompts [^evt-wg-security-and-privacy-issue-35].
+- **Automated Pre-Gating**: To maintain safety, gates must be paired with automated policy checks (such as static analysis or deterministic acceptance criteria) and review-velocity rate limiters before prompting human operators [^evt-wg-security-and-privacy-issue-35].
 
 # Lifecycle History
-
-Curated within the Workflows and Process Integration Working Group, PR #66 refined the unique approver identification invariant to clarify that pseudonymity is permitted across inter-organizational boundaries provided the accountable organization maintains deterministic resolution [^evt-wg-workflows-and-process-integration-pr-66].
+Established as a foundational governance pattern. Refinements in issue #35 integrated empirical telemetry on reviewer fatigue decay to require automated pre-checks and velocity tracking alongside manual prompts.
 
 # References
+- [Agentic AI Security Best Practices](../guidelines/agentic-ai-security-best-practices.md)
+- [Approval Checkpoint](../patterns/approval-checkpoint.md)
+- [Proposal Execution Split](../patterns/proposal-execution-split.md)
 
-- [../patterns/proposal-execution-split.md](../patterns/proposal-execution-split.md)
-- [../patterns/approval-checkpoint.md](../patterns/approval-checkpoint.md)
-- [../working-groups/workflows-and-process-integration.md](../working-groups/workflows-and-process-integration.md)
-
-[^evt-wg-workflows-and-process-integration-pr-66]: https://github.com/aaif/wg-workflows-and-process-integration/pull/66
+[^evt-wg-security-and-privacy-issue-35]: https://github.com/aaif/wg-security-and-privacy/issues/35

@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-workflows-and-process-integration-issue-72",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-workflows-and-process-integration",
+  "reference_id": "ISSUE#72",
+  "title": "[Use Cases] Make the Evidentiary standard more apparent",
+  "timestamp": "2026-12-10T16:48:44Z",
+  "author": "jodeev",
+  "url": "https://github.com/aaif/wg-workflows-and-process-integration/issues/72",
+  "summary": "The Evidentiary standard is available on the main workstream README but does not show up on the \"Contributing\" section of the use cases README\n\nIt should show up here so that the user sees it when they look to contribute a new use case: https://github.com/aaif/wg-workflows-and-pr...",
+  "pointers": [],
+  "inline_text": "The Evidentiary standard is available on the main workstream README but does not show up on the \"Contributing\" section of the use cases README\n\nIt should show up here so that the user sees it when they look to contribute a new use case: https://github.com/aaif/wg-workflows-and-process-integration/blob/main/workstreams/critical-use-cases/use-case-inventory.md#guidelines",
+  "labels": []
+}

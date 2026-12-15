@@ -1,50 +1,58 @@
 ---
 type: skill
-title: AAIF Sync Skill
-description: Procedural community operations skill synchronizing local AAIF chapter
-  rosters, community registries, CRM directories, and Slack channels with strict drift
-  and conflict verification.
-resource: https://github.com/aaif/community-events/pull/68
+title: AAIF Sync
+description: Operational automation skill orchestrating the AAIF community sync pipeline,
+  chapter roster validation, and multi-page reporting.
+resource: https://github.com/aaif/community-events/pull/62
 tags:
-- community-operations
+- community
+- operations
+- pipeline
 - automation
-- slack
-- sync
-- crm
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:37:40.536607+00:00'
+  at: '2026-12-15T07:53:13.937583+00:00'
 sources:
-- id: evt-community-events-pr-68
-  resource: https://github.com/aaif/community-events/pull/68
+- id: evt-community-events-pr-62
+  resource: https://github.com/aaif/community-events/pull/62
   author: rparundekar
-  last_modified: '2026-11-04T18:17:19+00:00'
+  last_modified: '2026-11-02T07:31:04+00:00'
+- id: evt-community-events-pr-63
+  resource: https://github.com/aaif/community-events/pull/63
+  author: rparundekar
+  last_modified: '2026-11-02T07:03:54+00:00'
 ---
 
 # Overview
-The `aaif-sync` skill is a procedural operations toolchain used by the [Community Event Operations](community-event-operations.md) suite to synchronize community rosters, intake pipelines, CRM databases, and Slack chapter communication rooms [^evt-community-events-pr-68]. The skill verifies cross-system consistency, identifies uninvited chapter organizers, and applies safe updates to community records [^evt-community-events-pr-68].
+
+The AAIF Sync skill orchestrates the multi-step community operations pipeline, reconciling chapter rosters, member records, and event tracker data across Foundation repositories and Google Workspace assets.[^evt-community-events-pr-62] It generates unified multi-page audit and reporting dashboards while enforcing strict organizer qualification criteria and credentialed write gates.[^evt-community-events-pr-62][^evt-community-events-pr-63]
 
 # Architecture / Specification
 
-## Sync Reporting and Drift States
-Execution status reporting in `sync.py` distinguishes between converged configurations and pending operations through explicit status flags [^evt-community-events-pr-68]:
-- `DRIFT`: Assigned when non-error executions detect actionable changes requiring `--write` or `re-run --write` flags [^evt-community-events-pr-68].
-- `needs review`: Assigned to open anomalies and unresolvable findings that do not alter the process exit code [^evt-community-events-pr-68].
-- `WROTE`: Retained for completed updates [^evt-community-events-pr-68].
-- `PARTIAL`: Flags incomplete runs where only a subset of targets were modified [^evt-community-events-pr-68].
+## Pipeline Execution and Multi-Page Reporting
 
-## Conflict Isolation and Slack Provisioning
-In `invite_organizers.py`, invitation workflows enforce strict conflict resolution safeguards prior to dispatching room additions [^evt-community-events-pr-68]:
-- **Account Disambiguation:** Organizers associated with multiple active Slack accounts or conflicting intake rows are placed in a held state and omitted from invitations [^evt-community-events-pr-68].
-- **Account Lifetime Resolution:** Stale column identifiers are invalidated, while deactivated profile lookups yield precedence to confirmed live identifiers [^evt-community-events-pr-68].
-- **Non-Destructive Identity Resolution:** Identity matching scripts execute with `--suggest` enabled, preventing unvalidated automated writes to directory databases [^evt-community-events-pr-68].
+The pipeline coordination script (`sync.py`) compiles an ordered page registry (`run_pages`) spanning six canonical reports: the master run summary (`report.html`), chapter coverage, community activity, topic distribution, member statistics, and the Slack workspace audit.[^evt-community-events-pr-63] Navigation state is propagated to report generation engines via the `AAIF_REPORT_NAV` environment variable and serialized into `run.json`.[^evt-community-events-pr-63]
+
+Report rendering adheres to Foundation styling standards via `report_style.page()`, which injects a sticky navigation bar highlighting sibling HTML reports while dropping external or malformed references.[^evt-community-events-pr-63] When rebuilding historical reports, `render_report.py` reads persisted records from `run.json` and filters navigation links to successfully emitted artifacts, suppressing broken links for aborted execution stages.[^evt-community-events-pr-63]
+
+## Chapter Directory and Intake Reconciliation
+
+Chapter listing updates executed by `sync_crm.py` and `sync_chapters.py` enforce strict organizer qualification rules:
+
+- **Accepted Organizer Constraint**: Recommendations to provision chapter folders via [aaif-create-chapter](../skills/aaif-create-chapter.md) are restricted to municipalities with verified accepted organizers, ignoring intake entries for speakers, hosts, or general operations staff.[^evt-community-events-pr-62]
+- **Gated Organizer Removals**: Name removals from chapter records cannot be executed by default automation runs. Proposed organizer deletions require human verification followed by explicit invocation of `sync_chapters.py --write --apply-removals` to prevent unauthorized deletions triggered by unverified public intake submissions.[^evt-community-events-pr-62]
+- **Concurrency Safeguards**: Roster cells slated for updates are re-read immediately prior to write execution; any detected manual modification triggers an immediate abort to preserve manual edits.[^evt-community-events-pr-62]
 
 # Lifecycle History
-- **PR #68**: Corrected false in-sync status reporting by introducing `DRIFT` and `needs review` states, added conflict holding for multi-account Slack users, and enforced non-destructive identity suggestions [^evt-community-events-pr-68].
+
+The sync toolchain was updated in November 2026 to introduce cross-report top navigation bars and mandate human-in-the-loop validation for organizer roster removals.[^evt-community-events-pr-62][^evt-community-events-pr-63]
 
 # References
-- [Community Event Operations](community-event-operations.md)
-- [Audit Slack Skill](aaif-audit-slack.md)
 
-[^evt-community-events-pr-68]: https://github.com/aaif/community-events/pull/68
+- [Community Event Operations](../skills/community-event-operations.md)
+- [AAIF Create Chapter](../skills/aaif-create-chapter.md)
+- [AAIF Clean Data](../skills/aaif-clean-data.md)
+
+[^evt-community-events-pr-62]: https://github.com/aaif/community-events/pull/62
+[^evt-community-events-pr-63]: https://github.com/aaif/community-events/pull/63

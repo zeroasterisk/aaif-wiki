@@ -1,39 +1,44 @@
 ---
 type: working-group
-title: Observability & Traceability Working Group
-description: AAIF technical working group establishing vendor-neutral agent telemetry
-  models, trace representations, and OpenTelemetry standards.
-resource: https://github.com/aaif/wg-observability-and-traceability/blob/91b9b2a6d19736816db2d4511ec9c43ec83894d8/reporting/2026-10-report.md
+title: Observability and Traceability Working Group
+description: Technical working group standardizing vendor-neutral telemetry models,
+  execution tracing, cross-boundary causal propagation, and operational state monitoring
+  across agentic runtimes.
+resource: https://github.com/aaif/wg-observability-and-traceability/blob/d91ef3db5aa8d8ca448393224af0ad1b906db949/meeting-minutes/2026-12-10.md
 tags:
-- governance
-- working-group
 - observability
+- traceability
 - telemetry
-- tracing
+- working-group
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:43:42.562082+00:00'
+  at: '2026-12-15T08:07:01.089064+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6
-  resource: https://github.com/aaif/wg-observability-and-traceability/blob/91b9b2a6d19736816db2d4511ec9c43ec83894d8/reporting/2026-10-report.md
-  author: Matt Lee
-  last_modified: '2026-12-01T09:15:04+00:00'
+- id: evt-wg-observability-and-traceability-file-e91b26dc054a-5945b5d1
+  resource: https://github.com/aaif/wg-observability-and-traceability/blob/d91ef3db5aa8d8ca448393224af0ad1b906db949/meeting-minutes/2026-12-10.md
+  author: Pavan Sudheendra
+  last_modified: '2026-12-10T11:41:43+00:00'
 ---
 
 # Overview
-The Observability & Traceability Working Group (WG Observability & Traceability) establishes vendor-neutral telemetry specifications, causal trace representations, and operational observability standards for AI agent systems across the Agentic AI Foundation (AAIF)[^evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6]. Co-chaired by Pavan Sudheendra (Cisco) and Matthew Lee (Datadog), the group develops standards aligning runtime execution spans, interaction boundaries, and multi-turn agent activities with OpenTelemetry and related telemetry ecosystems[^evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6].
+
+The Observability and Traceability Working Group standardizes vendor-neutral telemetry schemas, causal trace propagation protocols, and cross-boundary execution monitoring for AI agents and multi-agent systems [^evt-wg-observability-and-traceability-file-e91b26dc054a-5945b5d1]. The group coordinates across industry partners to ensure that autonomous runtime decisions, tool dispatches, and inter-agent dialogues remain observable, debuggable, and auditable across distributed infrastructure layers.
+
+Key interfaces intersect with [../working-groups/attestation-and-evidence.md](attestation-and-evidence), [../working-groups/security-and-privacy.md](security-and-privacy), and [../working-groups/taxonomy-and-landscape.md](taxonomy-and-landscape).
 
 # Architecture / Specification
-The working group's technical scope spans several core tracks:
 
-- **Agent Behavior Trace Model**: Standardizes hierarchical trace modeling for agent interactions, formalizing the concept of an operational "turn" and mapping internal reasoning, tool invocation, and handoffs into OpenTelemetry-compatible schemas[^evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6].
-- **Cross-Boundary Observability**: Evaluates telemetry continuity across protocol, network, and harness boundaries, including Model Context Protocol (MCP) servers, agent-to-agent (A2A) interfaces, and AI gateways[^evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6].
-- **Gap Analysis & Industry Benchmarking**: Systematically tests production coding agents (including Claude Code, Codex, GitHub Copilot CLI, Qwen Code, Factory Droid, Mistral Vibe, OpenHands, and Goose) and SDKs (including OpenAI Agents SDK, Google ADK, and Claude Agent SDK) against OpenTelemetry standards to identify functional tracing gaps[^evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6].
+### Cross-Working-Group Boundaries
+During coordination reviews in late 2026, the working group demarcated its core scope from the [Attestation and Evidence Working Group](../working-groups/attestation-and-evidence.md): Traceability standardizes what runtime agents and harnesses emit in specific telemetry and span formats, whereas Attestation governs how external parties, auditors, and verifiers validate and corroborate those records cryptographically [^evt-wg-observability-and-traceability-file-e91b26dc054a-5945b5d1].
+
+### Technical Workstreams
+- **Infrastructure Layer Telemetry**: Expanding agentic telemetry taxonomies to encompass 6-10 dedicated infrastructure-layer domains, including runtime security observatories for CVE remediation [^evt-wg-observability-and-traceability-file-e91b26dc054a-5945b5d1].
+- **State and Context Focus Group**: Developing unified deliverables defining agent state transitions, context graphs, and causal links between tool calls and subsequent decision states [^evt-wg-observability-and-traceability-file-e91b26dc054a-5945b5d1].
+- **Community and Workshop Initiatives**: Driving hands-on evaluation workshops and agent trajectory sessions in alignment with Foundation milestones such as Agentic AI Week [^evt-wg-observability-and-traceability-file-e91b26dc054a-5945b5d1].
 
 # Lifecycle History
-- **July 2026**: Published Working Methods & Process deliverable and established living documents for Prior Work Survey and Use Case Inventory[^evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6].
-- **September 2026**: Upstream taxonomy integration delivered seven core observability terms into the foundational taxonomy[^evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6].
-- **October 2026**: Delivered first cuts of the OpenTelemetry Gap Analysis (evaluating eight coding agents, three agent SDKs, and AI gateways) and the Agent Behavior Trace Model recommendation defining turn representation, submitted to the OpenTelemetry GenAI SIG[^evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6]. Guidance contributed upstream to the Agentic Resource Discovery specification[^evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6].
 
-[^evt-wg-observability-and-traceability-file-97645e09a3ef-723db6b6]: https://github.com/aaif/wg-observability-and-traceability/blob/91b9b2a6d19736816db2d4511ec9c43ec83894d8/reporting/2026-10-report.md
+- **2026-12-10**: Meeting established functional separation between runtime trace emission and independent attestation verification, initiated infrastructure taxonomy expansions, and aligned workstream tracking on GitHub [^evt-wg-observability-and-traceability-file-e91b26dc054a-5945b5d1].
+
+[^evt-wg-observability-and-traceability-file-e91b26dc054a-5945b5d1]: https://github.com/aaif/wg-observability-and-traceability/blob/d91ef3db5aa8d8ca448393224af0ad1b906db949/meeting-minutes/2026-12-10.md

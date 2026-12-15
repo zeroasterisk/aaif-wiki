@@ -1,45 +1,55 @@
 ---
 type: resource
 title: Agentic Commerce Capability Map
-description: Protocol-neutral reference framework defining commerce lifecycle capabilities,
-  cross-boundary evidence records, and principal verification requirements.
-resource: https://github.com/aaif/wg-agentic-commerce/pull/12
+description: Protocol-neutral reference framework defining functional capabilities,
+  payment rail decompositions, and lifecycle checkpoints across commercial agent interactions.
+resource: https://github.com/aaif/wg-agentic-commerce/pull/13
 tags:
 - commerce
-- capabilities
-- verification
-- standards
+- capability-map
+- specifications
+- booked-services
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:48:24.499329+00:00'
+  at: '2026-12-15T08:07:01.089064+00:00'
 sources:
-- id: evt-wg-agentic-commerce-pr-12
-  resource: https://github.com/aaif/wg-agentic-commerce/pull/12
-  author: MarcMolas
-  last_modified: '2026-12-07T07:55:10+00:00'
+- id: evt-wg-agentic-commerce-pr-13
+  resource: https://github.com/aaif/wg-agentic-commerce/pull/13
+  author: smcd
+  last_modified: '2026-12-13T22:38:03+00:00'
+- id: evt-wg-agentic-commerce-pr-14
+  resource: https://github.com/aaif/wg-agentic-commerce/pull/14
+  author: saschawitaseck
+  last_modified: '2026-12-10T12:43:56+00:00'
 ---
 
 # Overview
-The Agentic Commerce Capability Map provides a protocol-neutral reference framework defining operational capabilities, state transitions, and verification requirements across agent-mediated commercial transactions.[^evt-wg-agentic-commerce-pr-12] Under development by the [Agentic Commerce Working Group](../working-groups/agentic-commerce.md), the deliverable establishes baseline requirements for principal identification, transaction scoping, and bilateral verification logging between autonomous agents and merchants.[^evt-wg-agentic-commerce-pr-12]
+
+The Agentic Commerce Capability Map is a protocol-neutral reference framework maintained by the [../working-groups/agentic-commerce.md](../working-groups/agentic-commerce.md) Working Group [^evt-wg-agentic-commerce-pr-14]. It decomposes end-to-end commercial workflows into granular capabilities, mapping requirements across candidate protocols including UCP, ACP, AP2, and vertical-specific standards.
 
 # Architecture / Specification
-The capability framework defines structured lifecycle rows spanning agent discovery, negotiation, and checkout execution, incorporating proposed principal verification requirements (C1–C6):[^evt-wg-agentic-commerce-pr-12]
 
-- **C1: Principal Verification as Checkout Step**: Formal verification that the acting agent is authorized by a verified [principal](../taxonomy/principal.md) prior to transaction commitment.[^evt-wg-agentic-commerce-pr-12]
-- **C2: Request Binding**: Cryptographic or contextual binding of verification assertions to a single, specific checkout request to prevent replay attacks across merchant sessions.[^evt-wg-agentic-commerce-pr-12]
-- **C3: Scope and Limit Enforcement**: Evaluation of transaction parameters against explicit operational thresholds and [mandate](../taxonomy/mandate.md) limits defined for the agent.[^evt-wg-agentic-commerce-pr-12]
-- **C4: Revocation Bounds**: Authority validation incorporating verifiable revocation mechanisms with a declared upper time bound.[^evt-wg-agentic-commerce-pr-12]
-- **C5: Merchant Record of Check**: Retention requirements specifying how merchants store non-repudiable evidence of the authority check, including minimum record retention floors.[^evt-wg-agentic-commerce-pr-12]
-- **C6: Agent Record of Destination Check**: Reciprocal verification logging where the agent records proof of verifying merchant endpoint identity and checkout terms before releasing transaction state.[^evt-wg-agentic-commerce-pr-12]
+### Booked Services Lifecycle (S1–S6)
+A dedicated capability matrix maps service bookings where resource holds precede final payment and can undergo post-purchase alteration [^evt-wg-agentic-commerce-pr-14]:
+- **S1 (Hold)**: Reservation of a resource prior to transaction commitment.
+- **S2 (Deposit and Balance)**: Segmented payment allocation with deferred balance settlement.
+- **S3 (Withdrawal Instant)**: The exact temporal boundary defining statutory or contractual withdrawal rights.
+- **S4 (Reschedule)**: Post-checkout modification of delivery timeframes.
+- **S5 (No-Show Terms)**: Default and penalty enforcement criteria.
+- **S6 (Earliest Finality)**: Calculation of the non-reversible sale instant, governing expiration parameters across preceding workflow stages.
 
-### Bilateral Evidence and Gaps
-Rows C5 and C6 interface with cross-cutting [evidence records](../standards/evidence-record-spec.md) to ensure mutual accountability without requiring proprietary platform dependencies.[^evt-wg-agentic-commerce-pr-12] The framework also identifies candidate gaps in current specifications regarding destination checks that cryptographic attestations leave open at execution time.[^evt-wg-agentic-commerce-pr-12]
+Protocol coverage across S1–S6 is evaluated against UCP, ACP, AP2, and Wix's Universal Scheduling Protocol (USP) [^evt-wg-agentic-commerce-pr-14].
+
+### Buyer Capacity and Distance Sale Verification (BC1–BC4)
+Commerce flows involving age-restricted or jurisdiction-regulated goods introduce explicit buyer capacity capability rows [^evt-wg-agentic-commerce-pr-13]:
+- **BC1**: Distance sales eligibility validation into the specified delivery destination.
+- **BC3**: Timing and venue of verification (pre-order checkpoint versus delivery handoff).
+- **BC4**: Contract capacity verification ensuring autonomous agents operate within delegated consumer legal thresholds.
 
 # Lifecycle History
-- Proposed as participant input for Deliverable 1 (Capability Map) and Gap Analysis in `aaif/wg-agentic-commerce` PR #12, addressing tracking issue #5.[^evt-wg-agentic-commerce-pr-12]
 
-# References
-- [WG Agentic Commerce PR #12](https://github.com/aaif/wg-agentic-commerce/pull/12)
+- **2026-12-18**: Proposed capability extensions for booked services (PR#14) and buyer legal capacity checks (PR#13) submitted for Deliverable 1 intake [^evt-wg-agentic-commerce-pr-13] [^evt-wg-agentic-commerce-pr-14].
 
-[^evt-wg-agentic-commerce-pr-12]: https://github.com/aaif/wg-agentic-commerce/pull/12
+[^evt-wg-agentic-commerce-pr-13]: https://github.com/aaif/wg-agentic-commerce/pull/13
+[^evt-wg-agentic-commerce-pr-14]: https://github.com/aaif/wg-agentic-commerce/pull/14

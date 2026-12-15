@@ -1,47 +1,42 @@
 ---
 type: resource
-title: URACE
-description: Open-source P2P-first lifecycle control plane and runtime governing autonomous
-  AI-assisted software evolution via qualification gates and cryptographic ledgers.
-resource: https://github.com/aaif/project-proposals/issues/67
+title: Universal Recursive Autonomous Co-Founder Engine (URACE)
+description: Zero-dependency blueprint specification defining 72 reusable building
+  blocks, lifecycle compaction, and rule-graph tracking for autonomous agent loops.
+resource: https://github.com/aaif/project-proposals/issues/60
 tags:
-- runtime
-- p2p
-- governance
-- audit-ledger
-- cryptography
+- specification
+- blueprints
+- orchestration
+- rule-graphs
+- runtime-loop
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:34:23.182652+00:00'
+  at: '2026-12-15T07:46:04.287667+00:00'
 sources:
-- id: evt-project-proposals-issue-67
-  resource: https://github.com/aaif/project-proposals/issues/67
+- id: evt-project-proposals-issue-60
+  resource: https://github.com/aaif/project-proposals/issues/60
   author: joaoalbertocsjunior
-  last_modified: '2026-11-02T05:25:01+00:00'
+  last_modified: '2026-10-16T00:44:11+00:00'
 ---
 
 # Overview
 
-URACE (Unified Runtime for Autonomous Collaborative Evolution) is an open-source, peer-to-peer lifecycle control plane and runtime for AI-assisted software engineering. It coordinates AI executors (such as LLMs or automated tools) across a decentralized network to discover, propose, qualify, and distribute software modifications without a centralized coordinator[^evt-project-proposals-issue-67].
+The Universal Recursive Autonomous Co-Founder Engine (URACE) is a blueprint-first orchestration and context-governance specification designed to eliminate framework bloat and vendor lock-in in autonomous multi-agent environments [^evt-project-proposals-issue-60]. Dedicated to the public domain under CC0 1.0, URACE distributes 72 independent, reusable structural building blocks—comprising patterns, schemas, mechanisms, and contracts—rather than an opaque, heavyweight runtime package [^evt-project-proposals-issue-60].
+
+Within the foundation ecosystem, URACE serves as an active execution loop that complements static governance guides such as `AGENTS.md` and coordinates execution engines such as [Goose](goose.md) or Model Context Protocol servers [^evt-project-proposals-issue-60].
 
 # Architecture / Specification
 
-URACE's runtime architecture bridges raw AI agent outputs and production code repositories through several core subsystems[^evt-project-proposals-issue-67]:
-
-- **Governed Improvement Loop**: Enforces a strict operational cycle (objectives → executor plans → qualification gate → accepted operations → immutable audit trail). AI executors are strictly prevented from modifying governance policies, authority limits, or evaluation criteria.
-- **Cryptographic Auditability**: Employs an HMAC-chained audit ledger that cryptographically logs objectives, execution plans, actions, and qualification evidence.
-- **Security & Cryptography**: Uses hybrid post-quantum cryptography (ML-KEM-768 paired with classical TLS) and self-signed certificates for node identity and transport security.
-- **P2P Feature Exchange Market**: Decentralized network exchange where verified software improvements are tokenized and shared among peers using reputation scoring based on Wilson lower bounds and physics-calibrated token mechanics resistant to Sybil attacks.
-- **Executor Interface**: Provides machine-readable onboarding interfaces (e.g., `AGENTS.md`) allowing popular agent frameworks to execute within URACE governance boundaries.
+URACE formalizes several architectural primitives intended for runtime independence [^evt-project-proposals-issue-60]:
+- **Install-as-Bootstrap Specification**: Distributed via a single canonical document (`URACE.md`) containing structural specifications that can be selectively imported or derived into target repositories [^evt-project-proposals-issue-60].
+- **Token-Preserving Lifecycle Compaction**: Implements a structured protocol (`urace /compact`) that continuously compresses verbose linear execution logs into a consolidated cognitive resume, mitigating context exhaustion over long-running recursive loops [^evt-project-proposals-issue-60].
+- **Deterministic Rule-Graph Tracking**: Maps state changes and code edits to immutable snapshots of active boundary rules (`urace /rules`), maintaining explicit provenance between human permissions and agent actions [^evt-project-proposals-issue-60].
+- **Decoupled Execution Model**: Decouples governance and lifecycle control from task execution by treating MCP-compliant tools and specialized runners as pluggable executors [^evt-project-proposals-issue-60].
 
 # Lifecycle History
 
-- **2026**: Submitted as an open project proposal to the Agentic AI Foundation requesting entry at the Growth lifecycle stage under the Apache 2.0 license[^evt-project-proposals-issue-67].
+URACE was proposed to the AAIF Technical Committee in Issue #60 as a Sandbox-stage project specification under a CC0 1.0 Universal dedication [^evt-project-proposals-issue-60].
 
-# References
-
-- [Project Proposal Process](../policies/project-proposal-process.md)
-- [Project Lifecycle Policy](../policies/project-lifecycle-policy.md)
-
-[^evt-project-proposals-issue-67]: https://github.com/aaif/project-proposals/issues/67
+[^evt-project-proposals-issue-60]: https://github.com/aaif/project-proposals/issues/60

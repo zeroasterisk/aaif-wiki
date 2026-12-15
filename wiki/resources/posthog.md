@@ -1,36 +1,54 @@
 ---
 type: resource
-title: PostHog
+title: PostHog Agent Telemetry Reference Architecture
 description: Product analytics telemetry sink and ingestion architecture capturing
-  behavioral agent events under jurisdictional privacy constraints.
-resource: https://github.com/aaif/wg-observability-and-traceability/issues/55
+  behavioral agent events under regex PII redaction and direct Capture API transport.
+resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-POSTHOG.md
 tags:
 - observability
 - telemetry
-- privacy
-- gdpr
+- analytics
+- posthog
+- goose
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:04:24.407452+00:00'
+  at: '2026-12-15T07:02:42.998064+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-issue-55
-  resource: https://github.com/aaif/wg-observability-and-traceability/issues/55
-  author: smcd
-  last_modified: '2026-09-24T01:59:02+00:00'
+- id: evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75
+  resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-POSTHOG.md
+  author: Matthew Khouzam
+  last_modified: '2026-08-19T20:04:48+01:00'
 ---
 
 # Overview
-PostHog is an open-source product analytics platform evaluated as a telemetry sink for behavioral agent interactions, session tracking, and user event capture.[^evt-wg-observability-and-traceability-issue-55]
+
+PostHog functions as an external behavioral telemetry sink and product analytics platform for autonomous AI agent frameworks, capturing structured usage events, funnel transitions, and error states [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75]. Within the Agentic AI Foundation observability landscape, PostHog exemplifies an agent telemetry sink operating outside the execution harness to process lifecycle events and feature flags [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
+
+As demonstrated in reference implementations such as [Goose](../resources/goose.md), agent runtimes integrate directly with PostHog's Capture API via standard HTTPS POST requests, avoiding bulky client SDK dependencies while enforcing local sanitization of sensitive runtime data [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
 
 # Architecture / Specification
-In proposed reference architectures within the foundation, PostHog receives client-side and agentic interaction events via an ingestion endpoint (such as `us.i.posthog.com`).[^evt-wg-observability-and-traceability-issue-55] Evaluations capture product telemetry using a generated UUID (`installation_id`) to track operational journeys and tool interaction flows.[^evt-wg-observability-and-traceability-issue-55]
 
-## Privacy and Jurisdictional Constraints
-Working group review highlighted that labeling persistent installation identifiers as "anonymous-by-design" or "without PII" conflicts with European regulatory definitions.[^evt-wg-observability-and-traceability-issue-55] Under GDPR and UK GDPR (Recitals 26 and 30), a persistent identifier used for longitudinal tracking constitutes pseudonymous personal data rather than anonymous data.[^evt-wg-observability-and-traceability-issue-55] Consequently, egressing such identifiers to US ingestion endpoints represents a regulated cross-border data transfer, necessitating regime-keyed classification fields (distinguishing personal data, personal information, and PII) rather than blanket assertions of anonymity.[^evt-wg-observability-and-traceability-issue-55]
+### Ingestion Surface
 
-# Lifecycle History
-- Evaluated as an observability and analytics sink in `wg-observability-and-traceability`.
-- Regulatory scrutiny opened in issue #55 concerning pseudonymous data categorization and endpoint transfer compliance.[^evt-wg-observability-and-traceability-issue-55]
+Agent harnesses interact with PostHog via its HTTP ingestion endpoint (`/capture/`) over TLS [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75]:
 
-[^evt-wg-observability-and-traceability-issue-55]: https://github.com/aaif/wg-observability-and-traceability/issues/55
+- **Direct Transport:** Agents bypass heavy client libraries and directly construct JSON payloads targeting `us.i.posthog.com/capture/` or `eu.i.posthog.com/capture/` [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
+- **Payload Structure:** Events map to a `CaptureEvent` schema containing `api_key` (project key `phc_*`), `event` name (e.g., `session_start`, `error`), a pseudonymous `distinct_id` UUID generated locally on disk, structured custom `properties`, and an ISO 8601 `timestamp` [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
+- **Backend Pipeline:** Ingested events flow through an Apache Kafka buffering layer into ClickHouse columnar storage, correlating distinct IDs into persistent person profiles [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
+
+### Privacy and Sanitization
+
+To prevent leaking credentials, personal data, or proprietary source code into analytics sinks, client-side telemetry modules enforce pre-egress sanitization [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75]:
+
+- Telemetry modules (such as `posthog.rs` in Goose) execute deterministic regex filter pipelines against outbound event properties [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
+- Sanitization filters strip local file paths, authentication tokens, API keys, email addresses, and raw system identifiers before payload serialization [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
+- The identifier `distinct_id` uses random UUID v4 values persisted to disk, avoiding association with OS usernames, IP addresses, or hardware MAC addresses [^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75].
+
+# References
+
+- [Goose Runtime](../resources/goose.md)
+- [OpenTelemetry](../resources/opentelemetry.md)
+- [Observability & Traceability Working Group](../working-groups/observability-and-traceability.md)
+
+[^evt-wg-observability-and-traceability-file-d36a782a2588-bde0dd75]: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-POSTHOG.md

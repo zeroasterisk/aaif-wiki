@@ -1,36 +1,41 @@
 ---
 type: standard
 title: Control Surfaces for Agentic Harnesses
-description: Standardized lifecycle hook, Policy Enforcement Point, and Policy Decision
-  Point specification governing agent execution environments.
-resource: https://github.com/aaif/wg-security-and-privacy/blob/753c03bf04b76f3966c5d723a6a29674a4b202c4/meeting-notes/2026-11-16.md
+description: Interoperability standard defining lifecycle hook interfaces, context
+  exposure, and external authorization checkpoints inside agent execution harnesses.
+resource: https://github.com/aaif/wg-security-and-privacy/blob/1fbb291af7a81db85b89983b70e11224c0f8dc0c/meeting-notes/2026-11-30.md
 tags:
+- standard
 - security
 - harness
+- control-surfaces
 - policy
-- specification
-- hooks
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:42:25.962631+00:00'
+  at: '2026-12-15T08:05:12.735234+00:00'
 sources:
-- id: evt-wg-security-and-privacy-file-046f0824f830-a24a7025
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/753c03bf04b76f3966c5d723a6a29674a4b202c4/meeting-notes/2026-11-16.md
+- id: evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217
+  resource: https://github.com/aaif/wg-security-and-privacy/blob/1fbb291af7a81db85b89983b70e11224c0f8dc0c/meeting-notes/2026-11-30.md
   author: Alex Frazer
-  last_modified: '2026-11-23T10:41:21-05:00'
+  last_modified: '2026-12-09T09:00:52-05:00'
+- id: evt-wg-security-and-privacy-file-d7a6875f36a3-b6329a10
+  resource: https://github.com/aaif/wg-security-and-privacy/blob/1fbb291af7a81db85b89983b70e11224c0f8dc0c/meeting-notes/README.md
+  author: Alex Frazer
+  last_modified: '2026-12-09T09:00:52-05:00'
 ---
 
 # Overview
-Control Surfaces for Agentic Harnesses is a draft technical specification defining standardized interception hooks, Policy Enforcement Points (PEPs), and Policy Decision Points (PDPs) within agent runtime environments [^evt-wg-security-and-privacy-file-046f0824f830-a24a7025]. It provides deterministic boundary controls to enforce runtime security policies, sandboxing, and execution mediation between models, tools, and underlying host infrastructure.
+Control Surfaces for Agentic Harnesses is an interoperability standard defining normative lifecycle hook interfaces and authorization interceptors within agent runtime environments [^evt-wg-security-and-privacy-file-d7a6875f36a3-b6329a10]. It formalizes how execution harnesses must expose full session context to external Policy Enforcement Points (PEP) and Policy Decision Points (PDP) prior to dispatching actions or tool invocations [^evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217].
 
 # Architecture / Specification
-The specification establishes an extensible interface model for agent harnesses:
-- **Lifecycle Interception**: Hooks into agent planning, dispatch, tool invocation, and reflection phases to evaluate state changes before execution.
-- **Policy Enforcement Points (PEP)**: Intermediaries intercepting outbound tool requests, data egress, or command executions to assert policy compliance prior to execution.
-- **Policy Decision Points (PDP)**: Pluggable or external engines evaluating authorization, parameter constraints, and contextual security rules.
+The standard defines boundary hooks and context exposure interfaces that harnesses must implement:
+- **Pre-Tool Call Hooks**: Interception points triggered prior to tool execution (such as Model Context Protocol or CLI tool dispatches), exposing caller context, memory state, and intended arguments so policy engines can verify safety and detect context poisoning [^evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217].
+- **Lifecycle Interceptors**: Deterministic checkpoints binding runtime execution to out-of-band controls, including [kill-switch](../patterns/kill-switch.md) mechanisms, gateway mediation, and sandbox boundaries [^evt-wg-security-and-privacy-file-d7a6875f36a3-b6329a10].
+- **Context Exposure Requirements**: Standardized interfaces mandating that harnesses serialize and present complete context to policy evaluation logic, preventing uninspected direct tool dispatch [^evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217].
 
 # Lifecycle History
-The specification originated from technical presentations at the Unprompted conference in San Francisco and was submitted as a draft proposal (PR #45) within the [Security and Privacy Working Group](../working-groups/security-and-privacy.md) [^evt-wg-security-and-privacy-file-046f0824f830-a24a7025]. As of November 2026, the specification is under evaluation for potential transfer or joint stewardship under a newly proposed Agent Harness working group aligned with runtime execution environments [^evt-wg-security-and-privacy-file-046f0824f830-a24a7025].
+The standard was introduced as PR #45 by Alex Frazer in November 2026 [^evt-wg-security-and-privacy-file-d7a6875f36a3-b6329a10]. Following review by participants of the proposed Agent Harness workstream, ownership was formally retained and assigned to the [Security and Privacy Working Group](../working-groups/security-and-privacy.md) in November 2026, establishing it as an active deliverable [^evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217].
 
-[^evt-wg-security-and-privacy-file-046f0824f830-a24a7025]: https://github.com/aaif/wg-security-and-privacy/blob/753c03bf04b76f3966c5d723a6a29674a4b202c4/meeting-notes/2026-11-16.md
+[^evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217]: https://github.com/aaif/wg-security-and-privacy/blob/1fbb291af7a81db85b89983b70e11224c0f8dc0c/meeting-notes/2026-11-30.md
+[^evt-wg-security-and-privacy-file-d7a6875f36a3-b6329a10]: https://github.com/aaif/wg-security-and-privacy/blob/1fbb291af7a81db85b89983b70e11224c0f8dc0c/meeting-notes/README.md

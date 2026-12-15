@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-accuracy-and-reliability-pr-24",
+  "source_type": "pull_request",
+  "lifecycle": "draft",
+  "repository": "aaif/wg-accuracy-and-reliability",
+  "reference_id": "PR#24",
+  "title": "D2: Failure detection and evidence integrity question card",
+  "timestamp": "2026-12-14T08:54:06Z",
+  "author": "tubban1",
+  "url": "https://github.com/aaif/wg-accuracy-and-reliability/pull/24",
+  "summary": "## Purpose\nProposes a single D2 question card on detecting silently incorrect outcomes and verifying the evidence behind them, following the December 8 WG discussion and the collaborative work in #22. It complements Q-PRD-01 and Q-PRD-02 rather than replacing them.\n\n## Contents\n-...",
+  "pointers": [],
+  "inline_text": "## Purpose\nProposes a single D2 question card on detecting silently incorrect outcomes and verifying the evidence behind them, following the December 8 WG discussion and the collaborative work in #22. It complements Q-PRD-01 and Q-PRD-02 rather than replacing them.\n\n## Contents\n- Controlled exact-fit/overflow and healthy/fallback cases, semantic counterfactuals, paired ambiguous/explicit/prior-context intent tasks.\n- Claim/outcome matrices with planned denominators and missing finals, plus cross-run companion-evidence swap controls.\n- Attributed exploratory observations from ARE, Radiolaria and RumoKit; fixed source revisions, limitations, candidate gaps and REQ/TEST pairs.\n- An index entry for the proposed Q-PRD-03 card. Numbering and use-case identifiers are open to WG review.\n\n## Review requested\n@jordanauge — feedback on D2 scope, card placement and the proposed route into D4/D5 would be very welcome.\n@AnoshanJ — could you advise on integration with the broader failure-detection work, together with Giulio?\n@AAkhtanin @raffr85 — please review the evidence-binding, intent-source and paired-case sections against your findings. Your existing contributions are credited in the sources; this draft does not presume your approval or assign ownership.\n\nThe shared contract is a candidate, not an adopted standard. The samples are exploratory; independent-reader replication and wider landscape coverage are still open. Please keep this in draft while we resolve those questions.\n\nRelated: #22, #17, #18, #23.\n\nDCO-signed commit; one card and its index entry.\n\nLiang Rao",
+  "labels": []
+}

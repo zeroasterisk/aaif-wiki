@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "meeting-notes/2026-11-30.md",
+  "title": "2026-11-30.md",
+  "timestamp": "2026-12-09T09:00:52-05:00",
+  "author": "Alex Frazer",
+  "url": "https://github.com/aaif/wg-security-and-privacy/blob/1fbb291af7a81db85b89983b70e11224c0f8dc0c/meeting-notes/2026-11-30.md",
+  "summary": "Add APAC meeting notes for 2026-11-30",
+  "pointers": [
+    {
+      "repo": "wg-security-and-privacy",
+      "commit_sha": "1fbb291af7a81db85b89983b70e11224c0f8dc0c",
+      "path": "meeting-notes/2026-11-30.md",
+      "blob_sha": "9b23721796e0613bfc47ae3d60c5ef4c17386ccc",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

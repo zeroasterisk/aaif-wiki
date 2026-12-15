@@ -1,43 +1,47 @@
 ---
 type: resource
-title: Linux Driver Tracing Reference Architecture
+title: Linux Driver Tracing Mechanisms
 description: Kernel-level instrumentation and tracing architecture for Linux device
-  drivers utilizing structured logging, dynamic debug, custom tracepoints, and debugfs.
-resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/02-kernel-tracing/linux-driver-tracing.md
+  drivers utilizing structured logging, dynamic debug, tracepoints, and hardware counters.
+resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/02-kernel-tracing/driver-tracing.md
 tags:
-- kernel
 - tracing
-- observability
 - linux
+- kernel
 - drivers
+- hardware
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T09:49:33.856522+00:00'
+  at: '2026-12-15T07:02:42.998064+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-file-633832607329-9b56d321
-  resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/02-kernel-tracing/linux-driver-tracing.md
+- id: evt-wg-observability-and-traceability-file-8cb302c8ed1b-a2ffbef1
+  resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/02-kernel-tracing/driver-tracing.md
   author: Matthew Khouzam
   last_modified: '2026-08-19T20:04:48+01:00'
 ---
 
 # Overview
 
-The Linux Driver Tracing reference architecture establishes the observability surface exposed by and for device drivers within the Linux kernel [^evt-wg-observability-and-traceability-file-633832607329-9b56d321]. Operating at the system and driver subsystem layer, it defines the mechanisms through which kernel developers and administrators trace, observe, and diagnose hardware driver interactions [^evt-wg-observability-and-traceability-file-633832607329-9b56d321].
+Linux Driver Tracing represents a reference architecture evaluating kernel-level instrumentation and diagnostic layers designed for observing hardware-driver interactions [^evt-wg-observability-and-traceability-file-8cb302c8ed1b-a2ffbef1]. Developed within the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md), this architecture demonstrates how Linux drivers expose deep runtime operational states across USB, NVMe, GPU (DRM), NIC, and I2C/SPI subsystems without requiring driver recompilation [^evt-wg-observability-and-traceability-file-8cb302c8ed1b-a2ffbef1].
+
+The observation model spans structured logging (`dev_dbg`), runtime dynamic debug (`dyndbg`), custom subsystem tracepoints (`TRACE_EVENT`), subsystem-specific tracers (`usbmon`, `blktrace`), `debugfs` inspection nodes, and crash state capture (`devcoredump`) [^evt-wg-observability-and-traceability-file-8cb302c8ed1b-a2ffbef1].
 
 # Architecture / Specification
 
-The architecture spans instrumentation points configured within drivers and dynamic control planes exposed through kernel virtual filesystems [^evt-wg-observability-and-traceability-file-633832607329-9b56d321]:
+### Observation Model and Primitives
 
-- **Prerequisites & Kernel Flags**: Requires `CONFIG_DYNAMIC_DEBUG=y`, `CONFIG_DEBUG_FS=y`, and `CONFIG_TRACEPOINTS=y` on Linux kernel versions >= 4.19 (6.x recommended) with mounted `debugfs` (`/sys/kernel/debug/`) and `tracefs` (`/sys/kernel/tracing/`) [^evt-wg-observability-and-traceability-file-633832607329-9b56d321].
-- **Structured Device Logging**: Standardized macros (`dev_dbg`, `dev_info`, `dev_err`, `dev_warn`) emitting driver-attributed logs through `printk` into the kernel ring buffer [^evt-wg-observability-and-traceability-file-633832607329-9b56d321].
-- **Dynamic Debug (`dyndbg`)**: Runtime queryable control allowing selective activation of debug messages by module, function, file, or line without recompiling the kernel [^evt-wg-observability-and-traceability-file-633832607329-9b56d321].
-- **Custom Tracepoints**: Driver-embedded `TRACE_EVENT()` macros providing low-overhead, typed binary event generation consumable by tools like `trace-cmd`, `perf`, and [LTTng](../resources/lttng-kernel.md) [^evt-wg-observability-and-traceability-file-633832607329-9b56d321].
-- **Subsystem Diagnostics**: Bus-specific tracing tools including `usbmon` (with Wireshark capture support) and `blktrace` for block storage devices [^evt-wg-observability-and-traceability-file-633832607329-9b56d321].
+Device driver observation operates distinctly from distributed span models, relying on point-in-time discrete events, hardware performance counters, and state snapshots [^evt-wg-observability-and-traceability-file-8cb302c8ed1b-a2ffbef1]:
+
+- **Structured Logging (`dev_dbg`, `dev_info`, `dev_err`):** Provides contextual kernel log emissions tied directly to `struct device` instances, exposing device bus IDs and subsystem hierarchy [^evt-wg-observability-and-traceability-file-8cb302c8ed1b-a2ffbef1].
+- **Dynamic Debug (`dyndbg`):** Controlled via `/sys/kernel/debug/dynamic_debug/control`, allowing operators to dynamically enable or disable debug callsites per module, file, function, or line number at runtime with near-zero overhead when disabled [^evt-wg-observability-and-traceability-file-8cb302c8ed1b-a2ffbef1].
+- **Tracepoints (`TRACE_EVENT`):** Statically compiled instrumentation points registered into `tracefs` (`/sys/kernel/tracing/events/`), consumed by `trace-cmd` or `perf` without context-switching into user space [^evt-wg-observability-and-traceability-file-8cb302c8ed1b-a2ffbef1].
+- **Hardware Counter and Snapshot Models:** Exposes hardware link state, NVMe controller registers, PCIe Advanced Error Reporting (AER) metrics, and GPU engine status via `sysfs` and `perf` sampling [^evt-wg-observability-and-traceability-file-8cb302c8ed1b-a2ffbef1].
 
 # References
 
-- [Linux Device Driver Documentation](https://www.kernel.org/doc/html/latest/driver-api/basics.html)
-- Working Group on [Observability and Traceability](../working-groups/observability-and-traceability.md)
+- [Linux Tracing Comparison](../resources/linux-tracing-comparison.md)
+- [Linux Perf](../resources/linux-perf.md)
+- [Tracing Landscape](../resources/tracing-landscape.md)
 
-[^evt-wg-observability-and-traceability-file-633832607329-9b56d321]: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/02-kernel-tracing/linux-driver-tracing.md
+[^evt-wg-observability-and-traceability-file-8cb302c8ed1b-a2ffbef1]: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/02-kernel-tracing/driver-tracing.md

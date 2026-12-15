@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-ws-taxonomy-landscape-issue-117",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/ws-taxonomy-landscape",
+  "reference_id": "ISSUE#117",
+  "title": "Contributing Agentic AI landscape for community development",
+  "timestamp": "2026-12-10T08:19:19Z",
+  "author": "xiaoya-yaya",
+  "url": "https://github.com/aaif/ws-taxonomy-landscape/issues/117",
+  "summary": "Hi everyone,\n\nWe’d like to explore contributing our existing [Agentic AI Landscape](https://insights.inclusion-ai.org/) as an initial resource for the Taxonomy & Landscape Workstream, and developing it further with the AAIF community.\n\n- Website: https://insights.inclusion-ai.org...",
+  "pointers": [],
+  "inline_text": "Hi everyone,\n\nWe’d like to explore contributing our existing [Agentic AI Landscape](https://insights.inclusion-ai.org/) as an initial resource for the Taxonomy & Landscape Workstream, and developing it further with the AAIF community.\n\n- Website: https://insights.inclusion-ai.org/\n- GitHub: https://github.com/antgroup/agentic-ai-landscape\n\nThe landscape is maintained by **Ant Open Source** and **InclusionAI**. It also uses **CNCF’s landscape2** for the interface and [OpenDigger](https://github.com/X-lab2017/open-digger) for project labels and community activity data.\n\nWe understand that Landscape contributions are currently paused while the workstream establishes its contribution and review process. We’re opening this issue to discuss a contribution path and scope before proposing changes.\n\nWe hope is to work with the community to determine an appropriate home and maintenance model for the resulting work, including how it should relate to the existing [aaif-landscape](https://github.com/aaif/aaif-landscape) repository.\n\nThe current classification reflects our research choices and would be open to community revision. We’re willing to contribute ongoing maintenance effort and work through the licensing, attribution, and repository arrangements needed for the agreed contribution.\n\nWould the workstream be interested in using this work as an initial contribution? We’d appreciate guidance on the preferred scope and contribution path, and would be glad to give a short walkthrough at an upcoming meeting.",
+  "labels": []
+}

@@ -1,44 +1,39 @@
 ---
 type: resource
-title: Goose Reference Architecture
-description: Open-source general-purpose autonomous AI agent runtime providing tool
-  execution, session persistence, security scanning, and native OpenTelemetry/Langfuse
-  export.
-resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-GOOSE.md
+title: Goose
+description: Open-source autonomous AI agent runtime providing extensible tool execution,
+  session persistence, and harness integration under the AAIF organization.
+resource: https://github.com/aaif/ws-taxonomy-landscape/pull/27
 tags:
-- agent-runtime
-- observability
-- mcp
-- acp
-- security
+- runtime
+- agent-framework
+- hosted-project
+- tool-execution
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T09:49:33.856522+00:00'
+  at: '2026-12-15T07:43:34.564863+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-file-ebe69a7a8f5d-31c4429c
-  resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-GOOSE.md
-  author: Matthew Khouzam
-  last_modified: '2026-08-19T20:04:48+01:00'
+- id: evt-ws-taxonomy-landscape-pr-27
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/27
+  author: thc1006
+  last_modified: '2026-10-12T03:30:56+00:00'
 ---
 
 # Overview
 
-Goose is an open-source, general-purpose autonomous AI agent framework and local runtime that executes LLM-driven tool calling with built-in security screening, permission inspection, and protocol interoperability [^evt-wg-observability-and-traceability-file-ebe69a7a8f5d-31c4429c]. Donated to the Agentic AI Foundation (AAIF), it operates as a client-server system binding desktop and terminal sessions to language model providers and local tools [^evt-wg-observability-and-traceability-file-ebe69a7a8f5d-31c4429c].
+Goose is an open-source, general-purpose autonomous agent runtime originally created by Block and donated to the Agentic AI Foundation alongside the Model Context Protocol (MCP) at foundation launch[^evt-ws-taxonomy-landscape-pr-27]. It delivers an extensible execution engine capable of driving local tool execution, managing multi-turn session states, and integrating arbitrary external capabilities into developer environments[^evt-ws-taxonomy-landscape-pr-27].
 
 # Architecture / Specification
 
-Goose exposes a multi-tiered architecture structured around user clients, an Axum-based HTTP/SSE server daemon (`goosed`), and an agent execution loop [^evt-wg-observability-and-traceability-file-ebe69a7a8f5d-31c4429c]:
+Within the Foundation ecosystem, Goose serves as an exemplar autonomous agent framework:
 
-- **Client Interfaces**: Supported via the `goose` CLI, an Electron desktop UI, and editor integrations using the Agent Client Protocol (ACP) over stdio [^evt-wg-observability-and-traceability-file-ebe69a7a8f5d-31c4429c].
-- **Server (`goosed`)**: Provides REST endpoints for session management, dynamic configuration, recipe scheduling, SSE event streaming, and proxy routing across Model Context Protocol ([MCP](../standards/agent-plugins.md)) tools [^evt-wg-observability-and-traceability-file-ebe69a7a8f5d-31c4429c].
-- **Agent Core & Guardrails**: Manages multi-turn model interaction via a provider abstraction layer, enforced by a permission inspector and a dual-stage security manager combining pattern and ML-based scanners [^evt-wg-observability-and-traceability-file-ebe69a7a8f5d-31c4429c].
-- **Storage & State**: Embedded SQLite persistence via `sqlx` tracking session message trees, tool parameters, and execution state [^evt-wg-observability-and-traceability-file-ebe69a7a8f5d-31c4429c].
-- **Telemetry**: Native OpenTelemetry exporter supporting standard OTLP over HTTP/protobuf (port 4318) and Langfuse integration, publishing nested trace hierarchies covering `agent_reply`, `provider_chat`, and `tool_execution` spans [^evt-wg-observability-and-traceability-file-ebe69a7a8f5d-31c4429c].
+- **Repository and Governance**: Hosted within the Foundation's organization at `github.com/aaif-goose/goose` with documentation maintained at `goose-docs.ai`[^evt-ws-taxonomy-landscape-pr-27].
+- **Landscape Placement**: Classed as a member-tier hosted project under the Autonomous Agent Frameworks subcategory of the [agentic-ai-landscape](../resources/agentic-ai-landscape.md)[^evt-ws-taxonomy-landscape-pr-27].
+- **Tool and Protocol Interoperability**: Integrates directly with standard Model Context Protocol servers to execute tools across local shell, desktop, and remote services with configurable operational bounds.
 
-# References
+# Lifecycle History
 
-- [Goose Repository](https://github.com/aaif-goose/goose)
-- Working Group on [Observability and Traceability](../working-groups/observability-and-traceability.md)
+Donated as a founding project to the AAIF at launch; formally scheduled for entry into the official ecosystem map via Taxonomy and Landscape PR #27[^evt-ws-taxonomy-landscape-pr-27].
 
-[^evt-wg-observability-and-traceability-file-ebe69a7a8f5d-31c4429c]: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/tracing_landscape/05-ai-agent-observability/AAIF-REF-ARCH-GOOSE.md
+[^evt-ws-taxonomy-landscape-pr-27]: https://github.com/aaif/ws-taxonomy-landscape/pull/27

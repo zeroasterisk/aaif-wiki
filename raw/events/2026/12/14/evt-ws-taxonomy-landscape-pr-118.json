@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-ws-taxonomy-landscape-pr-118",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/ws-taxonomy-landscape",
+  "reference_id": "PR#118",
+  "title": "Make WG documents easier to find",
+  "timestamp": "2026-12-14T17:47:58Z",
+  "author": "muhammad-usama-sardar",
+  "url": "https://github.com/aaif/ws-taxonomy-landscape/pull/118",
+  "summary": "1. Agreed taxonomy\n2. Terms under discussion\n\nFeel free to adapt. The goal is just to make them readily accessible.",
+  "pointers": [],
+  "inline_text": "1. Agreed taxonomy\n2. Terms under discussion\n\nFeel free to adapt. The goal is just to make them readily accessible.",
+  "labels": []
+}

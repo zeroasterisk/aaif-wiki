@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-agentic-commerce-pr-13",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-agentic-commerce",
+  "reference_id": "PR#13",
+  "title": "Input for Deliverable 1 (Capability Map): buyer capacity and age-restricted goods sold at a distance (BC1, BC3, BC4)",
+  "timestamp": "2026-12-13T22:38:03Z",
+  "author": "smcd",
+  "url": "https://github.com/aaif/wg-agentic-commerce/pull/13",
+  "summary": "## Summary\r\nProposed input for Deliverable 1, the Capability Map, and for the Gap Analysis (charter §4), as agreed with @MarcMolas on #8. It is participant input, not a claim on either deliverable, and it names no implementation.\r\n\r\n## What this adds\r\n`capability-map-input/buyer-...",
+  "pointers": [],
+  "inline_text": "## Summary\r\nProposed input for Deliverable 1, the Capability Map, and for the Gap Analysis (charter §4), as agreed with @MarcMolas on #8. It is participant input, not a claim on either deliverable, and it names no implementation.\r\n\r\n## What this adds\r\n`capability-map-input/buyer-capacity.md` with rows BC1, BC3 and BC4, in the order agreed on #8: whether the goods can be sold at a distance into the place of delivery at all, what else is checked and when (at order or at the door), and contract capacity. The rule the request names and which party keeps which record, BC2 and BC5 in the first version, are now part of C1 and C5 of #12; a short section points to them with the provisions they rest on. One candidate gap.\r\n\r\n## Intent\r\nEach row cites only the provisions its wording rests on; the per-jurisdiction values are in the table on #8. Happy to change placement, naming or row IDs to fit how the chairs assemble Deliverable 1.\r\n\r\nCloses: none (input for the Capability Map; issue #5 remains the tracking issue).",
+  "labels": []
+}

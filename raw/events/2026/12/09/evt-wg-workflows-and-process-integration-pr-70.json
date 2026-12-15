@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-workflows-and-process-integration-pr-70",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-workflows-and-process-integration",
+  "reference_id": "PR#70",
+  "title": "Fix edge case in state transition diagram",
+  "timestamp": "2026-12-09T11:34:18Z",
+  "author": "CasperGN",
+  "url": "https://github.com/aaif/wg-workflows-and-process-integration/pull/70",
+  "summary": "Remove audit output from Agent boundary and ensure execution engine handles audit logging.\n\n[The spec](https://github.com/aaif/wg-workflows-and-process-integration/blob/main/workstreams/reference-architectures/architectures/single-agent-human-approval.md?plain=1#L224) already not...",
+  "pointers": [],
+  "inline_text": "Remove audit output from Agent boundary and ensure execution engine handles audit logging.\n\n[The spec](https://github.com/aaif/wg-workflows-and-process-integration/blob/main/workstreams/reference-architectures/architectures/single-agent-human-approval.md?plain=1#L224) already notes that audit must happen outside of the agent. This PR fixes the structure diagram to conform.",
+  "labels": []
+}

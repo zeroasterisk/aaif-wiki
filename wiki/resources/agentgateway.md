@@ -2,31 +2,34 @@
 type: resource
 title: AgentGateway
 description: Open-source traffic mediation and policy enforcement proxy managing MCP
-  and A2A communications as an operational control point.
-resource: https://github.com/aaif/wg-observability-and-traceability/pull/31
+  and agent-to-agent communications.
+resource: https://github.com/aaif/aaif-landscape/pull/17
 tags:
-- gateways
+- proxy
+- gateway
 - mcp
 - a2a
-- observability
-- traffic-control
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-30T10:02:29.790385+00:00'
+  at: '2026-12-15T06:49:56.809977+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-pr-31
-  resource: https://github.com/aaif/wg-observability-and-traceability/pull/31
-  author: narko4u
-  last_modified: '2026-09-19T04:53:51+00:00'
+- id: evt-aaif-landscape-pr-17
+  resource: https://github.com/aaif/aaif-landscape/pull/17
+  author: sboysel
+  last_modified: '2026-06-24T20:15:47+00:00'
 ---
 
 # Overview
-AgentGateway is an open-source traffic mediation and policy enforcement proxy contributed by solo.io that joined the Agentic AI Foundation (AAIF) in June 2026[^evt-wg-observability-and-traceability-pr-31]. It manages traffic across both Model Context Protocol (MCP) and Agent-to-Agent (A2A) interfaces, serving as an inline enforcement and telemetry point for agentic interactions[^evt-wg-observability-and-traceability-pr-31].
+
+AgentGateway is an open-source traffic mediation and policy enforcement proxy designed to govern Model Context Protocol (MCP) and agent-to-agent (A2A) communications [^evt-aaif-landscape-pr-17]. The project provides mediation infrastructure between autonomous agents, client interfaces, and backend tooling.
 
 # Architecture / Specification
-AgentGateway operates as an intermediary control plane deployable directly across cloud marketplaces including AWS, Azure, and GCP[^evt-wg-observability-and-traceability-pr-31]. In multi-agent architectures, it sits on communication paths between autonomous agents, client harnesses, and tool providers to execute traffic routing, rate limiting, and policy checks[^evt-wg-observability-and-traceability-pr-31].
 
-In the observability and telemetry landscape, AgentGateway functions as a primary network-level enforcement point[^evt-wg-observability-and-traceability-pr-31]. While protocols like [A2A](../taxonomy/agent-to-agent.md) standardize identity structures like signed agent cards, runtime verification of declared capabilities remains an open problem; AgentGateway provides an interception surface where boundary observations can be captured and verified against runtime claims[^evt-wg-observability-and-traceability-pr-31].
+AgentGateway functions as a control plane proxy that intercepts, evaluates, and routes communications across protocol boundaries. It validates agent payloads, enforces execution policies, and logs boundary telemetry during tool invocation and inter-agent coordination sessions.
 
-[^evt-wg-observability-and-traceability-pr-31]: https://github.com/aaif/wg-observability-and-traceability/pull/31
+# Lifecycle History
+
+AgentGateway was added to the official [Agentic AI Landscape](../resources/agentic-ai-landscape.md) in pull request #17 as an AAIF member project [^evt-aaif-landscape-pr-17].
+
+[^evt-aaif-landscape-pr-17]: https://github.com/aaif/aaif-landscape/pull/17

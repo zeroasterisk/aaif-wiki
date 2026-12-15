@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-workflows-and-process-integration-pr-69",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-workflows-and-process-integration",
+  "reference_id": "PR#69",
+  "title": "Clarify component roles and boundary definitions",
+  "timestamp": "2026-12-09T10:32:50Z",
+  "author": "CasperGN",
+  "url": "https://github.com/aaif/wg-workflows-and-process-integration/pull/69",
+  "summary": "Remove X not Y wording.",
+  "pointers": [],
+  "inline_text": "Remove X not Y wording.",
+  "labels": []
+}

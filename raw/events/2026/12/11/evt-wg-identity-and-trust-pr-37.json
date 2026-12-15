@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-identity-and-trust-pr-37",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-identity-and-trust",
+  "reference_id": "PR#37",
+  "title": "agenda: TEE + execution proofs, output integrity when attestation fails open",
+  "timestamp": "2026-12-11T12:30:07Z",
+  "author": "RealAdii",
+  "url": "https://github.com/aaif/wg-identity-and-trust/pull/37",
+  "summary": "Adds one entry to the presentation queue in AGENDA.md, in the same form as #16 and #35. It proposes a 10 to 15 minute session on pairing attestation with verifiable execution proofs, following up on the early attestation failure modes in #29: the TEE protects input confidentialit...",
+  "pointers": [],
+  "inline_text": "Adds one entry to the presentation queue in AGENDA.md, in the same form as #16 and #35. It proposes a 10 to 15 minute session on pairing attestation with verifiable execution proofs, following up on the early attestation failure modes in #29: the TEE protects input confidentiality, and a proof of execution lets the relying party check output integrity even when attestation fails open. It asks for design feedback on where this fits (Reference Architecture §3.4 and #25, evidence strength in #5) and which group should own it (I&T, S&P, or the proposed Attestation & Evidence WG). Proposed for the first open Thursday in January 2027, or after #29 if the chairs prefer. No other file is changed.",
+  "labels": []
+}

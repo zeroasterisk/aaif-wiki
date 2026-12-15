@@ -1,55 +1,44 @@
 ---
 type: standard
-title: Agentic Resource Discovery
+title: agentic-resource-discovery
 description: Decentralized discovery and verification specification enabling agents
-  to resolve, verify, and bind AI resources via catalogs, registries, and trust manifests.
-resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/meeting-minutes/2026-07-09.md
+  to resolve, verify, and bind to capabilities, tool surfaces, and trust metadata.
+resource: https://github.com/aaif/wg-identity-and-trust/issues/11
 tags:
-- aaif
-- standards
 - discovery
-- registry
-- catalog
-- spiffe
-- ans
+- standards
+- identity
+- trust
+- metadata
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-11-23T09:40:05.409005+00:00'
+  at: '2026-12-15T07:30:58.505409+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-file-4b349715463d-4901531a
-  resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/meeting-minutes/2026-07-09.md
-  author: Pavan Sudheendra
-  last_modified: '2026-07-09T16:05:08+01:00'
+- id: evt-wg-identity-and-trust-issue-11
+  resource: https://github.com/aaif/wg-identity-and-trust/issues/11
+  author: andreibesleaga
+  last_modified: '2026-10-01T08:42:42+00:00'
 ---
 
 # Overview
 
-Agentic Resource Discovery (ARD) is an open specification for discovering, querying, and cryptographically verifying AI tools, models, and agent capabilities in decentralized environments[^evt-wg-observability-and-traceability-file-4b349715463d-4901531a]. Presented by Junjie Bu in coordination with a consortium of ten industry participants, ARD enables autonomous agents to locate compatible external resources dynamically without relying on centralized single points of trust[^evt-wg-observability-and-traceability-file-4b349715463d-4901531a].
+`standards/agentic-resource-discovery` specifies decentralized mechanisms enabling autonomous agents and client harnesses to discover, resolve, and validate endpoints, capabilities, and trust-relevant publisher metadata.[^evt-wg-identity-and-trust-issue-11]
 
 # Architecture / Specification
 
-The ARD architecture divides resource location and admission into two complementary planes[^evt-wg-observability-and-traceability-file-4b349715463d-4901531a]:
-
-- **Static Catalog**: A statically indexed, declarative publication format that exposes available tools, endpoints, and schemas for offline indexing or cold start discovery[^evt-wg-observability-and-traceability-file-4b349715463d-4901531a].
-- **Dynamic Registry**: A runtime discovery service providing REST APIs and semantic query interfaces, allowing agents to execute natural language queries against operational tool offerings[^evt-wg-observability-and-traceability-file-4b349715463d-4901531a].
-
-## Trust and Verification
-
-ARD incorporates verifiable identity and boundary validation mechanisms to mitigate supply-chain attacks such as tool poisoning:
-
-- **Decentralized Trust Models**: Integrates with SPIFFE (Secure Production Identity Framework for Everyone) and Agent Network Standard (ANS) naming conventions to attest provider identity across administrative domains[^evt-wg-observability-and-traceability-file-4b349715463d-4901531a].
-- **Trust Manifests**: Cryptographically signed attestations accompanying resource registrations that certify provenance, behavioral boundaries, and policy compliance prior to agent invocation[^evt-wg-observability-and-traceability-file-4b349715463d-4901531a].
+- **Pre-Connection Discovery**: Evaluates static discovery profiles that allow clients to inspect published surfaces and operational claims before establishing live protocol connections.[^evt-wg-identity-and-trust-issue-11]
+- **Digest-Bound Knowledge Link Sets**: Explores additive integration with server cards (such as MCP SEP-2127) via an RFC 9264 link set endpoint at `/.well-known/knowledge-linkset` served as `application/linkset+json`.[^evt-wg-identity-and-trust-issue-11]
+- **Integrity Attributes**: Leverages RFC 9530 `sha-256` digests formatted in RFC 9651 Byte Sequence syntax to enable transport-independent client verification of target artifacts prior to parsing.[^evt-wg-identity-and-trust-issue-11]
+- **Federation Boundaries**: Requires reciprocal naming for peer node federation and enforces explicit untrusted attribution markers on cross-node imported metadata.[^evt-wg-identity-and-trust-issue-11]
 
 # Lifecycle History
 
-- **2026-07-09**: Presented to the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md) as a joint specification authored with ten collaborating organizations, initiating review of identity standard overlaps and traceability telemetry requirements[^evt-wg-observability-and-traceability-file-4b349715463d-4901531a].
+- Raised in [working-groups/identity-and-trust](../working-groups/identity-and-trust.md) Issue #11 as a proposed bridge between endpoint server cards and verifiable knowledge discovery link sets.[^evt-wg-identity-and-trust-issue-11]
 
 # References
 
-- Identity and Trust WG: [../working-groups/identity-and-trust.md](../working-groups/identity-and-trust.md)
-- Observability and Traceability WG: [../working-groups/observability-and-traceability.md](../working-groups/observability-and-traceability.md)
-- Agent Network Protocol: [agent-network-protocol.md](agent-network-protocol.md)
-- Agent Identity Primitives: [agent-identity-primitives.md](agent-identity-primitives.md)
+- Identity foundation: [agent-identity-primitives](./agent-identity-primitives.md)
+- Working group remit: [working-groups/identity-and-trust](../working-groups/identity-and-trust.md)
 
-[^evt-wg-observability-and-traceability-file-4b349715463d-4901531a]: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/meeting-minutes/2026-07-09.md
+[^evt-wg-identity-and-trust-issue-11]: https://github.com/aaif/wg-identity-and-trust/issues/11

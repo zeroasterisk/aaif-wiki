@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-governance-risk-and-regulatory-pr-19",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-governance-risk-and-regulatory",
+  "reference_id": "PR#19",
+  "title": "Interim Report - Gap Analysis for Agentic AI",
+  "timestamp": "2026-12-14T03:23:55Z",
+  "author": "snrism",
+  "url": "https://github.com/aaif/wg-governance-risk-and-regulatory/pull/19",
+  "summary": "Converts the Phase 2 Interim Report  into the GRRA WG deliverable template, incorporating the latest contributor revisions and restructuring all 16 themes for readability by both legal/GRC and engineering audiences.\n\nWhat's Included\n\n- \"How to Read Each Theme\" guide and lightweig...",
+  "pointers": [],
+  "inline_text": "Converts the Phase 2 Interim Report  into the GRRA WG deliverable template, incorporating the latest contributor revisions and restructuring all 16 themes for readability by both legal/GRC and engineering audiences.\n\nWhat's Included\n\n- \"How to Read Each Theme\" guide and lightweight agent lifecycle tags (Build · Distribute · Operate · Use · Oversee) across all 16 themes (T01 to T16).\n- Synthesis of binding statutory patterns (covering the 13-statute sample and the 282-jurisdiction wider corpus, including recent India statutory and sectoral updates) paired with universal implementation takeaways and global framework references.\n- Appendix A (13 core binding AI statutes + wider statutory crosswalk summary) and Appendix B (all 30 AI and agentic frameworks with source links), cross-linked from each theme.\n- Standard AAIF YAML frontmatter (status: working-draft, route: guidance-informational, CC-BY-4.0) and contributor list.",
+  "labels": []
+}
