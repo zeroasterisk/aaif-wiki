@@ -394,7 +394,7 @@ def mcp(
     except ImportError:
         console.print("[red]mcp extra not installed:[/red] uv sync --extra mcp")
         raise typer.Exit(1) from None
-    console.print(f"serving OKF bundle: {bundle_dir}")
+    typer.echo(f"serving OKF bundle: {bundle_dir}", err=True)
     build_server(bundle_dir).run()
 
 
