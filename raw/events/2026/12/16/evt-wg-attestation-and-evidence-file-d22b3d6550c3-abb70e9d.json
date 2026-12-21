@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-file-d22b3d6550c3-abb70e9d",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "charter.md",
+  "title": "charter.md",
+  "timestamp": "2026-12-16T16:48:09-05:00",
+  "author": "Dawn Wages",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/blob/df353adefc8e201d36ba9f5944fb48ab0b7924ef/charter.md",
+  "summary": "Set up Attestation & Evidence working group repo",
+  "pointers": [
+    {
+      "repo": "wg-attestation-and-evidence",
+      "commit_sha": "df353adefc8e201d36ba9f5944fb48ab0b7924ef",
+      "path": "charter.md",
+      "blob_sha": "abb70e9d5ab8befcf9b574d70aff4d302c7c5198",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

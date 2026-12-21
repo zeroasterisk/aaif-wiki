@@ -1,39 +1,46 @@
 ---
 type: guideline
-title: Blog Guidelines
-description: Editorial policies, contributor eligibility, intake workflows, and style
-  standards governing technical content on the AAIF blog.
-resource: https://github.com/aaif/foundation/pull/7
+title: Blog Guidelines and Content Intake Process
+description: Operational intake process, editorial criteria, and submission rules
+  for publishing technical content on aaif.io.
+resource: https://github.com/aaif/foundation/blob/8df4e5b4087f2dcd5fbc77b702f68b1fc7418693/policies-guidelines/blog-guidelines.md
 tags:
-- editorial
+- guidelines
 - blog
-- governance
+- editorial
+- publishing
+- community
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T07:32:19.310145+00:00'
+  at: '2026-12-21T19:03:38.678630+00:00'
 sources:
-- id: evt-foundation-pr-7
-  resource: https://github.com/aaif/foundation/pull/7
-  author: steveaaif
-  last_modified: '2026-10-02T13:02:30+00:00'
+- id: evt-foundation-file-d56154a3412d-c180d87c
+  resource: https://github.com/aaif/foundation/blob/8df4e5b4087f2dcd5fbc77b702f68b1fc7418693/policies-guidelines/blog-guidelines.md
+  author: Angie Jones
+  last_modified: '2026-05-13T11:27:17-07:00'
 ---
 
 # Overview
-The AAIF Blog Guidelines establish editorial policies, contributor requirements, and submission processes for publications on the Foundation's official blog.[^evt-foundation-pr-7] These rules preserve technical rigor, vendor neutrality, and consistency across community communications.
+The Agentic AI Foundation (AAIF) blog serves as a central hub for sharing technical articles, open-source project milestones, and community updates across the agentic ecosystem on aaif.io [^evt-foundation-file-d56154a3412d-c180d87c]. Publishing is owned and managed end-to-end by the Linux Foundation team, requiring community and member submissions to follow a structured intake and editorial review process [^evt-foundation-file-d56154a3412d-c180d87c].
 
 # Architecture / Specification
-Content submitted for publication must adhere to standardized editorial and typographic requirements:[^evt-foundation-pr-7]
-- **Typographic Conventions**: Article headings and titles must use sentence case and follow US English spelling.
-- **Evidence Standards**: Categorical claims must be supported by evidence; unsupported sweeping statements are prohibited.
-- **Attribution and Links**: Technical claims, external dependencies, and comparative references require primary-source linking.
-- **Naming Conventions**: References to working groups, projects, and standards must use official Foundation naming.
+Content submissions proceed through a multi-stage review workflow subject to specific contributor categories, review windows, and editorial standards [^evt-foundation-file-d56154a3412d-c180d87c].
+
+## Contributor Eligibility
+- Member Companies: Submissions must remain vendor-neutral and aligned with AAIF goals, allowing at most one to two closing sentences with a single external link [^evt-foundation-file-d56154a3412d-c180d87c].
+- Project Maintainers and Contributors: Content highlighting AAIF-hosted projects such as Model Context Protocol (MCP), goose, and AGENTS.md, including technical deep-dives and release updates [^evt-foundation-file-d56154a3412d-c180d87c].
+- Working Groups and Technical Committee: Official updates authored on behalf of technical working groups or the [Technical Committee](../governance/technical-committee.md) [^evt-foundation-file-d56154a3412d-c180d87c].
+- Community Contributors: Technical tutorials and ecosystem perspectives, capped at two accepted posts per month per contributor [^evt-foundation-file-d56154a3412d-c180d87c].
+- Event Participants: Recaps, learnings, and reflections from AAIF-sponsored events and hackathons [^evt-foundation-file-d56154a3412d-c180d87c].
+
+## Editorial Invariants and Timeline
+- Lead Time: Contributors must account for a minimum 2-week lead time for review, scheduling, and staging [^evt-foundation-file-d56154a3412d-c180d87c].
+- Neutrality and Tone: Content must avoid promotional messaging, unfair commercial amplification, or criticism of other open-source projects [^evt-foundation-file-d56154a3412d-c180d87c].
+- Originality: Articles must represent original work reflecting recent activity (generally within two months) and cannot be pre-published elsewhere [^evt-foundation-file-d56154a3412d-c180d87c].
+- Tooling: Submissions may be prepared and vetted using the [aaif-blog-guidelines skill](../skills/aaif-blog-guidelines.md) [^evt-foundation-file-d56154a3412d-c180d87c].
 
 # Lifecycle History
-Foundation PR #7 proposed explicit style guidance mandating sentence case, US English, primary-source citations, and official project naming conventions.[^evt-foundation-pr-7]
+The content intake process and editorial guidelines were formally documented and merged into the foundation governance repository under policies-guidelines/blog-guidelines.md [^evt-foundation-file-d56154a3412d-c180d87c].
 
-# References
-- Working Group: [Taxonomy and Landscape](../working-groups/taxonomy-and-landscape.md)
-- Design Standard: [Brand Guidelines](brand-guidelines.md)
-
-[^evt-foundation-pr-7]: https://github.com/aaif/foundation/pull/7
+[^evt-foundation-file-d56154a3412d-c180d87c]: https://github.com/aaif/foundation/blob/8df4e5b4087f2dcd5fbc77b702f68b1fc7418693/policies-guidelines/blog-guidelines.md

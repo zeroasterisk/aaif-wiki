@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-file-b33563055168-fbba48ee",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "README.md",
+  "title": "README.md",
+  "timestamp": "2026-12-16T16:54:58-05:00",
+  "author": "Dawn Wages",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/blob/df353adefc8e201d36ba9f5944fb48ab0b7924ef/README.md",
+  "summary": "Add mailing list",
+  "pointers": [
+    {
+      "repo": "wg-attestation-and-evidence",
+      "commit_sha": "df353adefc8e201d36ba9f5944fb48ab0b7924ef",
+      "path": "README.md",
+      "blob_sha": "fbba48eef4cbda49f4d5001b1fa94a04e99d7321",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

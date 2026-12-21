@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-pr-5",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "PR#5",
+  "title": "Add worked cases for retries after reply loss",
+  "timestamp": "2026-12-20T14:32:58Z",
+  "author": "jw-ond",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/5",
+  "summary": "Alongside #1 (AMEP), #2 (payment disputes) and #4 (local coding-agent outages), this adds a fourth domain to the assurance table in [aaif/working-group-proposals#6](https://github.com/aaif/working-group-proposals/issues/6). When an agent loses the reply to a business write, what ...",
+  "pointers": [],
+  "inline_text": "Alongside #1 (AMEP), #2 (payment disputes) and #4 (local coding-agent outages), this adds a fourth domain to the assurance table in [aaif/working-group-proposals#6](https://github.com/aaif/working-group-proposals/issues/6). When an agent loses the reply to a business write, what evidence distinguishes a retry from a legitimate second request?\n\nThe worked example follows a refund from the agent's log to the target's registration and ledger, then considers what each side knew when a fresh attempt arrived. It adds one guidance document. It proposes no new format, normative retry policy or change to a hosted project.\n\n**Proposed conclusion**\n\nA fresh attempt ID cannot establish a second business intent. In this example the target holds a matching request while the first outcome is unresolved. A matching posting rules out a repeat. Definitive closure without execution allows one retry. A different order with its own approval can proceed even when the payee and amount are identical.\n\n**Evidence and replay**\n\nThe document pins synthetic vectors from [Ambit](https://github.com/ambit-protocol/ambit), an open verification profile for single-action receipts. It includes SHA-256 checks, offline commands and expected results for 11 existing controls and 11 illustrative scenarios. The scenarios assume independent target records and simulate admission decisions. Signature checks make the signed records tamper-evident on connected tool paths. They say nothing about agent safety or writes elsewhere.\n\n**Questions for review**\n\n- What could resolve the hold if the target supplies no independent readback?\n- How can a reviewer establish that the first attempt can no longer post to a delayed ledger?\n- Which records distinguish a revised order from a separately approved second effect?\n\nI request review from a working-group chair, particularly on the distinction between observing one posting and having enough evidence to admit another write.",
+  "labels": []
+}

@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-file-24e1b9b7651b-f27dd5f9",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "ONBOARDING.md",
+  "title": "ONBOARDING.md",
+  "timestamp": "2026-12-16T16:54:58-05:00",
+  "author": "Dawn Wages",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/blob/df353adefc8e201d36ba9f5944fb48ab0b7924ef/ONBOARDING.md",
+  "summary": "Add mailing list",
+  "pointers": [
+    {
+      "repo": "wg-attestation-and-evidence",
+      "commit_sha": "df353adefc8e201d36ba9f5944fb48ab0b7924ef",
+      "path": "ONBOARDING.md",
+      "blob_sha": "f27dd5f932c7112b0b490bbea5f895601f479fd2",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

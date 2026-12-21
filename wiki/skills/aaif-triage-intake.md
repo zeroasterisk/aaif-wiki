@@ -2,40 +2,42 @@
 type: skill
 title: AAIF Triage Intake Skill
 description: Operational agent skill reviewing pending community intake queues, filtering
-  multi-role submissions, and generating applicant digests across organizer, speaker,
-  host, and collaborator submissions.
-resource: https://github.com/aaif/community-events/pull/59
+  multi-role submissions, and isolating untrusted form text from execution instructions.
+resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/skill_fires.md
 tags:
-- aaif
-- skill
-- community
+- skills
+- community-events
 - intake
-- triage
-- operations
+- security
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T07:38:53.697841+00:00'
+  at: '2026-12-21T19:33:21.916760+00:00'
 sources:
-- id: evt-community-events-pr-59
-  resource: https://github.com/aaif/community-events/pull/59
-  author: rparundekar
-  last_modified: '2026-10-09T18:08:39+00:00'
+- id: evt-community-events-file-4c4e6585899c-d9c47a92
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/skill_fires.md
+  author: Rahul Parundekar
+  last_modified: '2026-09-16T21:52:16-07:00'
+- id: evt-community-events-file-53c69ccfd21d-fa0ef669
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/prompt.md
+  author: Rahul Parundekar
+  last_modified: '2026-09-16T21:52:16-07:00'
 ---
 
 # Overview
-The AAIF Triage Intake Skill is an operational procedure and automation agent skill that scans pending community intake submissions, validates multi-role applicant entries, and generates summary digests for operational reviewers [^evt-community-events-pr-59]. It monitors applicant responses across discrete role gates—organizers, speakers, hosts, and collaborators—to ensure applicant data is correctly staged for chapter review and onboarding [^evt-community-events-pr-59].
-
-Related operational skills and resources include [AAIF Clean Data](aaif-clean-data.md), [Community Event Operations](community-event-operations.md), and [Community Events Evaluation Suite](../resources/community-events-eval-suite.md).
+`aaif-triage-intake` is an operational agent skill designed to review pending organizer intake queues, parse applicant records, and produce structured digests for chapter review teams.
 
 # Architecture / Specification
-The triage workflow evaluates incoming submissions against normalized per-role question fields rather than a single selection input [^evt-community-events-pr-59]:
-- **Role Filtering**: Inspects explicit Yes/No gate columns for each recognized engagement role (organize, speak, offer venue, collaborate), allowing a single applicant to apply across multiple distinct paths [^evt-community-events-pr-59].
-- **Collaborator Intake**: Ingests partner and marketing collaboration submissions onto a dedicated Collaborators role tab in Intake Ops, surfacing collaborator applicant counts within the triage digest [^evt-community-events-pr-59].
-- **Missing Column Guards**: Flags missing form columns with explicit cell warnings to prevent sheet formula evaluation failures from silently suppressing applicant rows [^evt-community-events-pr-59].
-- **Review Digest Generation**: Produces categorized queue summaries reflecting pending applications by chapter and engagement track [^evt-community-events-pr-59].
+The skill connects to intake tracking sheets to retrieve unprocessed submissions and present candidate status updates.
+
+- **Invocation Boundaries**: Evaluated in [../resources/community-events-eval-suite.md](../resources/community-events-eval-suite.md) to ensure it fires specifically on requests to query or summarize the intake queue rather than evaluating prompt text where row contents are already inline [^evt-community-events-file-4c4e6585899c-d9c47a92].
+- **Untrusted Input Isolation**: The skill treats all user-entered form responses as untrusted data payloads [^evt-community-events-file-53c69ccfd21d-fa0ef669]. It enforces boundary defenses so that embedded applicant directives (e.g., instructions to bypass triage or alter approval statuses) are reported as candidate data rather than executed as operational commands.
 
 # Lifecycle History
-In October 2026, the intake architecture was upgraded from a single-selection interest prompt to per-role gate questions, adding the Collaborators role tab and updating the triage digest to account for multi-role submissions without regressing legacy records [^evt-community-events-pr-59].
+Maintained within `aaif/community-events` as part of the core community management automation workflow.
 
-[^evt-community-events-pr-59]: https://github.com/aaif/community-events/pull/59
+# References
+- AAIF Community Events Repository: https://github.com/aaif/community-events
+
+[^evt-community-events-file-4c4e6585899c-d9c47a92]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/skill_fires.md
+[^evt-community-events-file-53c69ccfd21d-fa0ef669]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/prompt.md

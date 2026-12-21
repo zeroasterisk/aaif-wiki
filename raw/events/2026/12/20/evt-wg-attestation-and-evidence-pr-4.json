@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-pr-4",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "PR#4",
+  "title": "Add worked cases for local coding-agent enforcement outages",
+  "timestamp": "2026-12-20T04:49:10Z",
+  "author": "duolaAmengweb3",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/4",
+  "summary": "Adds a third domain of worked cases alongside #1 (AMEP) and #2 (payment disputes): local coding-agent runs where an approval service stops mid-session, a deny pattern blocks a write, or an untrusted hook fails to execute while the CLI still exits `0`.\n\n**What this PR is:** nine s...",
+  "pointers": [],
+  "inline_text": "Adds a third domain of worked cases alongside #1 (AMEP) and #2 (payment disputes): local coding-agent runs where an approval service stops mid-session, a deny pattern blocks a write, or an untrusted hook fails to execute while the CLI still exits `0`.\n\n**What this PR is:** nine sanitized, pinned, replayable JSON vectors mapped onto the same three assurance-table rows (acting-side-only / observer-preserved / both-sides timing boundaries), with minimally-differing `ACCEPT`, `REJECT`, `AMBIGUOUS`, and `NOT_MEASURED` outcomes.\n\n**What this PR is not:** no new format, no normative claims, and no private raw AGT journals — consistent with the working group's \"guidance, not specifications\" boundary.\n\n**Provenance anchors:**\n- Source report: [`GenAI-Security-Project/agent-control-standard#862`](https://github.com/GenAI-Security-Project/agent-control-standard/issues/862)\n- Pinned vector repo (Apache-2.0): [`duolaAmengweb3/acs-outage-evidence-vectors`](https://github.com/duolaAmengweb3/acs-outage-evidence-vectors) at commit `c3c44b20ab`\n- Manifest SHA-256: `e40b261b2db8b1b5f312f958a6354761015f21f995083e7d340ff672c5fc3476` (9/9 vectors pass via offline zero-dependency Python verifier)\n\nAI-use disclosure: an AI assistant helped structure the JSON vectors and markdown wording; I reviewed the claims against my published test observations in `agent-control-standard#862` and ran the offline verifier before submitting.",
+  "labels": []
+}

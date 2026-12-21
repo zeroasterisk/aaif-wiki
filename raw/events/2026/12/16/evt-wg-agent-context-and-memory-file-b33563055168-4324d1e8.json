@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-agent-context-and-memory-file-b33563055168-4324d1e8",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-agent-context-and-memory",
+  "reference_id": "README.md",
+  "title": "README.md",
+  "timestamp": "2026-12-16T17:26:07-05:00",
+  "author": "Dawn Wages",
+  "url": "https://github.com/aaif/wg-agent-context-and-memory/blob/f61678cc9cc5661669053d77c0656510e9fa2675/README.md",
+  "summary": "Add Discord channel link",
+  "pointers": [
+    {
+      "repo": "wg-agent-context-and-memory",
+      "commit_sha": "f61678cc9cc5661669053d77c0656510e9fa2675",
+      "path": "README.md",
+      "blob_sha": "4324d1e860321d9d18f4cc3fd5fa4ea4f7dbc7c8",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

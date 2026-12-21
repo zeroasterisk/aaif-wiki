@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-observability-and-traceability-file-1eabacd88449-ec388b3e",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-observability-and-traceability",
+  "reference_id": "scripts/meeting-minutes/README.md",
+  "title": "README.md",
+  "timestamp": "2026-12-17T08:57:20Z",
+  "author": "Pavan Sudheendra",
+  "url": "https://github.com/aaif/wg-observability-and-traceability/blob/2f69c870d5f6d8ede852e5c956fe96127a247414/scripts/meeting-minutes/README.md",
+  "summary": "feat: add reusable WG toolkit and date-driven minutes generator (#63)",
+  "pointers": [
+    {
+      "repo": "wg-observability-and-traceability",
+      "commit_sha": "2f69c870d5f6d8ede852e5c956fe96127a247414",
+      "path": "scripts/meeting-minutes/README.md",
+      "blob_sha": "ec388b3eba825d67939f2238d8b726d49ae8e34d",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

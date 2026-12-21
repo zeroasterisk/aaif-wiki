@@ -2,44 +2,55 @@
 type: standard
 title: Agent Identity Primitives
 description: Specification defining agent identity attestation models, evidence layers,
-  and delegation chain semantics rooted in verifiable principals.
-resource: https://github.com/aaif/wg-identity-and-trust/issues/36
+  and delegation chain semantics.
+resource: https://github.com/aaif/wg-identity-and-trust/issues/26
 tags:
 - identity
-- primitives
+- attestation
 - delegation
-- principal
+- aaif-standard
+- security
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T08:07:01.089064+00:00'
+  at: '2026-12-21T20:08:03.147180+00:00'
 sources:
-- id: evt-wg-identity-and-trust-issue-36
-  resource: https://github.com/aaif/wg-identity-and-trust/issues/36
-  author: MarcMolas
-  last_modified: '2026-12-10T19:24:58+00:00'
+- id: evt-wg-identity-and-trust-issue-26
+  resource: https://github.com/aaif/wg-identity-and-trust/issues/26
+  author: tejaduggaraju
+  last_modified: '2026-11-12T00:46:14+00:00'
+- id: evt-wg-identity-and-trust-issue-28
+  resource: https://github.com/aaif/wg-identity-and-trust/issues/28
+  author: tejaduggaraju
+  last_modified: '2026-11-12T00:42:56+00:00'
 ---
 
 # Overview
-
-The Agent Identity Primitives specification establishes cryptographic standards, attestation frameworks, and lifecycle bounds linking autonomous agents to accountable principals [^evt-wg-identity-and-trust-issue-36]. Developed by the [../working-groups/identity-and-trust.md](../working-groups/identity-and-trust.md) Working Group, it specifies how agents claim, delegate, verify, and revoke authority without leaking confidential identity markers.
+The Agent Identity Primitives specification establishes vendor-neutral standards, attestation structures, and delegation semantics tailored to autonomous AI agents and dynamic delegation chains. Unlike static service identities or direct human sessions, agent identity must account for runtime reasoning paths, automated subagent creation, and variable operating authority across heterogeneous trust domains.
 
 # Architecture / Specification
 
-### Principal Identity Resolution
-When relying parties verify that an authorized [../taxonomy/principal.md](../taxonomy/principal.md) exists without learning the principal's explicit identity, resolution is restricted to the issuing root authority or its designated resolution surrogate [^evt-wg-identity-and-trust-issue-36]. All identity resolution requests must follow a published process and create an auditable record documenting the requester and legal basis.
+## Attestation Types and Evidence Layering
+The primitive defines six core attestation classifications that support an agent's operational claims [^evt-wg-identity-and-trust-issue-26]:
+1. **Identity Attestation**: The foundational credential presented by an agent to authenticate against relying parties, signed by an authority traceable to a trust anchor.
+2. **Provenance Attestation**: Cryptographic assertions establishing the origin, build lineage, and source material of the agent artifact.
+3. **Software Attestation**: Measurement verifying that the currently executing agent binary or harness matches the approved provenance baseline.
+4. **Environment and Hardware Attestation**: Hardware-rooted measurements establishing platform authenticity and execution isolation.
+5. **Approval Attestation**: Records of explicit decisions granted by authorized human principals or policies for designated operations.
+6. **Intervention Attestation**: Historical logs recording direct configuration updates, operational overrides, or human-in-the-loop intercessions.
 
-### Verification Lapse and Cascade Revocation
-Delegation trust chains mandate strict cascade requirements upon root verification invalidation [^evt-wg-identity-and-trust-issue-36]:
-- **Lapse Propagation**: If a root authority revokes verification of a principal or verification lapses, all downstream authority granted across the agent delegation tree must terminate within a declared temporal bound.
-- **Blinded Verification**: Relying parties must be capable of verifying principal standing at execution time without sending identifiers that disclose to the root authority which relying party is auditing which principal.
+Working group deliberations model provenance, software, and hardware attestations as cumulative input evidence evaluated by an issuer prior to granting an identity attestation [^evt-wg-identity-and-trust-issue-26]. In contrast, approval and intervention attestations function as runtime behavioral records rather than inputs to identity issuance [^evt-wg-identity-and-trust-issue-26].
 
-### Cross-Domain Unlinkability
-Selective disclosure mechanisms must prevent collusion across distinct relying parties [^evt-wg-identity-and-trust-issue-36]. Agent presentations presented across different trust domains cannot share common identifiers, public signature components, cryptographic salts, keys, or status indices derived from the principal, sharing only the root authority identity and public system parameters.
+## Agentic Gaps in Delegation Standards
+Standard delegation mechanisms (such as RFC 8693 token exchange) exhibit vulnerabilities that are amplified by agentic execution characteristics [^evt-wg-identity-and-trust-issue-28]:
+- **Chain Length and Depth**: Autonomous agents instantiate [subagents](../taxonomy/subagent.md) and invoke remote agents, generating delegation chains significantly longer than conventional client-service models.
+- **Dynamic Runtime Trajectories**: Delegation paths are formed nondeterministically during autonomous task execution rather than statically verified at design time.
+- **Zero Human Oversight Latency**: Autonomous workflows operate without human intervention gates, meaning windows between revocation signals and execution must be minimized to prevent irreversible side effects.
+- **Unpredictable Tool and Resource Consumption**: An agent's accessed resources cannot be predicted from code inspections alone, requiring verifiable authority boundaries and verifiable runtime provenance.
 
 # Lifecycle History
+- **Draft v0.1**: Initial primitives draft established six attestation classifications and baseline delegation gap analysis.
+- **Working Group Inquiries**: Open issues raised by the [Identity and Trust Working Group](../working-groups/identity-and-trust.md) address pre-issuance evidence requirements, attestation layering [^evt-wg-identity-and-trust-issue-26], and agent-specific amplification of delegation gaps [^evt-wg-identity-and-trust-issue-28].
 
-- **2026-11-05**: Initial baseline stabilized on working branches prior to Technical Committee review.
-- **2026-12-18**: Issue #36 introduced architectural refinements on principal resolution privacy, withdrawal cascade bounds, and anti-correlation constraints across relying parties [^evt-wg-identity-and-trust-issue-36].
-
-[^evt-wg-identity-and-trust-issue-36]: https://github.com/aaif/wg-identity-and-trust/issues/36
+[^evt-wg-identity-and-trust-issue-26]: aaif/wg-identity-and-trust issue #26, "Attestation: where does the evidence for an identity attestation come from, and how do the six types relate?".
+[^evt-wg-identity-and-trust-issue-28]: aaif/wg-identity-and-trust issue #28, "Suggestion: highlight why the Section 4 gaps are more urgent for agents".

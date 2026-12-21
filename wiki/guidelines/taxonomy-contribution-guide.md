@@ -1,37 +1,40 @@
 ---
 type: guideline
 title: Taxonomy Contribution Guide
-description: Authoring standards, SKOS-Lite schema specifications, and CI verification
-  workflows for AAIF taxonomy and landscape contributions.
-resource: https://github.com/aaif/ws-taxonomy-landscape/blob/719905a88f11ab6846080313dfe4b8c423411235/.github/workflows/validate-taxonomy.yml
+description: Operational contribution workflow, approval rules, schema validation,
+  and relational attributes governing the AAIF unified terminology catalog.
+resource: https://github.com/aaif/ws-taxonomy-landscape/pull/119
 tags:
 - guideline
 - taxonomy
-- contribution
-- ci-cd
+- governance
+- schema
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T07:58:56.644110+00:00'
+  at: '2026-12-21T20:25:09.013546+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-file-eda84dd4e776-75f907b5
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/719905a88f11ab6846080313dfe4b8c423411235/.github/workflows/validate-taxonomy.yml
-  author: Matt Lee
-  last_modified: '2026-11-15T16:56:33-08:00'
-- id: evt-ws-taxonomy-landscape-pr-107
-  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/107
-  author: mr-lee
-  last_modified: '2026-11-16T00:56:34+00:00'
+- id: evt-ws-taxonomy-landscape-pr-119
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/119
+  author: julianna-ciq
+  last_modified: '2026-12-21T16:58:11+00:00'
 ---
 
 # Overview
-The Taxonomy Contribution Guide defines authoring conventions, metadata requirements, and automated validation procedures for submitting terms to the AAIF taxonomy repository.[^evt-ws-taxonomy-landscape-file-eda84dd4e776-75f907b5] Maintained by the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md), the guide enforces consistency across SKOS-Lite vocabularies and ensures all submitted definitions satisfy strict structural validation before landing on the protected main branch.[^evt-ws-taxonomy-landscape-file-eda84dd4e776-75f907b5]
+The Taxonomy Contribution Guide defines the authoring standards, schema constraints, validation rules, and lifecycle procedures for submitting terms to the Agentic AI Foundation taxonomy catalog.[^evt-ws-taxonomy-landscape-pr-119] Maintained by the Taxonomy and Landscape workstream (../working-groups/taxonomy-and-landscape.md), the guide ensures consistent conceptual categorization across Foundation deliverables.[^evt-ws-taxonomy-landscape-pr-119]
 
 # Architecture / Specification
-To protect maintainer resources and CI infrastructure while preventing malformed taxonomy entries from merging, the verification pipeline implements explicit execution safeguards:[^evt-ws-taxonomy-landscape-file-eda84dd4e776-75f907b5]
-- **Review-Gated Triggers**: CI does not trigger automatically on arbitrary outside pushes. Instead, execution requires maintainer review via `pull_request_review` events or manual `workflow_dispatch`, preventing compute-abuse from unreviewed pull requests.[^evt-ws-taxonomy-landscape-file-eda84dd4e776-75f907b5]
-- **Merge-Ref Validation**: The CI job explicitly checks out the merge reference (`refs/pull/<PR>/merge`) rather than the pull request head SHA.[^evt-ws-taxonomy-landscape-file-eda84dd4e776-75f907b5][^evt-ws-taxonomy-landscape-pr-107] This ensures the test validates the exact tree state that would land on `main`, preventing failures where older PR branches lack dependency lockfiles (`package-lock.json`).[^evt-ws-taxonomy-landscape-pr-107]
-- **Execution Boundaries**: Validation steps execute within a 5-minute timeout with concurrency cancellation enabled for superseded runs, running `npm ci --ignore-scripts` and `npm run check` over the JSON data corpus.[^evt-ws-taxonomy-landscape-file-eda84dd4e776-75f907b5]
+Taxonomy submissions are validated against a formal JSON schema enforced via automated repository checks. Key metadata requirements include unique term identifiers, unambiguous definitions, authoritative domain classifications, and relational cross-references.[^evt-ws-taxonomy-landscape-pr-119]
 
-[^evt-ws-taxonomy-landscape-file-eda84dd4e776-75f907b5]: https://github.com/aaif/ws-taxonomy-landscape/blob/719905a88f11ab6846080313dfe4b8c423411235/.github/workflows/validate-taxonomy.yml
-[^evt-ws-taxonomy-landscape-pr-107]: https://github.com/aaif/ws-taxonomy-landscape/pull/107
+### Relational Attributes
+In addition to hierarchical mappings (`broader`, `narrower`) and related associations (`related`), the schema supports contrast definitions via the `contrastsWith` field:[^evt-ws-taxonomy-landscape-pr-119]
+- **String Array Notation**: Declares simple polar or contrasting terms without narrative qualifiers.[^evt-ws-taxonomy-landscape-pr-119]
+- **Object Array Notation**: Encodes structured contrast pairs containing both the target `term` identifier and an explicit `contrastDescription` detailing subtle semantic boundaries, such as distinguishing required operational intervention in Human-in-the-Loop from optional oversight in Human-on-the-Loop.[^evt-ws-taxonomy-landscape-pr-119]
+
+# Lifecycle History
+In late 2026, PR #119 introduced the enhanced `contrastsWith` union schema and viewer integration to clarify opposing terms and easily conflated concepts across working group boundaries.[^evt-ws-taxonomy-landscape-pr-119]
+
+# References
+- [WS Taxonomy Landscape PR #119: Define contrastsWith](https://github.com/aaif/ws-taxonomy-landscape/pull/119)
+
+[^evt-ws-taxonomy-landscape-pr-119]: https://github.com/aaif/ws-taxonomy-landscape/pull/119

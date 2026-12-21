@@ -1,37 +1,54 @@
 ---
 type: skill
-title: Working Group Meeting Notes Skill
-description: Procedural agent skill transforming meeting transcripts and AI summaries
-  into standardized AAIF working group minutes.
-resource: https://github.com/aaif/working-group-chairs/pull/2
+title: AAIF Working Group Meeting Notes Skill
+description: Procedural agent skill authoring standardized AAIF working group meeting
+  notes from transcripts and AI summaries under strict provenance and formatting rules.
+resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-meeting-notes/SKILL.md
 tags:
-- governance
-- operations
 - skills
-- templates
+- working-groups
+- governance
+- meeting-notes
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T07:35:36.862679+00:00'
+  at: '2026-12-21T19:46:30.463637+00:00'
 sources:
-- id: evt-working-group-chairs-pr-2
-  resource: https://github.com/aaif/working-group-chairs/pull/2
-  author: awfrazer
-  last_modified: '2026-10-07T07:34:57+00:00'
+- id: evt-working-group-chairs-file-fc8df0f0524f-110370cf
+  resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-meeting-notes/SKILL.md
+  author: Alex Frazer
+  last_modified: '2026-10-01T20:34:02-04:00'
 ---
 
 # Overview
-The `aaif-wg-meeting-notes` skill is a procedural automation workflow that synthesizes raw video conference transcripts and AI-generated summaries into standardized AAIF working group minutes[^evt-working-group-chairs-pr-2]. Generalized from prompt routines originally authored by the [`../working-groups/security-and-privacy.md`](../working-groups/security-and-privacy.md) working group, the skill provides a reusable packaging format for chairs across all Foundation bodies[^evt-working-group-chairs-pr-2].
+
+The AAIF Working Group Meeting Notes skill (`aaif-wg-meeting-notes`) is a procedural agent skill designed to synthesize and standardize meeting records for AAIF working group chairs [^evt-working-group-chairs-file-fc8df0f0524f-110370cf]. It ingests raw meeting artifacts—specifically AI-generated summaries, audio or video recording links, and transcripts—and formats them according to the standardized chair template [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
+
+To ensure auditability and factual accuracy, the skill operates with model invocation disabled (`disable-model-invocation: true`), enforcing deterministic script-like transformation rather than autonomous delegation [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
 
 # Architecture / Specification
-Packaged in accordance with the [`../standards/agent-skills.md`](../standards/agent-skills.md) convention, the skill directory contains two core components[^evt-working-group-chairs-pr-2]:
 
-- **`SKILL.md`**: Encapsulates operational guidance directing the agent to parse discussion transcripts, filter conversational tangents, and extract formal outcomes[^evt-working-group-chairs-pr-2].
-- **`template.md`**: Enforces a rigid output schema requiring discrete sections for topics discussed, consensus decisions, reviewed deliverables, assigned action items, and canonical links to meeting recordings, summaries, and raw transcripts[^evt-working-group-chairs-pr-2].
+## Input Schema and Validation
 
-Operationally, the skill relies on explicit progressive disclosure, remaining inactive until directly invoked by the chair or operator in prompt context (e.g., requesting notes generation by naming the skill explicitly)[^evt-working-group-chairs-pr-2].
+The skill mandates several required fields prior to processing [^evt-working-group-chairs-file-fc8df0f0524f-110370cf]:
+- **Working group name**: Full official working group identifier (for example, Security and Privacy Working Group).
+- **Meeting date**: Formatted strictly as ISO `YYYY-MM-DD`.
+- **Artifact links**: URLs pointing to AI summary, transcript, and session recording.
+- **Source text**: Unabridged transcript and AI-generated summary content.
 
-# Lifecycle History
-- **PR #2 (`aaif/working-group-chairs`)**: Submitted as a shared governance skill generalized from Security & Privacy WG operational prompts[^evt-working-group-chairs-pr-2].
+## Transformation and Verification Rules
 
-[^evt-working-group-chairs-pr-2]: https://github.com/aaif/working-group-chairs/pull/2
+Execution is bound by strict invariant rules [^evt-working-group-chairs-file-fc8df0f0524f-110370cf]:
+- **Transcript primacy**: When an AI-generated summary and the raw transcript conflict, the transcript is treated as ground truth [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
+- **Consensus verification for decisions**: A statement may only be classified under Decisions if the transcript demonstrates active consensus during the session [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
+- **Deliverable vs. Action Item separation**: Tangible work products (specifications, reports, architectural documents) are recorded as Deliverables, whereas individual operational tasks are marked as Action Items [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
+- **Prohibition on invented metadata**: Action item owners and due dates must never be hallucinated; unstated attributes default to `TBD` [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
+- **Empty section handling**: Vacant sections must be explicitly recorded as `- None` to prevent ambiguous omissions [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
+
+## Related Concepts
+
+- [Working Group Reporting Template](../guidelines/working-group-reporting-template.md)
+- [Taxonomy & Landscape Meeting Notes](../guidelines/taxonomy-landscape-meeting-notes.md)
+- [Working Group Monthly Report Skill](aaif-wg-monthly-report.md)
+
+[^evt-working-group-chairs-file-fc8df0f0524f-110370cf]: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-meeting-notes/SKILL.md

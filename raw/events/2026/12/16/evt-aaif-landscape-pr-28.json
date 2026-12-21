@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-aaif-landscape-pr-28",
+  "source_type": "pull_request",
+  "lifecycle": "merged",
+  "repository": "aaif/aaif-landscape",
+  "reference_id": "PR#28",
+  "title": "Audit for current AAIF membership",
+  "timestamp": "2026-12-16T23:56:32Z",
+  "author": "sboysel",
+  "url": "https://github.com/aaif/aaif-landscape/pull/28",
+  "summary": "Addresses #27 . Using the [manual audit](https://docs.google.com/spreadsheets/d/1k5xKcz9Qoa_aEIY3WFS_PJaHGOZcpT0qWkQfwLvZmG8/edit?gid=809910718#gid=809910718) referenced in the issue, current public facing member list https://aaif.io/members, and the internal membership database ...",
+  "pointers": [],
+  "inline_text": "Addresses #27 . Using the [manual audit](https://docs.google.com/spreadsheets/d/1k5xKcz9Qoa_aEIY3WFS_PJaHGOZcpT0qWkQfwLvZmG8/edit?gid=809910718#gid=809910718) referenced in the issue, current public facing member list https://aaif.io/members, and the internal membership database to reconcile the member section of the landscape.\r\n\r\nPreview: https://aaif.landscape2.io/?overlay-data=https://raw.githubusercontent.com/sboysel/aaif-landscape/fix/missing-member-logos/landscape.yml&overlay-settings=https://raw.githubusercontent.com/sboysel/aaif-landscape/fix/missing-member-logos/settings.yml&overlay-logos=https://raw.githubusercontent.com/sboysel/aaif-landscape/fix/missing-member-logos/hosted_logos&group=members\r\n\r\n**Remaining issues:**\r\n\r\n1. **Missing landscape logo (24)**\r\n    - Gold (2): Adobe Inc.; Apple Inc.\r\n    - Silver (15): .au Domain Administration Ltd.; Accr8; AgentCat, Inc.; Agentic Data Intelligence SA; Choreo Labs; Contoro Robotics; Known Systems AI, Inc.; MCP Manager by Usercentrics; MCPJam; Moyai; openagents; Qodo; Revenium; Sapiom - Powering the AI agent economy; Shanghai Droi Technology Co., Ltd.\r\n    - Associate (7): 3 Percent Club; Commerce Operations Foundation; Indira University; Soundboard; THE GEOSTRATA; The UOR Foundation; Tyche Institute.\r\n2. **Missing Crunchbase URL among listed members (14)**\r\n    - Silver (5): Alice; Nexus Co.,Ltd; Ora; Spellguard; TokenSpark.\r\n    - Associate (9): Astron SkillHub; Center for Democracy & Technology; L'Autre Intelligence & Nous; LightSeek Foundation; Technology For Development Nepal; The Agentic State; The VettID Project; TrustLayer Foundation; 臺灣區塊鏈愛好者協會 (Taiwan Association for Blockchain Ecosystem Innovation, TABEI).\r\n\r\n**Next steps:** Automate this. Set up a runner to poll the internal membership database and open PRs for member changes.\r\n\r\nCC: @maniksurtani",
+  "labels": []
+}

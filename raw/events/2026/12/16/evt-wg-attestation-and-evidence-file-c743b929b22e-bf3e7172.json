@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-file-c743b929b22e-bf3e7172",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "AGENDA.md",
+  "title": "AGENDA.md",
+  "timestamp": "2026-12-16T16:48:09-05:00",
+  "author": "Dawn Wages",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/blob/df353adefc8e201d36ba9f5944fb48ab0b7924ef/AGENDA.md",
+  "summary": "Set up Attestation & Evidence working group repo",
+  "pointers": [
+    {
+      "repo": "wg-attestation-and-evidence",
+      "commit_sha": "df353adefc8e201d36ba9f5944fb48ab0b7924ef",
+      "path": "AGENDA.md",
+      "blob_sha": "bf3e7172560a17054e7d23a89c8e9cc14b7da389",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

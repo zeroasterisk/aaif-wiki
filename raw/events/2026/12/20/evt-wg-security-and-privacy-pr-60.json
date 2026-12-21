@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-pr-60",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "PR#60",
+  "title": "Section 2: document origin-scoped local credential proxy for workstation agents",
+  "timestamp": "2026-12-20T04:30:54Z",
+  "author": "duolaAmengweb3",
+  "url": "https://github.com/aaif/wg-security-and-privacy/pull/60",
+  "summary": "Adds local-first and developer-workstation credential-proxy guidance to Section 2 Pattern 3 in `deliverables/DRAFT-agentic-ai-security-best-practices-guide.md`, adds the matching row to the blast-radius decision table, and updates the last-modified date in `deliverables/README.md...",
+  "pointers": [],
+  "inline_text": "Adds local-first and developer-workstation credential-proxy guidance to Section 2 Pattern 3 in `deliverables/DRAFT-agentic-ai-security-best-practices-guide.md`, adds the matching row to the blast-radius decision table, and updates the last-modified date in `deliverables/README.md`.\n\nCloses #59.\n\nAI-use disclosure: an AI assistant helped draft the wording, and I reviewed the final text against repository conventions and issue #59 before submitting.",
+  "labels": []
+}

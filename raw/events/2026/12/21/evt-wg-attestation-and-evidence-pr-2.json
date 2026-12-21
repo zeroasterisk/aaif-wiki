@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-pr-2",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "PR#2",
+  "title": "Add worked cases for payment and commerce disputes",
+  "timestamp": "2026-12-21T12:30:08Z",
+  "author": "holistis",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/2",
+  "summary": "Offers a second domain of worked cases alongside #1 (AMEP, Correctover): payment receipts for agentic commerce, where the open question per the proposal is \"what each side would need to see in disputes and refusals.\"\n\nThis maps existing, pinned, replayable vectors from two of my ...",
+  "pointers": [],
+  "inline_text": "Offers a second domain of worked cases alongside #1 (AMEP, Correctover): payment receipts for agentic commerce, where the open question per the proposal is \"what each side would need to see in disputes and refusals.\"\n\nThis maps existing, pinned, replayable vectors from two of my own projects onto the same three assurance-table rows the AMEP contribution used:\n\n- Row 1 (acting-side-only): a receipt with one signature family quietly stripped, from `pq-receipt-vectors`.\n- Row 2 (observer-preserved): whether a receipt opens on the correct on-chain settlement, including the honest AMBIGUOUS/NOT MEASURED outcomes, from `agent-receipt-verify`.\n- Row 3 (timing/both sides): same payment attempt or a new one, from a dedup-key question that came up live in x402-foundation/x402#2833 this month.\n\nI am not proposing myself as the \"Agentic Commerce\" sibling-WG contact named in the proposal's overlap table (still marked to be proposed there). This is offered as citable material for that half-page, or simply as a second worked example for the assurance table, whichever is useful. Each row cites the exact vector file name so it can be checked against the source repo, same as #1.\n\nNo new format, no normative claims.",
+  "labels": []
+}
