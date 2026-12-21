@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-agent-context-and-memory-file-6fa126354b0b-bad96e36",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-agent-context-and-memory",
+  "reference_id": "meeting-notes/TEMPLATE.md",
+  "title": "TEMPLATE.md",
+  "timestamp": "2026-12-16T17:17:55-05:00",
+  "author": "Dawn Wages",
+  "url": "https://github.com/aaif/wg-agent-context-and-memory/blob/f61678cc9cc5661669053d77c0656510e9fa2675/meeting-notes/TEMPLATE.md",
+  "summary": "Set up Agent Context and Memory working group repo",
+  "pointers": [
+    {
+      "repo": "wg-agent-context-and-memory",
+      "commit_sha": "f61678cc9cc5661669053d77c0656510e9fa2675",
+      "path": "meeting-notes/TEMPLATE.md",
+      "blob_sha": "bad96e36ec355099e644617a64737170111ba6d6",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

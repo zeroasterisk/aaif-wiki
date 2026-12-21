@@ -1,55 +1,46 @@
 ---
 type: resource
 title: Agentic Commerce Capability Map
-description: Protocol-neutral reference framework defining functional capabilities,
-  payment rail decompositions, and lifecycle checkpoints across commercial agent interactions.
-resource: https://github.com/aaif/wg-agentic-commerce/pull/13
+description: Protocol-neutral reference framework mapping functional capabilities
+  across product discovery, exclusive pre-checkout holds, checkout negotiation, and
+  allocation evidence.
+resource: https://github.com/aaif/wg-agentic-commerce/issues/15
 tags:
 - commerce
 - capability-map
-- specifications
-- booked-services
+- checkout
+- protocols
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T08:07:01.089064+00:00'
+  at: '2026-12-21T20:20:34.446909+00:00'
 sources:
-- id: evt-wg-agentic-commerce-pr-13
-  resource: https://github.com/aaif/wg-agentic-commerce/pull/13
-  author: smcd
-  last_modified: '2026-12-13T22:38:03+00:00'
-- id: evt-wg-agentic-commerce-pr-14
-  resource: https://github.com/aaif/wg-agentic-commerce/pull/14
-  author: saschawitaseck
-  last_modified: '2026-12-10T12:43:56+00:00'
+- id: evt-wg-agentic-commerce-issue-15
+  resource: https://github.com/aaif/wg-agentic-commerce/issues/15
+  author: Anaciber
+  last_modified: '2026-12-15T18:56:53+00:00'
 ---
 
 # Overview
-
-The Agentic Commerce Capability Map is a protocol-neutral reference framework maintained by the [../working-groups/agentic-commerce.md](../working-groups/agentic-commerce.md) Working Group [^evt-wg-agentic-commerce-pr-14]. It decomposes end-to-end commercial workflows into granular capabilities, mapping requirements across candidate protocols including UCP, ACP, AP2, and vertical-specific standards.
+The Agentic Commerce Capability Map is a protocol-neutral reference matrix developed by the `../working-groups/agentic-commerce.md` to catalog functional requirements and structural gaps across agentic transactions. It spans the commercial lifecycle from intent elicitation and product discovery to pre-checkout resource reservation, `../taxonomy/agentic-checkout.md`, `../taxonomy/delegated-payment.md`, and post-purchase reconciliation.[^evt-wg-agentic-commerce-issue-15]
 
 # Architecture / Specification
+The capability map identifies functional capabilities, lifecycle phases, representative artifacts, and open protocol design questions across multi-agent commercial workflows.
 
-### Booked Services Lifecycle (S1–S6)
-A dedicated capability matrix maps service bookings where resource holds precede final payment and can undergo post-purchase alteration [^evt-wg-agentic-commerce-pr-14]:
-- **S1 (Hold)**: Reservation of a resource prior to transaction commitment.
-- **S2 (Deposit and Balance)**: Segmented payment allocation with deferred balance settlement.
-- **S3 (Withdrawal Instant)**: The exact temporal boundary defining statutory or contractual withdrawal rights.
-- **S4 (Reschedule)**: Post-checkout modification of delivery timeframes.
-- **S5 (No-Show Terms)**: Default and penalty enforcement criteria.
-- **S6 (Earliest Finality)**: Calculation of the non-reversible sale instant, governing expiration parameters across preceding workflow stages.
+## Pre-Checkout Allocation and Exclusivity Gap
+Working group analysis highlights an architectural gap between product discovery and checkout execution where resources (e.g., seats, tables, appointments, or inventory) require temporary, exclusive reservation.[^evt-wg-agentic-commerce-issue-15] Existing protocols such as Universal Commerce Protocol (UCP), Universal Shopping Protocol (USP), and Model Context Protocol (MCP) lack fault-tolerant hold primitives that guarantee exclusivity across agent retries and gateway failover.
 
-Protocol coverage across S1–S6 is evaluated against UCP, ACP, AP2, and Wix's Universal Scheduling Protocol (USP) [^evt-wg-agentic-commerce-pr-14].
+| Capability | Phase | Description | Representative Signals / Artifacts | Open Questions |
+|---|---|---|---|---|
+| Exclusive Hold | Between discovery and checkout | Temporary reservation of a single resource for an operation, guaranteeing no concurrent holds across retries, restarts, or failover events. | Monotonically unique operation ID, hold TTL, epoch counter, and log sequence position. | Responsibility allocation during instance failover; baseline platform assumptions following acknowledged holds. |
+| Evidence of Allocation | All post-hold phases | Ordered, tamper-evident records enabling buyers, sellers, or third parties to audit which state transition committed the resource. | Signed state transitions (prior state, final state, epoch, position) signed by the answering business. | Federation with post-purchase `../taxonomy/action-record.md` structures. |
 
-### Buyer Capacity and Distance Sale Verification (BC1–BC4)
-Commerce flows involving age-restricted or jurisdiction-regulated goods introduce explicit buyer capacity capability rows [^evt-wg-agentic-commerce-pr-13]:
-- **BC1**: Distance sales eligibility validation into the specified delivery destination.
-- **BC3**: Timing and venue of verification (pre-order checkpoint versus delivery handoff).
-- **BC4**: Contract capacity verification ensuring autonomous agents operate within delegated consumer legal thresholds.
+## Integration with Agentic Workflows
+Exclusive holds prevent concurrent subagent race conditions during parallel search and booking workflows. By requiring verifiable state-transition proofs prior to executing payment calls, platforms can guarantee resource availability without risking double-allocation.
 
-# Lifecycle History
+# References
+- Working Group: `../working-groups/agentic-commerce.md`
+- Related Taxonomy: `../taxonomy/agentic-checkout.md` and `../taxonomy/delegated-payment.md`
+- WG Issue Discussion: Input for Deliverable 1 Capability Map [^evt-wg-agentic-commerce-issue-15]
 
-- **2026-12-18**: Proposed capability extensions for booked services (PR#14) and buyer legal capacity checks (PR#13) submitted for Deliverable 1 intake [^evt-wg-agentic-commerce-pr-13] [^evt-wg-agentic-commerce-pr-14].
-
-[^evt-wg-agentic-commerce-pr-13]: https://github.com/aaif/wg-agentic-commerce/pull/13
-[^evt-wg-agentic-commerce-pr-14]: https://github.com/aaif/wg-agentic-commerce/pull/14
+[^evt-wg-agentic-commerce-issue-15]: https://github.com/aaif/wg-agentic-commerce/issues/15

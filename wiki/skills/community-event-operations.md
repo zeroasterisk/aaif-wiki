@@ -1,47 +1,43 @@
 ---
 type: skill
 title: Community Event Operations
-description: Operational automation toolchain and procedural agent skill suite managing
-  AAIF chapter lifecycles, asset generation, and community intake.
-resource: https://github.com/aaif/community-events/pull/60
+description: Operational agent skill suite and runtime architecture managing AAIF
+  chapter lifecycles, data directory synchronization, and event tracker workflows.
+resource: https://github.com/aaif/community-events/pull/69
 tags:
 - community
+- events
 - operations
 - skills
 - automation
-- toolchain
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T07:43:06.472895+00:00'
+  at: '2026-12-21T20:08:03.147180+00:00'
 sources:
-- id: evt-community-events-pr-60
-  resource: https://github.com/aaif/community-events/pull/60
+- id: evt-community-events-pr-69
+  resource: https://github.com/aaif/community-events/pull/69
   author: rparundekar
-  last_modified: '2026-10-11T15:58:20+00:00'
+  last_modified: '2026-11-12T19:19:20+00:00'
 ---
 
 # Overview
-The `community-event-operations` suite provides an automated toolchain and procedural agent skill collection that executes administrative, scheduling, intake, and asset-generation workflows for regional Agentic AI Foundation chapters [^evt-community-events-pr-60]. The system supports dual execution profiles: local development checkouts and installed agent plugins executing within desktop runtimes such as [Goose](../resources/goose.md) or Claude Desktop [^evt-community-events-pr-60].
+The Community Event Operations skill suite provides automated tooling and runtime procedures for managing Agentic AI Foundation regional chapters, onboarding event organizers, and synchronizing distributed chapter rosters. It powers core chapter management utilities, maintaining integrity across Google Workspace assets, Drive folders, and automated synchronization scripts.
 
 # Architecture / Specification
 
-## Plugin Portability and Execution Isolation
-To support non-technical chapter leads running skills from installed client plugins without traditional shell environments, the operational framework enforces strict execution portability rules [^evt-community-events-pr-60]:
-- **Relative Skill Resolution**: Skill scripts and reference files resolve internal resources relative to `<skill-root>` rather than relying on absolute checkout roots or manipulated `PYTHONPATH` environments [^evt-community-events-file-d236c244f6dc-0c36b708][^evt-community-events-pr-60].
-- **Isolated Data Directory**: In an installed plugin environment (such as Goose git clones or Claude Desktop `.git`-less plugin caches), mutable writes—including caches, operational reports, pulse drafts, and local backups—are directed to `~/Library/Application Support/AAIF` on macOS rather than polluting the user's current working directory [^evt-community-events-file-f922f666d0ff-e2dbe3f7][^evt-community-events-pr-60].
-- **Standardized Secret Lookup**: Credentials for services (including Google Workspace, Slack, and Luma) resolve through a unified precedence order: process environment variables, repository `.env` files, and the system macOS Keychain [^evt-community-events-pr-60].
+## Chapter Capacity and Scalability Controls
+The chapter lifecycle is bounded by explicit capacity limits enforced across operational scripts:
+- **Chapter Ceiling**: The global chapter limit (`CHAPTER_CAP`) regulates active chapters and directory expansion, raised from 100 to 125 chapters [^evt-community-events-pr-69].
+- **Folder and Feed Provisioning**: Provisioning routines (`create_chapter.py`) and sync scripts (`sync_chapters.py`) evaluate live chapter counts against `CHAPTER_CAP` before initializing regional assets or accepting organizer candidates [^evt-community-events-pr-69].
+- **Expansion Accommodations**: Raising the cap to 125 accommodated accepted organizer onboarding for emerging municipal chapters including Columbus and Philadelphia without requiring the retirement of existing active communities [^evt-community-events-pr-69].
 
-## Operational Skill Ecosystem
-The toolchain coordinates modular procedural skills across the community operations lifecycle [^evt-community-events-pr-60]:
-- Environment and credential auditing via [aaif-check-setup](../skills/aaif-check-setup.md) [^evt-community-events-pr-60].
-- Automated chapter provisioning and OOXML rebrand routines via [aaif-create-chapter](../skills/aaif-create-chapter.md) [^evt-community-events-file-d236c244f6dc-0c36b708].
-- Immutable data snapshots and recovery management via [aaif-backup](../skills/aaif-backup.md) [^evt-community-events-file-f922f666d0ff-e2dbe3f7][^evt-community-events-pr-60].
+## Integration with Subordinate Skills
+Community Event Operations orchestrates several targeted sub-skills:
+- [aaif-create-chapter](../skills/aaif-create-chapter.md): Initializes folder hierarchies and template branding once capacity checks pass.
+- [aaif-sync](../skills/aaif-sync.md): Reconciles chapter rosters and membership feeds against the master tracker.
 
-# References
-- [AAIF Check Setup Skill](../skills/aaif-check-setup.md)
-- [AAIF Create Chapter Skill](../skills/aaif-create-chapter.md)
-- [AAIF Backup Skill](../skills/aaif-backup.md)
-- [Goose](../resources/goose.md)
+# Lifecycle History
+- **PR #69**: Raised the maximum active chapter threshold (`CHAPTER_CAP`) from 100 to 125 to support newly accepted chapters [^evt-community-events-pr-69].
 
-[^evt-community-events-pr-60]: https://github.com/aaif/community-events/pull/60
+[^evt-community-events-pr-69]: aaif/community-events PR #69, "feat(chapters): raise the chapter cap from 100 to 125".

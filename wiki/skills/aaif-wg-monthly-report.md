@@ -1,39 +1,49 @@
 ---
 type: skill
-title: AAIF Working Group Monthly Report
-description: Procedural agent skill compiling monthly Technical Committee progress
-  reports from meeting minutes, repo activity, and durable evidence.
-resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/SKILL.md
+title: AAIF Working Group Monthly Report Generation Skill
+description: Procedural agent skill compiling evidence-based monthly Technical Committee
+  progress reports aligned with charter milestones, KPIs, and PR conventions.
+resource: https://github.com/aaif/working-group-chairs/pull/1
 tags:
 - skill
 - reporting
 - governance
-- technical-committee
+- working-groups
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T07:48:08.010464+00:00'
+  at: '2026-12-21T19:54:45.273618+00:00'
 sources:
-- id: evt-working-group-chairs-file-b41d2241e043-0366462a
-  resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/SKILL.md
-  author: Alex Frazer
-  last_modified: '2026-10-26T11:07:46-04:00'
-- id: evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2
-  resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/template.md
-  author: Alex Frazer
-  last_modified: '2026-10-26T11:07:46-04:00'
+- id: evt-working-group-chairs-pr-1
+  resource: https://github.com/aaif/working-group-chairs/pull/1
+  author: 91pavan
+  last_modified: '2026-10-12T09:43:40+00:00'
+- id: evt-wg-observability-and-traceability-pr-62
+  resource: https://github.com/aaif/wg-observability-and-traceability/pull/62
+  author: mr-lee
+  last_modified: '2026-10-12T02:55:00+00:00'
 ---
 
 # Overview
-`aaif-wg-monthly-report` is an automated procedural skill that drafts evidence-based monthly reports to the [Technical Committee](../governance/technical-committee.md) on behalf of AAIF working group chairs [^evt-working-group-chairs-file-b41d2241e043-0366462a]. Executed from a checkout of the target working group repository, the skill synthesizes the reporting month's meeting notes, GitHub repository activity, and the prior month's commitments into a standardized report at `reporting/YYYY-MM-report.md` [^evt-working-group-chairs-file-b41d2241e043-0366462a][^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+The `aaif-wg-monthly-report` skill is a reusable operational agent skill that automates the generation of evidence-based monthly progress reports for Agentic AI Foundation (AAIF) working groups [^evt-working-group-chairs-pr-1]. It synthesizes working group activities, aligns deliverables against charter objectives, highlights governance risks, and structures pull requests according to Technical Committee guidelines [^evt-working-group-chairs-pr-1, ^evt-wg-observability-and-traceability-pr-62].
 
 # Architecture / Specification
-The skill operates as a multi-stage workflow with human-in-the-loop sign-off by working group chairs:
-- **Inputs:** Captures working group name, chair names and affiliations, reporting month, GitHub repository slug, meeting notes paths, and the designated TC reviewer team handle [^evt-working-group-chairs-file-b41d2241e043-0366462a].
-- **Reporting Contract:** Prioritizes local repository guidelines (`reporting/TEMPLATE.md`) for section content while enforcing TC-level overrides for file path naming (`reporting/YYYY-MM-report.md`), PR title conventions (`[Report] <YYYY-MM>`), PR label (`monthly-report`), and submission timing [^evt-working-group-chairs-file-b41d2241e043-0366462a][^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
-- **Evidence Ledger:** Assembles durable evidence covering the exact calendar month using GitHub CLI queries (`gh pr list`, `gh issue list`, `gh release list`) and corroborated meeting records, mapping each candidate update to charter objectives, deliverables, or KPIs [^evt-working-group-chairs-file-b41d2241e043-0366462a].
-- **Template Structure:** Emits standardized sections covering Summary, Progress Against Objectives, Ecosystem Highlights, Blockers and Risks, Decisions Needed from the TC, Next Month's Focus, and Metrics/Links [^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
-- **Handoff and Review Cadence:** Reports are submitted by the last business day of the reporting month, opening a 7-calendar-day TC review window prior to merging [^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+### Core Responsibilities
+The report generation skill performs structured analysis of monthly working group activity [^evt-working-group-chairs-pr-1]:
+- **Charter Alignment**: Maps ongoing tasks, PRs, and issues against active charter objectives, milestones, and predefined KPIs [^evt-working-group-chairs-pr-1].
+- **Commitment and Variance Tracking**: Assesses status against commitments made in preceding reporting cycles, identifying delays, scope shifts, or material risks [^evt-working-group-chairs-pr-1].
+- **Governance Decision Surfacing**: Isolates items requiring formal Technical Committee review, approvals, or cross-working-group escalation [^evt-working-group-chairs-pr-1].
+- **Template and Convention Preservation**: Respects individual working group repository reporting templates while enforcing Foundation-wide submission requirements [^evt-working-group-chairs-pr-1].
 
-[^evt-working-group-chairs-file-b41d2241e043-0366462a]: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/SKILL.md
-[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2]: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/template.md
+### Pull Request and Formatting Constraints
+To ensure automated indexability by the Technical Committee:
+- Formats pull request titles strictly as `[Report] <YYYY-MM>` [^evt-wg-observability-and-traceability-pr-62].
+- Applies the mandatory `monthly-report` label [^evt-wg-observability-and-traceability-pr-62].
+- Maintains case-sensitive file naming conventions within working group repositories [^evt-wg-observability-and-traceability-pr-62].
+
+# References
+- Guideline: [Working Group Reporting Template](../guidelines/working-group-reporting-template.md)
+- Governance: [Technical Committee](../governance/technical-committee.md)
+
+[^evt-wg-observability-and-traceability-pr-62]: https://github.com/aaif/wg-observability-and-traceability/pull/62
+[^evt-working-group-chairs-pr-1]: https://github.com/aaif/working-group-chairs/pull/1

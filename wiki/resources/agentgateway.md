@@ -2,34 +2,42 @@
 type: resource
 title: AgentGateway
 description: Open-source traffic mediation and policy enforcement proxy managing MCP
-  and agent-to-agent communications.
-resource: https://github.com/aaif/aaif-landscape/pull/17
+  and agent-to-agent communication.
+resource: https://github.com/aaif/ws-taxonomy-landscape/pull/30
 tags:
-- proxy
 - gateway
+- proxy
 - mcp
-- a2a
+- traffic-mediation
+- control-plane
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T06:49:56.809977+00:00'
+  at: '2026-12-21T19:54:02.215910+00:00'
 sources:
-- id: evt-aaif-landscape-pr-17
-  resource: https://github.com/aaif/aaif-landscape/pull/17
-  author: sboysel
-  last_modified: '2026-06-24T20:15:47+00:00'
+- id: evt-ws-taxonomy-landscape-pr-30
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/30
+  author: asish-singh
+  last_modified: '2026-10-11T18:18:09+00:00'
 ---
 
 # Overview
-
-AgentGateway is an open-source traffic mediation and policy enforcement proxy designed to govern Model Context Protocol (MCP) and agent-to-agent (A2A) communications [^evt-aaif-landscape-pr-17]. The project provides mediation infrastructure between autonomous agents, client interfaces, and backend tooling.
+AgentGateway is an open-source traffic mediation and policy enforcement proxy designed to manage Model Context Protocol (MCP) and agent-to-agent (A2A) network interactions[^evt-ws-taxonomy-landscape-pr-30]. As an AAIF member project, it acts as an intermediary control plane governing tool calls, data filtering, and agent routing[^evt-ws-taxonomy-landscape-pr-30].
 
 # Architecture / Specification
 
-AgentGateway functions as a control plane proxy that intercepts, evaluates, and routes communications across protocol boundaries. It validates agent payloads, enforces execution policies, and logs boundary telemetry during tool invocation and inter-agent coordination sessions.
+## Landscape Classification
+In the [Agentic AI Landscape](../resources/agentic-ai-landscape.md), AgentGateway is positioned within the proposed **Gateways & Control Planes** subcategory under Agent Runtimes, Frameworks & Workflow Orchestration[^evt-ws-taxonomy-landscape-pr-30]. This classification distinguishes network-level routing and policy interception from agent framework runtimes that compose prompt execution logic[^evt-ws-taxonomy-landscape-pr-30].
 
-# Lifecycle History
+## Intermediary Mediation
+AgentGateway operates out-of-band or inline between agent harnesses and downstream tool servers:
+- Mediates requests across disparate communication protocols.
+- Applies runtime policy-as-code and schema enforcement before requests reach target services.
+- Intercepts and logs telemetry across agent communication boundaries.
 
-AgentGateway was added to the official [Agentic AI Landscape](../resources/agentic-ai-landscape.md) in pull request #17 as an AAIF member project [^evt-aaif-landscape-pr-17].
+# References
+- [Agentic AI Landscape](../resources/agentic-ai-landscape.md)
+- [Taxonomy and Landscape Working Group](../working-groups/taxonomy-and-landscape.md)
+- [Agent MCP Server Boundary](../resources/agent-mcp-server-boundary.md)
 
-[^evt-aaif-landscape-pr-17]: https://github.com/aaif/aaif-landscape/pull/17
+[^evt-ws-taxonomy-landscape-pr-30]: https://github.com/aaif/ws-taxonomy-landscape/pull/30

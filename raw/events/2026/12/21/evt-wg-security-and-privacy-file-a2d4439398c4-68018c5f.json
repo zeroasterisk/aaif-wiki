@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-security-and-privacy-file-a2d4439398c4-68018c5f",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "reporting/2026-11-report.md",
+  "title": "2026-11-report.md",
+  "timestamp": "2026-12-21T10:19:37-05:00",
+  "author": "Alex Frazer",
+  "url": "https://github.com/aaif/wg-security-and-privacy/blob/eac16ff39ccf42cf6026ca0ba59d9cf04d0d8256/reporting/2026-11-report.md",
+  "summary": "[Report] 2026-11 (#54)",
+  "pointers": [
+    {
+      "repo": "wg-security-and-privacy",
+      "commit_sha": "eac16ff39ccf42cf6026ca0ba59d9cf04d0d8256",
+      "path": "reporting/2026-11-report.md",
+      "blob_sha": "68018c5f0e8a76c86034f59139f38d1a3cad4e5c",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

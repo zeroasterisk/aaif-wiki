@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-governance-risk-and-regulatory-file-1c3f5a7b8382-a5179ca0",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-governance-risk-and-regulatory",
+  "reference_id": "deliverables/_TEMPLATE-deliverable.md",
+  "title": "_TEMPLATE-deliverable.md",
+  "timestamp": "2026-12-14T05:10:09Z",
+  "author": "Sriram Natarajan",
+  "url": "https://github.com/aaif/wg-governance-risk-and-regulatory/blob/c7aac13b595ac96de3bf860862868ab560f2c3a5/deliverables/_TEMPLATE-deliverable.md",
+  "summary": "Address PR #18 review feedback on status, route, RFC 2119, and endorsement",
+  "pointers": [
+    {
+      "repo": "wg-governance-risk-and-regulatory",
+      "commit_sha": "c7aac13b595ac96de3bf860862868ab560f2c3a5",
+      "path": "deliverables/_TEMPLATE-deliverable.md",
+      "blob_sha": "a5179ca0e0405690f5a575646ecd03795a611262",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

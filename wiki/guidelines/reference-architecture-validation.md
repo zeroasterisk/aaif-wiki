@@ -1,10 +1,9 @@
 ---
 type: guideline
-title: Reference Architecture Validation Method
-description: Standardized four-tier evaluation framework verifying reference architecture
-  fit against documented use cases based strictly on operational job and boundary
-  alignment.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md
+title: Reference Architecture Use-Case Validation Guide
+description: Evaluation guide and classification framework defining criteria to validate
+  reference architectures against real-world use cases.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/35
 tags:
 - guidelines
 - reference-architecture
@@ -13,31 +12,40 @@ tags:
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T07:25:07.414114+00:00'
+  at: '2026-12-21T19:29:59.760789+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md
-  author: Yaron Schneider
-  last_modified: '2026-09-27T17:45:13-07:00'
+- id: evt-wg-workflows-and-process-integration-pr-35
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/35
+  author: mzagar
+  last_modified: '2026-09-15T20:19:55+00:00'
+- id: evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/AGENTS.md
+  author: Mario Zagar
+  last_modified: '2026-09-15T16:19:55-04:00'
 ---
 
 # Overview
 
-The AAIF Reference Architecture Validation Method is an evaluation procedure defined by the Workflows & Process Integration Working Group to verify that reference architectures accurately represent empirical production workflows[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]. The validation process strictly evaluates architectural fit—confirming identical job boundaries, control gates, and authority limits—while intentionally abstracting away runtime implementation details[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
+The Reference Architecture Use-Case Validation Guide establishes a systematic process for testing reference architectures against production use cases[^evt-wg-workflows-and-process-integration-pr-35]. It provides evaluation criteria to assess architectural fit while preventing domain-specific scenarios from being mistaken for generic reference architecture definitions[^evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30].
 
 # Architecture / Specification
 
-The evaluation model assigns one of four explicit validation outcomes to an architecture when assessed against candidate catalog use cases[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]:
+## Validation Classification States
+Use-case evaluations categorize architectural fit under four standardized states[^evt-wg-workflows-and-process-integration-pr-35]:
+- **Validated:** The use case demonstrates all invariants, boundary conditions, and pattern interactions defined by the reference architecture.
+- **Partial:** The use case satisfies primary architectural patterns but omits specific boundary guarantees or requires distinct authority mechanisms.
+- **No fit:** The operational requirements, failure modes, or trust boundaries conflict with the core guarantees of the architecture.
+- **Candidate:** An unverified use case proposed for benchmarking and analysis prior to formal validation.
 
-- **Validated**: The architecture directly mirrors the operational job and boundary constraints of the empirical source use case (for example, [`architectures/bounded-autonomous-remediation`](../architectures/bounded-autonomous-remediation.md))[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
-- **Partial**: The architecture satisfies the primary job framework but omits specific topological variations present in production environments, such as parallel subtask execution[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
-- **Candidate**: The architecture is conceptually complete but awaits empirical verification against one or more independent catalog entries (for example, [`architectures/single-agent-human-approval`](../architectures/single-agent-human-approval.md))[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
-- **No Fit**: The architecture's boundaries or governance assumptions conflict with the problem framing of the evaluated use case[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
+## Authoring and Review Rules
+Contributors validating architectures must adhere to foundational rules[^evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30]:
+- Ground assessments strictly in supplied, verifiable evidence rather than conjecture.
+- Preserve vendor neutrality across all logical capability definitions.
+- Maintain an explicit boundary between probabilistic agent behaviors and deterministic workflow controls.
+- State evidence separately from working group interpretation and record unresolved boundaries as open questions.
 
-To prioritize engineering effort, catalog use cases are organized into three primary cohorts: human-approved operations, bounded autonomous remediation, and exception detection and escalation[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
+# References
+Validation outcomes are submitted as pull requests or issue proposals to the [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md)[^evt-wg-workflows-and-process-integration-pr-35].
 
-# Lifecycle History
-
-Defined in August 2026 by the Workflows & Process Integration Working Group to accompany the charter deliverable milestone, establishing clean architectural boundary checks decoupled from implementation code[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
-
-[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md
+[^evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/AGENTS.md
+[^evt-wg-workflows-and-process-integration-pr-35]: https://github.com/aaif/wg-workflows-and-process-integration/pull/35

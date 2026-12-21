@@ -1,37 +1,43 @@
 ---
 type: standard
 title: Agent Behavior Trace Model
-description: Vendor-neutral telemetry specification standardizing execution spans,
-  delegation boundaries, and agent trajectories.
-resource: https://github.com/aaif/wg-observability-and-traceability/blob/42e2b81f3de6120743bf52ac31de5c63cda920a2/meeting-minutes/2026-11-11.md
+description: Vendor-neutral telemetry specification standardizing agent execution
+  spans, state continuity, tool calls, and in-flight event validation before run completion.
+resource: https://github.com/aaif/wg-observability-and-traceability/issues/84
 tags:
+- standard
 - telemetry
 - tracing
-- opentelemetry
-- trajectories
-- standards
+- observability
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T07:56:20.227792+00:00'
+  at: '2026-12-21T20:23:59.035055+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5
-  resource: https://github.com/aaif/wg-observability-and-traceability/blob/42e2b81f3de6120743bf52ac31de5c63cda920a2/meeting-minutes/2026-11-11.md
-  author: Pavan Sudheendra
-  last_modified: '2026-11-12T10:26:18+00:00'
+- id: evt-wg-observability-and-traceability-issue-84
+  resource: https://github.com/aaif/wg-observability-and-traceability/issues/84
+  author: 91pavan
+  last_modified: '2026-12-20T19:02:45+00:00'
 ---
 
 # Overview
-The Agent Behavior Trace Model is a vendor-neutral telemetry specification standardizing execution spans, delegation boundaries, and behavioral trajectories across autonomous agent workflows.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5] Developed by the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md), the model defines runtime spans, step boundaries, and interaction semantics aligned with OpenTelemetry GenAI standards.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
+The Agent Behavior Trace Model is an open telemetry specification developed by the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md) to standardize agent execution spans, inter-agent delegations, state transitions, and tool invocation tracking.[^evt-wg-observability-and-traceability-issue-84] The model builds on [OpenTelemetry](../resources/opentelemetry.md) semantics to provide consistent observability across distributed and multi-turn agent harnesses.[^evt-wg-observability-and-traceability-issue-84]
 
 # Architecture / Specification
-The specification addresses structural gaps in telemetry by mapping hierarchical agent lifecycles across turns, steps, and tool execution boundaries:[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
+The specification standardizes execution trees, attributing prompt tokens, tool requests, side-effects, and context states to unique session, turn, and action identifiers.
 
-- Trajectory Semantics: Standardized definitions for execution trajectories and interaction history, developed in alignment with Agent Trajectory Interchange Format (ATIF v2) efforts.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
-- OpenTelemetry Mapping: Direct translation mechanisms converting OTLP traces into standardized agent trajectories and behavioral graphs without data loss.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
-- Attestation Signing: Profiles for cryptographically signing execution spans and payload references without corrupting underlying trace structures.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
+An active workstream validates live execution events before enclosing spans complete and export:[^evt-wg-observability-and-traceability-issue-84]
+- **In-Flight Event Telemetry**: Agents export metadata-only intermediate states (such as a "waiting for approval" state during an [Approval Checkpoint](../patterns/approval-checkpoint.md)) as OpenTelemetry log records alongside the open trace.[^evt-wg-observability-and-traceability-issue-84]
+- **Reader Parity**: Independent readers consuming live telemetry stream events reach the same supported conclusions as post-run readers analyzing finalized spans.[^evt-wg-observability-and-traceability-issue-84]
+- **Idempotency and Resilience**: Duplicate or delayed log records do not produce phantom actions; interrupted feeds leave pending operations unconfirmed rather than completed.[^evt-wg-observability-and-traceability-issue-84]
+- **Reference Implementation**: Validation testing leverages [AGNTCY](../resources/agntcy.md) Observe as a non-normative validation harness.[^evt-wg-observability-and-traceability-issue-84]
 
 # Lifecycle History
-The proposal was presented to the OpenTelemetry GenAI Special Interest Group (SIG) and the [Taxonomy and Landscape Working Group](../working-groups/taxonomy-and-landscape.md), receiving consensus to harmonize terminology around turns and steps while coordinating cross-industry trajectory definitions.[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]
+- **Issue #84**: Proposed live execution event validation and in-flight approval wait tracking prior to span export.[^evt-wg-observability-and-traceability-issue-84]
 
-[^evt-wg-observability-and-traceability-file-a09ec8b0fa09-bfbbd7a5]: https://github.com/aaif/wg-observability-and-traceability/blob/42e2b81f3de6120743bf52ac31de5c63cda920a2/meeting-minutes/2026-11-11.md
+# References
+- Working group: [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md)
+- Telemetry base: [OpenTelemetry](../resources/opentelemetry.md)
+- Tooling: [AGNTCY](../resources/agntcy.md)
+
+[^evt-wg-observability-and-traceability-issue-84]: https://github.com/aaif/wg-observability-and-traceability/issues/84

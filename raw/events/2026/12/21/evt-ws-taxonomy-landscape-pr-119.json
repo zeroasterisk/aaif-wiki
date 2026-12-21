@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-ws-taxonomy-landscape-pr-119",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/ws-taxonomy-landscape",
+  "reference_id": "PR#119",
+  "title": "Define contrastsWith + example (HITL vs HOTL)",
+  "timestamp": "2026-12-21T16:58:11Z",
+  "author": "julianna-ciq",
+  "url": "https://github.com/aaif/ws-taxonomy-landscape/pull/119",
+  "summary": "Use `contrastsWith` for opposites and for similar terms whose differences are easy to miss.\n\nThis PR proposes and implements `string[] | Array<{ term: string; contrastDescription: string; }>`. Existing name lists remain valid. The validator checks references in both formats, and ...",
+  "pointers": [],
+  "inline_text": "Use `contrastsWith` for opposites and for similar terms whose differences are easy to miss.\n\nThis PR proposes and implements `string[] | Array<{ term: string; contrastDescription: string; }>`. Existing name lists remain valid. The validator checks references in both formats, and the viewer displays descriptions alongside their terms.\n\nThe **Human in the loop** entry and schema guide use this contrast with **Human on the loop**.\n\n> In HITL, the human is required for the loop to continue. In HOTL, the human is not required.\n\n## Verification\n\n- `npm run check` validated 60 entries and passed all nine tests.\n- Six unresolved reference warnings remain, including the existing link to Human on the loop, which has no standalone entry.\n- `node --check taxonomy/app.js` and `git diff --check` passed.",
+  "labels": []
+}

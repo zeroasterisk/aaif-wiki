@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-governance-risk-and-regulatory-file-a9e41c531556-ee29e470",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-governance-risk-and-regulatory",
+  "reference_id": "deliverables/README.md",
+  "title": "README.md",
+  "timestamp": "2026-12-19T20:46:56Z",
+  "author": "Sriram Natarajan",
+  "url": "https://github.com/aaif/wg-governance-risk-and-regulatory/blob/c7aac13b595ac96de3bf860862868ab560f2c3a5/deliverables/README.md",
+  "summary": "Add endorsement to AGENTS.md frontmatter list and align README Editors column",
+  "pointers": [
+    {
+      "repo": "wg-governance-risk-and-regulatory",
+      "commit_sha": "c7aac13b595ac96de3bf860862868ab560f2c3a5",
+      "path": "deliverables/README.md",
+      "blob_sha": "ee29e470301e6dc46c5fbca5ab6496795a43ecda",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

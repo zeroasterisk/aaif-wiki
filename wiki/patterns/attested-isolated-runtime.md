@@ -2,50 +2,49 @@
 type: pattern
 title: Attested Isolated Runtime
 description: Architectural security pattern isolating policy enforcement and evidence
-  signing inside hardware trusted execution environments to secure agent workflows
-  on untrusted host infrastructure.
-resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-attested-isolated-runtime.md
+  signing inside hardware trusted execution environments while leaving agent execution
+  outside the enclave.
+resource: https://github.com/aaif/wg-security-and-privacy/pull/11
 tags:
 - security
-- privacy
+- confidential-computing
 - tee
 - attestation
-- confidential-computing
+- patterns
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-15T07:29:25.785199+00:00'
+  at: '2026-12-21T19:20:00.656263+00:00'
 sources:
-- id: evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-attested-isolated-runtime.md
-  author: sagardashora
-  last_modified: '2026-09-30T10:16:03-04:00'
-- id: evt-wg-security-and-privacy-pr-26
-  resource: https://github.com/aaif/wg-security-and-privacy/pull/26
-  author: sagardashora
-  last_modified: '2026-09-30T14:16:03+00:00'
+- id: evt-wg-security-and-privacy-pr-11
+  resource: https://github.com/aaif/wg-security-and-privacy/pull/11
+  author: imran-siddique
+  last_modified: '2026-08-17T19:17:48+00:00'
 ---
 
 # Overview
-The Attested Isolated Runtime pattern isolates security policy decision points, cryptographic signing keys, and audit logging inside a hardware-rooted Trusted Execution Environment (TEE) while allowing non-deterministic agent workflows to execute outside the enclave boundary.[^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb] Also designated as confidential agent execution or an attested enclave gateway, this pattern ensures that policy evaluation, audit evidence, and data-release gates remain verifiable when infrastructure operators, hypervisors, or orchestrators sit inside the threat model.[^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb]
+The Attested Isolated Runtime pattern secures agentic deployments where infrastructure operators sit inside the threat model by relocating the policy decision point and evidence signer into a hardware-isolated environment.[^evt-wg-security-and-privacy-pr-11] Rather than attempting to encapsulate non-deterministic model inference or untrusted context within the enclave, the architecture strictly limits the trusted computing base to the deterministic governance layer, gating access and action authorization on independent appraisal.[^evt-wg-security-and-privacy-pr-11]
+
+Under this model, agent code remains outside the trust boundary because agents routinely process untrusted, attacker-controlled inputs; enclosing agent execution inside a Trusted Execution Environment (TEE) would unnecessarily expand the trusted computing base with the component most susceptible to subversion.[^evt-wg-security-and-privacy-pr-11]
 
 # Architecture / Specification
-The pattern mediates between four distinct organizational roles with diverging trust boundaries: the data owner, the agent operator, the infrastructure operator, and external relying parties such as peer agents, tools, or auditors.[^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb] In software-only environments where enforcement points and agent code share an operating system, in-memory state manipulation, unprovable policy bundle replacement, and retroactive audit log rewriting cannot be detected by relying parties.[^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb]
+The pattern mandates four core architectural elements to guarantee integrity without overextending enclave boundaries:[^evt-wg-security-and-privacy-pr-11]
 
-The architecture defines four foundational implementation requirements:[^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb]
-1. **Enforcement Point Isolation:** Policy decision points (PDP) and policy enforcement points (PEP) run inside hardware-isolated enclaves (e.g., AMD SEV-SNP, Intel SGX/TDX, AWS Nitro Enclaves, or Arm CCA), minimizing the trusted computing base by leaving the agent runtime outside.
-2. **In-Enclave Key Generation and Evidence Binding:** Cryptographic signing keys are generated strictly inside the enclave and bound to hardware measurement registers, ensuring evidence signing keys cannot be extracted by the host.
-3. **Policy Sealing and Appraisal-Gated Release:** Decryption keys and policy definitions remain sealed to hardware measurements, releasing sensitive prompt and memory context only upon successful remote attestation appraisal.
-4. **Per-Work-Unit Verifiable Evidence:** The enclave generates tamper-evident action records per task, allowing remote relying parties to independently appraise measurements and signatures.
+1. **Enforcement Point Isolation**: The Policy Decision Point (PDP) and cryptographic evidence signer run within a hardware-isolated enclave, while agent reasoning and tooling remain in the untrusted host environment.[^evt-wg-security-and-privacy-pr-11]
+2. **Internal Key Generation**: Cryptographic signing keys are generated inside the enclave boundary and bound to the hardware measurement, ensuring evidence cannot be forged by host processes.[^evt-wg-security-and-privacy-pr-11]
+3. **Policy Sealing and Conditional Release**: Authorization policies and sensitive credentials are cryptographically sealed to specific measurement digests and released only upon successful attestation appraisal.[^evt-wg-security-and-privacy-pr-11]
+4. **Per-Unit-of-Work Verification**: An independent verifier appraises signed evidence records for each unit of work before sensitive data release or tool execution occurs.[^evt-wg-security-and-privacy-pr-11]
+
+### Target Architectures and Standards
+The specification is vendor-neutral, providing compatibility across AMD SEV-SNP, Intel TDX, ARM CCA, NVIDIA GPU confidential computing, and TPM 2.0 implementations, alongside a software-only fallback mode for testing and development environments.[^evt-wg-security-and-privacy-pr-11] Conformance aligns with established specifications including RFC 9334 (RATS), RFC 9711, RFC 8747, IETF SCITT, and SLSA provenance requirements.[^evt-wg-security-and-privacy-pr-11]
+
+### Trade-offs and Open Questions
+The architecture explicitly recognizes operational limitations, including side-channel exposure, prompt injection susceptibility of external agents, availability risks from verifier dependencies, and measurement churn during frequent prompt or policy updates.[^evt-wg-security-and-privacy-pr-11] Active discussion within [WG Security and Privacy](../working-groups/security-and-privacy.md) focuses on three unsettled questions:
+- Validating the exclusion of agent code from the trust boundary.[^evt-wg-security-and-privacy-pr-11]
+- Defining the exact boundary of the measured artifact set, specifically regarding whether dynamic memory state and retrieved context belong in measurements alongside system prompts, policy bundles, and model weight digests.[^evt-wg-security-and-privacy-pr-11]
+- Establishing a shared assurance vocabulary (signed, attested, and transparency-anchored) coordinated with the [Identity and Trust WG](../working-groups/identity-and-trust.md).[^evt-wg-security-and-privacy-pr-11]
 
 # Lifecycle History
-Developed as the initial privacy-preserving execution pattern within the [Security and Privacy Working Group](../working-groups/security-and-privacy.md) design patterns workstream, the draft was merged into the catalog via PR #26.[^evt-wg-security-and-privacy-pr-26][^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb] It operates alongside runtime governance patterns including [Approval Checkpoint](approval-checkpoint.md) and [Kill Switch](kill-switch.md).[^evt-wg-security-and-privacy-pr-26]
+- **Draft v0.1**: Initial design pattern proposed in WG Security and Privacy pull request #11 by Opaque Systems, detailing confidential computing requirements and TEE boundary splits.[^evt-wg-security-and-privacy-pr-11]
 
-# References
-- [Security and Privacy Design Patterns Catalog](../resources/security-and-privacy-design-patterns-catalog.md)
-- [Approval Checkpoint](approval-checkpoint.md)
-- [Kill Switch](kill-switch.md)
-- [Evidence Record Specification](../standards/evidence-record-spec.md)
-
-[^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb]: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-attested-isolated-runtime.md
-[^evt-wg-security-and-privacy-pr-26]: https://github.com/aaif/wg-security-and-privacy/pull/26
+[^evt-wg-security-and-privacy-pr-11]: https://github.com/aaif/wg-security-and-privacy/pull/11

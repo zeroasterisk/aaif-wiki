@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-identity-and-trust-issue-38",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-identity-and-trust",
+  "reference_id": "ISSUE#38",
+  "title": "Charter section 9 (IP, licensing, contributions) still contains template placeholders",
+  "timestamp": "2026-12-18T20:03:26Z",
+  "author": "frmoretto",
+  "url": "https://github.com/aaif/wg-identity-and-trust/issues/38",
+  "summary": "Section 9 of the [charter](https://github.com/aaif/wg-identity-and-trust/blob/main/charter.md) still has the template text, for example:\n\n- \"Code contributions: [e.g., Apache-2.0/MIT]\"\n- \"Documentation/specs: [e.g., CC-BY-4.0]\"\n- \"Contributions must comply with: [DCO/CLA policy]\"...",
+  "pointers": [],
+  "inline_text": "Section 9 of the [charter](https://github.com/aaif/wg-identity-and-trust/blob/main/charter.md) still has the template text, for example:\n\n- \"Code contributions: [e.g., Apache-2.0/MIT]\"\n- \"Documentation/specs: [e.g., CC-BY-4.0]\"\n- \"Contributions must comply with: [DCO/CLA policy]\"\n\nOther AAIF working groups have completed this section, with Apache 2.0 for code and CC-BY-4.0 for documentation and specs:\n\n- [Agentic Commerce](https://github.com/aaif/wg-agentic-commerce/blob/main/charter.md)\n- [Security & Privacy](https://github.com/aaif/wg-security-and-privacy/blob/main/charter/charter.md)\n- [Governance, Risk & Regulatory](https://github.com/aaif/wg-governance-risk-and-regulatory/blob/main/charter.md)\n\nWould the chairs consider aligning I&T with them, so that contributions to the viewpoint documents and the repository have clear terms?",
+  "labels": []
+}

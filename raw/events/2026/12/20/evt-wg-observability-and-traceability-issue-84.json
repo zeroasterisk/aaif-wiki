@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-observability-and-traceability-issue-84",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-observability-and-traceability",
+  "reference_id": "ISSUE#84",
+  "title": "Trace model: validate live execution events before a run completes",
+  "timestamp": "2026-12-20T19:02:45Z",
+  "author": "91pavan",
+  "url": "https://github.com/aaif/wg-observability-and-traceability/issues/84",
+  "summary": "## Outcome\nDemonstrate that an independent reader can report meaningful agent state before the enclosing span is exported, then update that view as new evidence arrives. Use the same identities and relationships as the post-run trace model; don’t define a second model or a new tr...",
+  "pointers": [],
+  "inline_text": "## Outcome\nDemonstrate that an independent reader can report meaningful agent state before the enclosing span is exported, then update that view as new evidence arrives. Use the same identities and relationships as the post-run trace model; don’t define a second model or a new transport.\n\n## Workstream\nAgent Behavior Trace Model — follow-up to #41, with reusable fixtures for #42 and independent-reader checks for #45.\n\n## Owner\nneeds owner\n\n## Status\nneeds owner\n\n## Next Step\nExtend the #40 ticket fixture with a deliberate approval wait. Export a metadata-only “waiting for approval” event as an OpenTelemetry log record alongside the regular trace. Record when an independent reader sees the event relative to when the enclosing span is exported. Use [AGNTCY Observe](https://github.com/agntcy/observe) as a reference implementation, not a dependency the model requires.\n\n## Review or Decision Needed\nAgree on the minimum event semantics worth documenting: what was observed, who observed it, and which turn or action it concerns. Decide whether the result warrants an optional live profile or just a worked example.\n\n## Acceptance Criteria\n- A reader using only exported telemetry sees “waiting for approval” while the turn is still open. Record the observed delay and the export configuration.\n- Duplicate or late records don’t create extra actions or attempts. A missing update or interrupted feed doesn’t imply completion; a missing ticket-service receipt leaves creation unconfirmed.\n- Given the same evidence, live and post-run readers reach the same supported conclusions. Publish the sanitized fixture, expected answers, and any gaps in stock instrumentation.",
+  "labels": []
+}

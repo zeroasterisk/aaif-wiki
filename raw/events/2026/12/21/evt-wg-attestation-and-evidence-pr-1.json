@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-pr-1",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "PR#1",
+  "title": "Add worked cases mapping AMEP pinned vectors to assurance-table rows",
+  "timestamp": "2026-12-21T06:33:24Z",
+  "author": "DSHCorrectover",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/1",
+  "summary": "Fulfills the commitment recorded on the proposal thread (aaif/working-group-proposals#6, Dec 4): draft the worked cases for the assurance table from AMEP's pinned test suite.\n\nWhat this PR is: a selection and mapping of existing, pinned, replayable vectors (Correctover/amep, MIT)...",
+  "pointers": [],
+  "inline_text": "Fulfills the commitment recorded on the proposal thread (aaif/working-group-proposals#6, Dec 4): draft the worked cases for the assurance table from AMEP's pinned test suite.\n\nWhat this PR is: a selection and mapping of existing, pinned, replayable vectors (Correctover/amep, MIT) onto the proposal's assurance-table rows (acting-side-only / observer-preserved / both), with one accept and one minimally-differing reject case per row where available.\n\nWhat it is not: no new format, no normative claims — consistent with the WG guidance-not-specifications boundary. Each citation names the exact vector file so reviewers can check it against the source suite.\n\nProvenance anchors: cross-verifier corpus DOI 10.5281/zenodo.24618874, vectors manifest sha256 82d15c0a0c587f961f41a21bfc1dca3d083a1f2a28d41117e371bfd0f726e52a (commit 2704e43004fc).",
+  "labels": []
+}
