@@ -1,56 +1,41 @@
 ---
 type: guideline
-title: Working Group Submission Guidelines
-description: Intake guidelines, eligibility constraints, tracking lifecycle, and review
-  procedures for proposing new or revived AAIF working groups.
-resource: https://github.com/aaif/working-group-proposals/blob/1054856f6e1307fdfb56d51abcf9a87055ee0140/.github/ISSUE_TEMPLATE/working-group-proposal.yml
+title: Working Group Proposal Submission Guidelines
+description: Authoritative preparation guide, submitter eligibility rules, and intake
+  requirements for proposing new AAIF working groups or reviving concluded groups.
+resource: https://github.com/aaif/working-group-proposals/blob/1054856f6e1307fdfb56d51abcf9a87055ee0140/submission-guidelines.md
 tags:
 - governance
 - working-groups
-- guidelines
-- intake
+- proposals
+- lifecycle
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:56:26.465558+00:00'
+  at: '2026-12-28T21:00:29.519906+00:00'
 sources:
-- id: evt-working-group-proposals-file-87b3376703c5-313cc435
-  resource: https://github.com/aaif/working-group-proposals/blob/1054856f6e1307fdfb56d51abcf9a87055ee0140/.github/ISSUE_TEMPLATE/working-group-proposal.yml
-  author: Manik Surtani
-  last_modified: '2026-10-15T16:14:24+11:00'
-- id: evt-working-group-proposals-file-b33563055168-6c29ea3b
-  resource: https://github.com/aaif/working-group-proposals/blob/1054856f6e1307fdfb56d51abcf9a87055ee0140/README.md
+- id: evt-working-group-proposals-file-67593d7c0dc3-a2eb51a2
+  resource: https://github.com/aaif/working-group-proposals/blob/1054856f6e1307fdfb56d51abcf9a87055ee0140/submission-guidelines.md
   author: Manik Surtani
   last_modified: '2026-10-15T16:14:24+11:00'
 ---
 
 # Overview
-The Working Group Submission Guidelines establish the operating procedure for proposing a new working group (WG) or reviving a concluded working group under the Agentic AI Foundation (AAIF)[^evt-working-group-proposals-file-b33563055168-6c29ea3b]. Managed via issue templates in the `aaif/working-group-proposals` repository, the process coordinates initial intake, member eligibility checks, Technical Committee review, and Governing Board approval[^evt-working-group-proposals-file-87b3376703c5-313cc435][^evt-working-group-proposals-file-b33563055168-6c29ea3b].
+The Working Group Proposal Submission Guidelines define the preparation standards, eligibility requirements, and structural intake process for proposing new AAIF Working Groups (WGs) or reviving Concluded WGs.[^evt-working-group-proposals-file-67593d7c0dc3-a2eb51a2] The guidelines provide practical intake instructions for completing the proposal application while remaining subordinate to the authoritative Working Group Lifecycle Policy.[^evt-working-group-proposals-file-67593d7c0dc3-a2eb51a2]
 
 # Architecture / Specification
+Proposals submitted to `aaif/working-group-proposals` must satisfy several structural criteria evaluated by the Technical Committee:[^evt-working-group-proposals-file-67593d7c0dc3-a2eb51a2]
+- **Submitter and Chair Eligibility:** Proposals may be submitted by representatives of Platinum, Gold, Silver, or Associate AAIF member organizations; non-members must secure sponsorship from a member representative.[^evt-working-group-proposals-file-67593d7c0dc3-a2eb51a2] Proposed WG chairs must represent Platinum, Gold, or Silver member organizations.[^evt-working-group-proposals-file-67593d7c0dc3-a2eb51a2]
+- **Enduring Scope vs. Workstreams:** WGs must center on enduring, multi-year problem domains relevant to agentic AI; time-boxed deliverables such as single benchmarks, guides, or reports must be routed as workstreams inside existing WGs.[^evt-working-group-proposals-file-67593d7c0dc3-a2eb51a2]
+- **First-Year Charter Objectives:** Applications must define concrete first-year deliverables—including technical reports, standards, datasets, benchmarks, or tooling—along with a proposed meeting cadence, while full charters are drafted during the Sandbox phase.[^evt-working-group-proposals-file-67593d7c0dc3-a2eb51a2]
+- **Revival Protocol:** Submissions seeking to revive a Concluded WG must reference historical repositories and past charters, explicitly explaining the changed conditions and new community commitments justifying reactivation.[^evt-working-group-proposals-file-67593d7c0dc3-a2eb51a2]
 
-## Eligibility and Participation Rules
-- **Submitter Eligibility**: Working group proposals must be submitted by a designated representative of an AAIF member organization[^evt-working-group-proposals-file-87b3376703c5-313cc435]. Non-member contributors seeking to form a WG must secure sponsorship from an existing member organization[^evt-working-group-proposals-file-b33563055168-6c29ea3b].
-- **Chair Eligibility**: WG chairs must be affiliated with Platinum, Gold, or Silver member organizations[^evt-working-group-proposals-file-87b3376703c5-313cc435].
-- **Community Participation**: Working group participation is open to anyone across the broader open-source community regardless of membership status[^evt-working-group-proposals-file-87b3376703c5-313cc435][^evt-working-group-proposals-file-b33563055168-6c29ea3b].
+# Lifecycle History
+Formalized on October 15, 2026, within `aaif/working-group-proposals` as the standard intake guide accompanying the Technical Committee's lifecycle policies.[^evt-working-group-proposals-file-67593d7c0dc3-a2eb51a2]
 
-## Application and Review Workflow
-1. **Submission**: The submitter files a structured proposal using the `working-group-proposal.yml` template, providing organizational affiliation, scope description, proposed deliverables, and chair nominations[^evt-working-group-proposals-file-87b3376703c5-313cc435].
-2. **Staff Completeness Check**: AAIF staff evaluate the submission for required fields and organizational standing[^evt-working-group-proposals-file-b33563055168-6c29ea3b].
-3. **Asynchronous Review**: The [Technical Committee](../governance/technical-committee.md) reviews and discusses the proposal directly within the issue thread[^evt-working-group-proposals-file-b33563055168-6c29ea3b].
-4. **Governing Approvals**: Formal activation requires both TC review and Governing Board sign-off[^evt-working-group-proposals-file-b33563055168-6c29ea3b].
-5. **Incubation in Sandbox**: Upon initial approval, the working group begins in the **Sandbox** stage to initiate meetings, fulfill reporting obligations, and draft its formal charter; it transitions to **Active** only after the Technical Committee approves its charter[^evt-working-group-proposals-file-87b3376703c5-313cc435][^evt-working-group-proposals-file-b33563055168-6c29ea3b].
+# References
+- [`working-group-lifecycle-policy`](../policies/working-group-lifecycle-policy.md)
+- [`technical-committee`](../governance/technical-committee.md)
+- [`working-group-reporting-template`](../guidelines/working-group-reporting-template.md)
 
-## Triage Status Labels
-Proposals tracked on the Working Group Proposals project board use five standardized status labels[^evt-working-group-proposals-file-b33563055168-6c29ea3b]:
-- `New`: The proposal is newly submitted and placed in the review backlog[^evt-working-group-proposals-file-b33563055168-6c29ea3b].
-- `Approved`: The proposal has cleared required approvals, allowing the WG to enter Sandbox[^evt-working-group-proposals-file-b33563055168-6c29ea3b].
-- `Declined`: The proposal has been declined, with documented rationale in the issue thread[^evt-working-group-proposals-file-b33563055168-6c29ea3b].
-- `Waiting on Comment`: Additional feedback or details are requested from submitters[^evt-working-group-proposals-file-b33563055168-6c29ea3b].
-- `Too Early`: The proposal lacks maturity for standalone group status, with guidance provided for future reapplication or workstream consolidation[^evt-working-group-proposals-file-b33563055168-6c29ea3b].
-
-## Reviving Concluded Working Groups
-Revival proposals follow the same intake template but must explicitly reference the concluded working group's repository, link to previous charters, and outline what community dynamics or technical priorities have changed to warrant reactivation[^evt-working-group-proposals-file-87b3376703c5-313cc435].
-
-[^evt-working-group-proposals-file-87b3376703c5-313cc435]: https://github.com/aaif/working-group-proposals/blob/1054856f6e1307fdfb56d51abcf9a87055ee0140/.github/ISSUE_TEMPLATE/working-group-proposal.yml
-[^evt-working-group-proposals-file-b33563055168-6c29ea3b]: https://github.com/aaif/working-group-proposals/blob/1054856f6e1307fdfb56d51abcf9a87055ee0140/README.md
+[^evt-working-group-proposals-file-67593d7c0dc3-a2eb51a2]: https://github.com/aaif/working-group-proposals/blob/1054856f6e1307fdfb56d51abcf9a87055ee0140/submission-guidelines.md

@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-pr-63",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "PR#63",
+  "title": "Add withdrawal before release to Approval Checkpoint",
+  "timestamp": "2026-12-26T04:57:51Z",
+  "author": "suirindo",
+  "url": "https://github.com/aaif/wg-security-and-privacy/pull/63",
+  "summary": "First part of #61, as @Rul1an suggested there.\n\nBefore: the draft leaves open whether revocation before execution is in scope, and from which source its status comes.\n\nAfter: a withdrawal that comes before the release stops the action, and one that comes after it is answered as t...",
+  "pointers": [],
+  "inline_text": "First part of #61, as @Rul1an suggested there.\n\nBefore: the draft leaves open whether revocation before execution is in scope, and from which source its status comes.\n\nAfter: a withdrawal that comes before the release stops the action, and one that comes after it is answered as too late. The status comes from the approval source.\n\nWhat changes in `DRAFT-approval_checkpoint_pattern.md`:\n\n- **Solution:** the new paragraph \"Release in one step\".\n- **Residual Risks:** the bullet on state that changes between the check and the effect now says what the one-step release covers and what stays open.\n- **Appendix:** the validation cases V9 and V10.\n- **Notes for the Working Group:** the open question on revocation is replaced by the answer above. Merging this PR settles that question, so please say so here if you see it differently.\n\nThe paragraph differs from #61 in two places. The sentence on a late withdrawal is reworded and keeps its meaning. A new sentence says that a late withdrawal still stops every later release, which matters for an approval with several uses. The target version and V11 follow in the next PR.\n\nI checked both cases in the model from #61. V9 fails when the withdrawal check is removed, and V10 fails when the comparison and the release become two steps. The model runs in one process and covers no real service.\n\nThis branch starts from `main` and merges with #28 without conflict in either order. #28 mentions a Google Doc copy of this draft. I have not changed that copy, so it needs the same text before the next sync.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": []
+}

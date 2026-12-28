@@ -1,41 +1,43 @@
 ---
 type: resource
-title: nono Runtime Security Architecture
-description: Host-level runtime security system providing kernel-enforced sandboxing,
-  credential confinement, and boundary telemetry mediation.
-resource: https://github.com/aaif/wg-observability-and-traceability/pull/52
+title: nono
+description: Open-source agent runtime security system providing kernel-enforced sandboxing,
+  credential confinement, and instruction provenance verification.
+resource: https://github.com/aaif/project-proposals/issues/61
 tags:
-- runtime-security
-- sandboxing
-- observability
-- telemetry
-- kernel-enforcement
+- security
+- sandbox
+- runtime
+- credentials
+- sigstore
+- proposal
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:38:42.160267+00:00'
+  at: '2026-12-28T21:00:29.519906+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-pr-52
-  resource: https://github.com/aaif/wg-observability-and-traceability/pull/52
-  author: Salkimmich
-  last_modified: '2026-09-24T03:32:21+00:00'
+- id: evt-project-proposals-issue-61
+  resource: https://github.com/aaif/project-proposals/issues/61
+  author: lukehinds
+  last_modified: '2026-10-17T08:06:23+00:00'
 ---
 
 # Overview
-
-nono is a host-level runtime security framework designed to confine autonomous AI agents through kernel-level isolation, granular credential confinement, and verifiable telemetry instrumentation [^evt-wg-observability-and-traceability-pr-52]. Positioned in the SAF-M-74 class of isolation runtimes, nono enforces execution boundaries below Layer 7, bridging system-level tracing with agent orchestration [^evt-wg-observability-and-traceability-pr-52].
+`nono` is an open-source runtime security system and AAIF Sandbox project proposal providing kernel-enforced sandboxing, credential confinement, and instruction verification for autonomous AI agents, coding assistants, and Model Context Protocol (MCP) servers.[^evt-project-proposals-issue-61] Created by Luke Hinds, nono establishes composable, host-level execution boundaries outside the agent's control to prevent privilege escalation and credential leakage.[^evt-project-proposals-issue-61]
 
 # Architecture / Specification
-
-nono establishes containment and observability across multiple execution boundaries [^evt-wg-observability-and-traceability-pr-52]:
-
-- **Kernel-Enforced Sandboxing**: Provides host-level process isolation, preventing agent tasks from accessing host resources or credentials outside explicit capability grants [^evt-wg-observability-and-traceability-pr-52].
-- **Boundary Telemetry Rows**: Standardizes telemetry mappings for both the `Agent → Gateway / Runtime` and `Agent → Human (HITL)` boundaries, linking runtime audit records with governance events [^evt-wg-observability-and-traceability-pr-52].
-- **Verification and Cryptographic Signatures**: Employs an alpha cryptographic hashing scheme and reproducible golden vector test fixtures to enable deterministic verification of audit logs and containment states [^evt-wg-observability-and-traceability-pr-52].
-- **Trace Context Propagation**: Evaluations indicate that nono's current sandbox realization does not automatically propagate W3C distributed trace context (`TRACEPARENT`, `TRACESTATE`, `BAGGAGE`) into the sandboxed guest environment, necessitating upstream allow-lists and proxy-level baggage forwarding [^evt-wg-observability-and-traceability-pr-52].
+nono isolates agent execution through operating system primitives and cryptographic verification:[^evt-project-proposals-issue-61]
+- **Kernel-Enforced Sandboxing:** Confines file system access, network endpoints, and execution capabilities across Linux and macOS environments with low latency and zero configuration.[^evt-project-proposals-issue-61]
+- **Per-Command Credential Management:** Enforces least privilege across complex toolchains by locking down credentials and secrets away from the agent's direct access.[^evt-project-proposals-issue-61]
+- **Instruction and Skill Provenance:** Leverages Sigstore signatures to verify the origin and cryptographic integrity of instruction files (such as `AGENTS.md`), rejecting unsigned or tampered policy files before execution.[^evt-project-proposals-issue-61]
+- **Ecosystem Integration:** Works alongside network proxies such as [`agentgateway`](../resources/agentgateway.md) by governing local process boundaries, while securing runtime execution for harnesses like [`goose`](../resources/goose.md), Claude Code, and custom agent frameworks.[^evt-project-proposals-issue-61]
 
 # Lifecycle History
+Initiated in February 2026 under the Apache 2.0 license, nono submitted an application for AAIF Sandbox maturity in Project Proposals Issue #61, sponsored by Technical Committee member Sambhav Kothari (Bloomberg).[^evt-project-proposals-issue-61]
 
-- **2026-09**: Documented reference architecture and boundary telemetry mapping in WG Observability & Traceability PR #52, aligning lower-layer kernel enforcement with cross-cutting AAIF evidence models [^evt-wg-observability-and-traceability-pr-52].
+# References
+- [`goose`](../resources/goose.md)
+- [`agentgateway`](../resources/agentgateway.md)
+- [`attested-isolated-runtime`](../patterns/attested-isolated-runtime.md)
 
-[^evt-wg-observability-and-traceability-pr-52]: https://github.com/aaif/wg-observability-and-traceability/pull/52
+[^evt-project-proposals-issue-61]: https://github.com/aaif/project-proposals/issues/61

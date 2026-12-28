@@ -1,54 +1,73 @@
 ---
 type: skill
-title: AAIF Working Group Meeting Notes Skill
+title: AAIF Working Group Meeting Notes
 description: Procedural agent skill authoring standardized AAIF working group meeting
-  notes from transcripts and AI summaries under strict provenance and formatting rules.
-resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-meeting-notes/SKILL.md
+  notes from transcripts and attendee records.
+resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-meeting-notes/template.md
 tags:
 - skills
-- working-groups
 - governance
-- meeting-notes
+- working-groups
+- operations
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:46:30.463637+00:00'
+  at: '2026-12-28T20:45:59.156184+00:00'
 sources:
-- id: evt-working-group-chairs-file-fc8df0f0524f-110370cf
-  resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-meeting-notes/SKILL.md
+- id: evt-working-group-chairs-file-8f3607b2d562-057d3b11
+  resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-meeting-notes/template.md
   author: Alex Frazer
   last_modified: '2026-10-01T20:34:02-04:00'
 ---
 
 # Overview
 
-The AAIF Working Group Meeting Notes skill (`aaif-wg-meeting-notes`) is a procedural agent skill designed to synthesize and standardize meeting records for AAIF working group chairs [^evt-working-group-chairs-file-fc8df0f0524f-110370cf]. It ingests raw meeting artifacts—specifically AI-generated summaries, audio or video recording links, and transcripts—and formats them according to the standardized chair template [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
+`aaif-wg-meeting-notes` is a procedural agent skill and operational guideline maintained by the Working Group Chairs to produce consistent, auditable records of technical deliberations, decisions, and deliverables across all Agentic AI Foundation workstreams.[^evt-working-group-chairs-file-8f3607b2d562-057d3b11] The skill structures raw transcripts, recording metadata, and chat logs into standardized markdown files stored within working group repositories.[^evt-working-group-chairs-file-8f3607b2d562-057d3b11]
 
-To ensure auditability and factual accuracy, the skill operates with model invocation disabled (`disable-model-invocation: true`), enforcing deterministic script-like transformation rather than autonomous delegation [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
+Related reporting workflows include the [Working Group Reporting Template](../guidelines/working-group-reporting-template.md) and the [AAIF WG Monthly Report](../skills/aaif-wg-monthly-report.md) generation skill.
 
 # Architecture / Specification
 
-## Input Schema and Validation
+The standard meeting record template enforces a uniform header and section hierarchy:[^evt-working-group-chairs-file-8f3607b2d562-057d3b11]
 
-The skill mandates several required fields prior to processing [^evt-working-group-chairs-file-fc8df0f0524f-110370cf]:
-- **Working group name**: Full official working group identifier (for example, Security and Privacy Working Group).
-- **Meeting date**: Formatted strictly as ISO `YYYY-MM-DD`.
-- **Artifact links**: URLs pointing to AI summary, transcript, and session recording.
-- **Source text**: Unabridged transcript and AI-generated summary content.
+```markdown
+# <Working Group Name>
 
-## Transformation and Verification Rules
+## Meeting — YYYY-MM-DD
 
-Execution is bound by strict invariant rules [^evt-working-group-chairs-file-fc8df0f0524f-110370cf]:
-- **Transcript primacy**: When an AI-generated summary and the raw transcript conflict, the transcript is treated as ground truth [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
-- **Consensus verification for decisions**: A statement may only be classified under Decisions if the transcript demonstrates active consensus during the session [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
-- **Deliverable vs. Action Item separation**: Tangible work products (specifications, reports, architectural documents) are recorded as Deliverables, whereas individual operational tasks are marked as Action Items [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
-- **Prohibition on invented metadata**: Action item owners and due dates must never be hallucinated; unstated attributes default to `TBD` [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
-- **Empty section handling**: Vacant sections must be explicitly recorded as `- None` to prevent ambiguous omissions [^evt-working-group-chairs-file-fc8df0f0524f-110370cf].
+## Resources
+- [AI Summary](link)
+- [Transcript](link)
+- [Recording](link)
 
-## Related Concepts
+## Topics Discussed
+- Topic 1
+- Topic 2
 
-- [Working Group Reporting Template](../guidelines/working-group-reporting-template.md)
-- [Taxonomy & Landscape Meeting Notes](../guidelines/taxonomy-landscape-meeting-notes.md)
-- [Working Group Monthly Report Skill](aaif-wg-monthly-report.md)
+## Decisions
+- Decision 1
 
-[^evt-working-group-chairs-file-fc8df0f0524f-110370cf]: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-meeting-notes/SKILL.md
+## Deliverables
+- Deliverable 1
+
+## Action Items
+| Owner | Action | Due |
+|-------|--------|-----|
+| Name  | Task   | Date |
+```
+
+Key structural constraints include:[^evt-working-group-chairs-file-8f3607b2d562-057d3b11]
+
+- **Top-Level Identity**: Must specify the formal Working Group Name as the H1 header, followed by the meeting date in ISO `YYYY-MM-DD` format.[^evt-working-group-chairs-file-8f3607b2d562-057d3b11]
+- **Canonical Resources**: Standard links must be provided for AI summaries, raw transcripts, and audio/video recordings.[^evt-working-group-chairs-file-8f3607b2d562-057d3b11]
+- **Structured Action Items**: A three-column markdown table strictly capturing `Owner`, `Action`, and `Due` date to preserve accountability across meetings.[^evt-working-group-chairs-file-8f3607b2d562-057d3b11]
+
+# Lifecycle History
+
+Standardized across foundation working groups by repository maintainers under `aaif/working-group-chairs`.[^evt-working-group-chairs-file-8f3607b2d562-057d3b11]
+
+# References
+
+- Meeting notes template in `aaif/working-group-chairs`.[^evt-working-group-chairs-file-8f3607b2d562-057d3b11]
+
+[^evt-working-group-chairs-file-8f3607b2d562-057d3b11]: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-meeting-notes/template.md

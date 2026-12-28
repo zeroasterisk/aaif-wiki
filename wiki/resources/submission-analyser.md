@@ -1,51 +1,34 @@
 ---
 type: resource
 title: Submission Analyser
-description: Headless GitHub Actions triage agent built on Flue 2.0 that analyzes
-  issue proposals via GitHub Copilot without repository write access.
-resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/docs/secrets.md
+description: Headless GitHub Actions triage agent built on Flue 2.0 enforcing cross-repository
+  isolation, dry-run canary verification, and multi-model fallback resilience.
+resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/.github/workflows/canary.yml
 tags:
-- tooling
-- ci-cd
 - github-actions
-- copilot
 - triage
+- automation
+- testing
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:22:53.241770+00:00'
+  at: '2026-12-28T20:40:54.452027+00:00'
 sources:
-- id: evt-submission-analyser-file-973b5680342c-d651657e
-  resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/docs/secrets.md
+- id: evt-submission-analyser-file-4b56c7c159ef-381bcc10
+  resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/.github/workflows/canary.yml
   author: Manik Surtani
-  last_modified: '2026-08-20T17:10:18+10:00'
-- id: evt-submission-analyser-file-31e1ac583aa4-9cc8bb73
-  resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/.github/workflows/probe-copilot.yml
-  author: Manik Surtani
-  last_modified: '2026-08-20T17:58:39+10:00'
-- id: evt-submission-analyser-file-4a20043f76a6-7597f83c
-  resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/docs/models.md
-  author: Manik Surtani
-  last_modified: '2026-08-20T17:58:39+10:00'
+  last_modified: '2026-09-29T10:55:53+10:00'
 ---
 
 # Overview
-Submission Analyser is an automated, headless GitHub Actions triage agent designed to evaluate project proposals and community issue submissions across repositories using Flue 2.0 and GitHub Copilot inference[^evt-submission-analyser-file-973b5680342c-d651657e]. Running strictly with read-only repository permissions (`contents: read`), the agent processes issue content, writes analysis reports directly to Google Docs, and posts notifications via Discord webhooks without retaining write access to target repositories[^evt-submission-analyser-file-973b5680342c-d651657e].
+Submission Analyser is a headless GitHub Actions triage and review agent built on the Flue 2.0 runtime that evaluates inbound community submissions against Foundation guidelines and policies.[^evt-submission-analyser-file-4b56c7c159ef-381bcc10] Designed to operate securely across repository boundaries, it isolates untrusted issue payloads from privileged publishing operations through strict token scoping and dry-run execution pipelines.[^evt-submission-analyser-file-4b56c7c159ef-381bcc10]
 
 # Architecture / Specification
-The agent operates an inference pipeline restricted exclusively to the GitHub Copilot provider[^evt-submission-analyser-file-4a20043f76a6-7597f83c]. All configured models follow the `<provider-id>/<model-id>` specifier format, typically configuring `github-copilot/claude-opus-4.7` as the primary model and `github-copilot/gpt-5.4` as fallback[^evt-submission-analyser-file-973b5680342c-d651657e][^evt-submission-analyser-file-4a20043f76a6-7597f83c]. Environment assertions reject non-Copilot providers at startup, preventing arbitrary external API routing and ensuring compliance with organizational data handling bounds[^evt-submission-analyser-file-4a20043f76a6-7597f83c].
+The runtime architecture combines autonomous issue analysis with defensive CI/CD controls and active health validation:[^evt-submission-analyser-file-4b56c7c159ef-381bcc10]
 
-Model invocation within GitHub Actions workflows utilizes an ephemeral `GITHUB_TOKEN` minted with `copilot-requests: write` permissions[^evt-submission-analyser-file-31e1ac583aa4-9cc8bb73]. Copilot inference endpoints do not accept raw personal access tokens (PATs) or GitHub App server-to-server tokens directly, rejecting them with 400 Bad Request errors; the runtime conducts a short-lived token exchange against `https://api.github.com/copilot_internal/v2/token` presenting specific editor headers[^evt-submission-analyser-file-4a20043f76a6-7597f83c]. The automated probe suite (`probe-copilot.yml`) validates the workflow token's Copilot entitlement via non-billing read requests prior to execution[^evt-submission-analyser-file-31e1ac583aa4-9cc8bb73].
+- **Model Canary Workflow**: A scheduled and dispatchable canary pipeline executes the full agent loop against fixed historical issues to detect upstream model provider drifts, endpoint contract changes, and entitlement revocations before real triage workflows fail.[^evt-submission-analyser-file-4b56c7c159ef-381bcc10]
+- **Dual-Leg Matrix and Fallback Testing**: The verification harness runs an independent matrix leg for both the primary model (`github-copilot/claude-opus-4.7`) and fallback model (`github-copilot/gpt-5.4`) with `fail-fast: false`, ensuring fallback paths are continuously exercised rather than failing silently when the primary provider encounters outages.[^evt-submission-analyser-file-4b56c7c159ef-381bcc10]
+- **Scoped Least-Privilege Entitlements**: Canary executions run with strict read-only repository permissions (`contents: read`, `issues: read`) and request inference via `copilot-requests: write` on GitHub's built-in workflow token rather than persistent Personal Access Tokens (PATs).[^evt-submission-analyser-file-4b56c7c159ef-381bcc10]
+- **Dry-Run Containment**: Testing runs enforce `DRY_RUN=1`, which renders and validates triage decisions while omitting outbound Google Drive, Discord, and GitHub commenting credentials, minimizing exposure windows during automated verification runs.[^evt-submission-analyser-file-4b56c7c159ef-381bcc10]
 
-Cross-repository analysis is governed through the `TARGET_REPOSITORY` variable, ensuring the analyzer processes designated upstream repositories rather than inferring scope from the runner's host repository[^evt-submission-analyser-file-973b5680342c-d651657e].
-
-# Lifecycle History
-Maintained under active development in the `aaif/submission-analyser` repository as an operational triage utility, demonstrating secure credential minimization and token exchange handling within CI/CD automation[^evt-submission-analyser-file-973b5680342c-d651657e][^evt-submission-analyser-file-31e1ac583aa4-9cc8bb73].
-
-# References
-- Triage runtime: Flue 2.0
-- Credential reference: `docs/secrets.md` and `docs/models.md` in `aaif/submission-analyser`
-
-[^evt-submission-analyser-file-31e1ac583aa4-9cc8bb73]: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/.github/workflows/probe-copilot.yml
-[^evt-submission-analyser-file-4a20043f76a6-7597f83c]: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/docs/models.md
-[^evt-submission-analyser-file-973b5680342c-d651657e]: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/docs/secrets.md
+[^evt-submission-analyser-file-4b56c7c159ef-381bcc10]: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/.github/workflows/canary.yml

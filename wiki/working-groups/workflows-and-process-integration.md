@@ -1,40 +1,33 @@
 ---
 type: working-group
 title: Workflows and Process Integration Working Group
-description: Technical working group establishing open workflow models, execution
-  semantics, reference architectures, and enterprise use case inventories for agentic
-  systems.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b26c3390db49bc14bfb71db79eebf41dc499948/reporting/2026-10-report.md
+description: Technical working group standardizing agentic workflow abstractions,
+  reference architectures, execution shapes, and human-in-the-loop governance patterns.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md
 tags:
 - working-group
 - workflows
-- reference-architectures
-- use-cases
+- reference-architecture
+- patterns
+- governance
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:14:04.350364+00:00'
+  at: '2026-12-28T21:08:01.372265+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b26c3390db49bc14bfb71db79eebf41dc499948/reporting/2026-10-report.md
+- id: evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md
   author: Yaron Schneider
-  last_modified: '2026-11-30T20:42:07-08:00'
+  last_modified: '2026-11-05T08:38:51-08:00'
 ---
 
 # Overview
+The Workflows and Process Integration Working Group defines shared agentic workflow abstractions, execution profiles, reference architectures, and enterprise integration patterns for autonomous and human-in-the-loop systems[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e]. Co-chaired by Yaron Schneider (Diagrid) and Adam Seligman (Workato), the group develops composable building blocks that separate probabilistic model planning from deterministic execution controls[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e].
 
-The Workflows and Process Integration Working Group develops neutral architectural models, orchestration patterns, and real-world taxonomy for agent-driven operational systems [^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022]. Chaired by Yaron Schneider and Adam Seligman, the working group coordinates activity across three parallel workstreams: Reference Architectures, Critical Use Cases, and Workflow Taxonomy [^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022].
+# Deliverables and Architecture Roadmap
+The working group produces core reference architectures, empirical use-case classifications, and foundational workflow taxonomy:
+- **Reference Architectures:** The group ratified [Single-Agent Process with Human Approval](../architectures/single-agent-human-approval.md) by unanimous vote at the September 17, 2026 plenary, establishing the foundational proposal-execution split pattern[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e]. The [Bounded Autonomous Remediation](../architectures/bounded-autonomous-remediation.md) architecture merged along with formal validation records evaluating deployment boundaries against blast radius and reversibility[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e].
+- **Critical Use Cases Inventory:** An observational catalog covering 88 enterprise deployments across 15 industry verticals[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e]. To avoid confusing empirical observations with normative reference patterns, observed structures are formally classified as workflow "shapes" rather than prescriptive patterns[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e].
+- **Taxonomy Alignment:** The working group collaborates with the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md), standardizing [activity](../taxonomy/activity.md) as the bounded workflow subunit while using "business task" as the provisional term for incoming business-level requests[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e].
 
-# Architecture / Specification
-
-The working group organizes its technical outputs along three functional tracks [^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022]:
-
-- **Reference Architectures**: Develops end-to-end architectures and component primitives. Key specifications include [Single-Agent Human Approval](../architectures/single-agent-human-approval.md) (clarified to denote a single approval gatekeeper agent rather than a solitary system agent), [Bounded Autonomous Remediation](../architectures/bounded-autonomous-remediation.md), and [Parallel Research and Merge](../architectures/parallel-research-and-merge.md) [^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022]. Twelve core workflow primitives (P01–P12) compose into patterns that structure these reference implementations [^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022].
-- **Critical Use Cases**: Catalogues real-world enterprise deployments. Its empirical inventory spans 88 documented use cases across 15 industry sectors, supported by a formal classification schema ratified by member vote in October 2026 [^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022].
-- **Taxonomy**: Standardizes execution and workflow nomenclature upstream into the Foundation vocabulary, including primitives such as activity, determinism, discovery, and handoff [^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022].
-
-# Lifecycle History
-
-At the October 29, 2026 plenary, member companies voted to ratify both the [Agentic Use Case Inventory](../resources/agentic-use-case-inventory.md) and the classification schema as formal workstream deliverables, initiating plans to publish the combined deliverable as an official AAIF white paper [^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022]. Upstream taxonomy contributions merged into the shared AAIF terminology on October 5, 2026 [^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022].
-
-[^evt-wg-workflows-and-process-integration-file-97645e09a3ef-9feaa022]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b26c3390db49bc14bfb71db79eebf41dc499948/reporting/2026-10-report.md
+[^evt-wg-workflows-and-process-integration-file-60f28464dd94-4c7ddd9e]: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/reporting/2026-09-report.md

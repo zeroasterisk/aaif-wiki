@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-issue-11",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "ISSUE#11",
+  "title": "Worked example for the assurance table: what can a retained pre-purchase price check establish?",
+  "timestamp": "2026-12-23T21:56:39Z",
+  "author": "TKCollective",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/issues/11",
+  "summary": "Would a short pre-purchase example be useful for the assurance table?\n\nThis relates to the distinction in #7 between what a record reports and what a later reader can independently establish. Here the check happens before an automated purchase.\n\nA synthetic example: an agent rece...",
+  "pointers": [],
+  "inline_text": "Would a short pre-purchase example be useful for the assurance table?\n\nThis relates to the distinction in #7 between what a record reports and what a later reader can independently establish. Here the check happens before an automated purchase.\n\nA synthetic example: an agent receives a quote of USD 0.06 per lookup and has been supplied an applicable rate of USD 0.04 per lookup. A deterministic comparison records a mismatch.\n\nWhat a later reader can establish depends on which evidence was retained.\n\n| Evidence retained | What a later reader can establish |\n| --- | --- |\n| 1. The signed result and a key to verify it | That a particular key signed exactly this result and it has not changed since. Whether the key is the issuer's depends on how the reader obtained it. |\n| 2. Row 1, plus the exact offer and terms that were supplied and the pinned comparison rule | That these are the inputs that were checked (the result records their hashes), and whether replaying the comparison gives the recorded mismatch. |\n| 3. Row 1 and the offer, without the terms | The recorded conclusion is still readable, but the comparison cannot be reproduced. |\n| 4. Row 2, plus an independently authenticated agreement | Whether the supplied rate corresponds to that agreement, subject to its scope and dates. |\n\nEven a reproducible comparison does not by itself establish that the quote was the seller's, who authorized the purchase, whether the agent acted on the result, or whether payment occurred. The same limits apply to a matching result.\n\nDisclosure: I'm the founder of Tanilo, which implements a check of this kind. The rule and its test vectors are public:\n\nhttps://github.com/TKCollective/tanilo-receipt-spec/blob/4401b60/checks/contract-price-match/README.md#replay-a-check\n\nWould this fit as a separate acting-side example, or alongside an existing case? I'm happy to prepare a short documentation contribution in the group's preferred format.\n\n-JK",
+  "labels": []
+}

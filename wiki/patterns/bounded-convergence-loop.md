@@ -2,52 +2,49 @@
 type: pattern
 title: Bounded Convergence Loop
 description: Iterative workflow pattern executing agent attempts within strict budget
-  limits while delegating success determination to an independent gate.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/patterns/bounded-convergence-loop.md
+  limits while delegating convergence decisions to an independent deterministic gate.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/patterns/bounded-convergence-loop.md
 tags:
-- patterns
+- pattern
 - loop
-- convergence
-- workflows
-- remediation
+- retry
+- workflow
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:24:53.074107+00:00'
+  at: '2026-12-28T21:08:56.389359+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/patterns/bounded-convergence-loop.md
+- id: evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/patterns/bounded-convergence-loop.md
   author: Mario Zagar
-  last_modified: '2026-08-28T22:42:47-04:00'
-- id: evt-wg-workflows-and-process-integration-file-7443f6b14b82-702c4424
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/README.md
-  author: Mario Zagar
-  last_modified: '2026-08-28T22:42:47-04:00'
+  last_modified: '2026-11-05T08:39:35-08:00'
 ---
 
 # Overview
-The Bounded Convergence Loop is an iterative workflow orchestration pattern that enables an agent to iteratively diagnose, attempt repairs, and refine work until meeting a declared acceptance condition or exhausting defined boundaries.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0] It mitigates the risk of runaway iteration, excessive API expenditures, and unintended drift by enforcing explicit budget caps and stripping the agent of authority to judge its own convergence.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]
+
+The Bounded Convergence Loop is an orchestration pattern for iteratively refining agent attempts on bounded operational problems until an independent acceptance condition passes or configured failure and escalation limits are reached.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]
+
+Many automated business tasks (such as type fixes, linting, and dependency reconciliations) cannot reliably converge in a single pass. This pattern provides structured iteration while preventing runaway loops, budget depletion, or self-declared success by grounding convergence in an external deterministic gate.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]
 
 # Architecture / Specification
-The pattern is a foundational building block for [Bounded Autonomous Remediation](../architectures/bounded-autonomous-remediation.md), coordinating iterative reasoning within deterministic workflow constraints.[^evt-wg-workflows-and-process-integration-file-7443f6b14b82-702c4424]
 
-## Operational Flow
-1. **Admit Bounded Task:** The workflow admits a bounded task with pre-declared scope, tool permissions, context, and acceptance conditions.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]
-2. **Agent Execution:** The agent performs scoped, permitted actions within an isolated environment.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]
-3. **Deterministic Evaluation:** A [Deterministic Acceptance Gate](deterministic-acceptance-gate.md) evaluates the candidate output independently.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0] If accepted, the workflow exits to a controlled effect application.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]
-4. **Budget and Retry Assessment:** If not accepted, workflow logic assesses retry criteria against budget bounds (iteration limit plus time or cost limits).[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0] If budget remains, another attempt begins; otherwise, the workflow escalates, stops, or logs failure.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]
+### Invariants
 
-## Invariants
-- Scope, tool permissions, and acceptance conditions must be established prior to loop execution.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]
-- The agent cannot declare its own convergence; an independent gate must evaluate every attempt.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]
-- Every retry requires an explicit budget consisting of an iteration limit and at least one of time or cost limits.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]
-- Workflow restarts must resume from recorded state and attempt counts rather than resetting budget counters.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]
-- Results passing technical checks but violating scope cannot advance to protected execution.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]
+- **Bounded Task Contract:** The task has explicit scope, allowed tools, and acceptance criteria defined prior to loop execution.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]
+- **External Convergence Authority:** The agent cannot certify its own completion; every attempt is judged by a [Deterministic Acceptance Gate](deterministic-acceptance-gate.md).[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]
+- **Strict Multi-Dimensional Budget:** Iterations are bounded by explicit attempt counts, cost limits, and execution timeouts.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]
+- **Stateful Resumption:** In the event of system restart or failure, attempt state and accumulated costs are resumed from durable records rather than reset.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]
+- **Guaranteed Non-Success Handling:** Exhaustion of retry limits immediately triggers an auditable failure, abstention, or escalation path.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]
 
-Related patterns include [Proposal/Execution Split](proposal-execution-split.md) and [Durable Wait](durable-wait.md).
+# Lifecycle History
+
+- Formulated and merged into the Workflows and Process Integration Working Group pattern catalog.[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]
 
 # References
-- [AAIF Workflows & Process Integration WG - Bounded Convergence Loop](https://github.com/aaif/wg-workflows-and-process-integration)[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]
 
-[^evt-wg-workflows-and-process-integration-file-7443f6b14b82-702c4424]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/README.md
-[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-19da1bf0]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/patterns/bounded-convergence-loop.md
+- [Bounded Autonomous Remediation](../architectures/bounded-autonomous-remediation.md)
+- [Deterministic Acceptance Gate](deterministic-acceptance-gate.md)
+- [Proposal/Execution Split](proposal-execution-split.md)
+- [Durable Wait](durable-wait.md)
+
+[^evt-wg-workflows-and-process-integration-file-dc0b08806fbd-14b411d8]: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/patterns/bounded-convergence-loop.md

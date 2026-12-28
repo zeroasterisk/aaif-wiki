@@ -1,47 +1,57 @@
 ---
 type: architecture
-title: Bounded Autonomous Remediation Reference Architecture
-description: Job-oriented reference architecture resolving bounded operational business
-  tasks through iterative agent activities and deterministic acceptance gates.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/49
+title: Bounded Autonomous Remediation
+description: Job-oriented reference architecture resolving bounded operational tasks
+  through iterative agent attempts governed by deterministic acceptance gates and
+  safe escalation.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/architectures/bounded-autonomous-remediation.md
 tags:
 - architecture
 - remediation
-- workflows
-- reference-architecture
+- deterministic-gate
+- workflow
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:50:42.944326+00:00'
+  at: '2026-12-28T21:08:56.389359+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-pr-49
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/49
-  author: mzagar
-  last_modified: '2026-10-09T11:27:17+00:00'
+- id: evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/architectures/bounded-autonomous-remediation.md
+  author: Mario Zagar
+  last_modified: '2026-11-05T08:39:35-08:00'
 ---
 
 # Overview
 
-The Bounded Autonomous Remediation reference architecture specifies a job-oriented workflow design for safely diagnosing and resolving operational failures within predefined boundaries without human intervention in the critical execution path[^evt-wg-workflows-and-process-integration-pr-49]. The architecture admits a specific operational business task and executes remediation attempts through discrete, measurable workflow activities[^evt-wg-workflows-and-process-integration-pr-49].
+Bounded Autonomous Remediation is a job-oriented reference architecture designed to resolve a single, clearly bounded operational problem without requiring human sign-off for every iteration, while maintaining strict fences around what the agent can modify and requiring deterministic evidence before any effect is committed.[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e]
+
+The architecture applies when a business task has a declared scope, permitted tools, finite iteration or cost budgets, and an independently verifiable acceptance condition where the resulting effect is reversible or low impact.[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e] Typical applications include automated pull request remediation, lint and dependency updates, draft record reconciliation, and configuration correction batches.[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e]
 
 # Architecture / Specification
 
-### Terminology Alignment
+### Pattern Composition
 
-The architecture maintains a formal separation between business problems and workflow subunits[^evt-wg-workflows-and-process-integration-pr-49]:
-- **Business Task**: The bounded operational problem, incident, or work item admitted to and processed by a remediation run[^evt-wg-workflows-and-process-integration-pr-49].
-- **Activity**: A modular workflow execution subunit with defined inputs, outputs, and lifecycle invariants[^evt-wg-workflows-and-process-integration-pr-49] (see [Activity](../taxonomy/activity.md) and [Workflow Primitives](../taxonomy/workflow-primitives.md)).
+The architecture composes three core workflow patterns:
+1. [Bounded Convergence Loop](../patterns/bounded-convergence-loop.md): Coordinates bounded attempts, passing candidate outputs to verification gates and managing retry budgets.
+2. [Deterministic Acceptance Gate](../patterns/deterministic-acceptance-gate.md): Dispassionately evaluates candidate results against declared acceptance criteria and target scope limits.
+3. [Proposal/Execution Split](../patterns/proposal-execution-split.md): Ensures the agent only generates candidate proposals, reserving external side effects for workflow-controlled executors.
 
-### Core Invariants and Pattern Composition
+### Architectural Invariants
 
-Remediation runs compose bounded problem-solving with automated gates:
-1. **Intake and Scope Evaluation**: Assesses the incoming business task to verify that required changes remain strictly within bounded service and credential permissions.
-2. **Iterative Repair**: Uses a [Bounded Convergence Loop](../patterns/bounded-convergence-loop.md) to generate, apply, and test targeted patches across bounded activity attempts.
-3. **Deterministic Acceptance**: Validates candidate remediations against explicit regression suites and health checks using a [Deterministic Acceptance Gate](../patterns/deterministic-acceptance-gate.md).
-4. **Recovery and Containment**: If budget limits are exhausted or invariants fail, the run halts mutations and delegates escalation records to human operators.
+- **Bounded Autonomy:** The agent operates within an isolated or non-authoritative work area with strictly provisioned credentials, tools, and execution budgets.[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e]
+- **Independent Acceptance:** Convergence is never determined by model self-assessment; a deterministic gate must validate the result.[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e]
+- **Controlled Effect:** The external effect executor is isolated from the agent and executes only after gate acceptance and scope validation.[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e]
+- **Safe Non-Convergence:** When attempts exhaust their budget or encounter invalid scope, the run terminates in an auditable terminal state and escalates to human-managed queues.[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e]
 
 # Lifecycle History
 
-- In PR #49 of `wg-workflows-and-process-integration`, the working group clarified task and activity terminology across the architecture, reserving "business task" for the admitted operational problem and "activity" for discrete workflow subunits[^evt-wg-workflows-and-process-integration-pr-49].
+- Authored and merged as a draft reference architecture within the Workflows and Process Integration Working Group to serve as an automated counterpart to [Single-Agent Human Approval](single-agent-human-approval.md).[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e]
 
-[^evt-wg-workflows-and-process-integration-pr-49]: https://github.com/aaif/wg-workflows-and-process-integration/pull/49
+# References
+
+- [Single-Agent Process with Human Approval](single-agent-human-approval.md)
+- [Bounded Convergence Loop](../patterns/bounded-convergence-loop.md)
+- [Deterministic Acceptance Gate](../patterns/deterministic-acceptance-gate.md)
+- [Proposal/Execution Split](../patterns/proposal-execution-split.md)
+
+[^evt-wg-workflows-and-process-integration-file-58dfe42e59bd-d009744e]: https://github.com/aaif/wg-workflows-and-process-integration/blob/774d4e09283835b4b0b5062ad389dc8dc48752b9/workstreams/reference-architectures/architectures/bounded-autonomous-remediation.md

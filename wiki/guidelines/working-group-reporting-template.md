@@ -1,41 +1,52 @@
 ---
 type: guideline
 title: Working Group Reporting Template
-description: Standardized structure, metadata conventions, and PR submission rules
-  for monthly working group progress reporting to the Technical Committee.
-resource: https://github.com/aaif/wg-observability-and-traceability/pull/62
+description: Standardized document structure, metadata requirements, and review lifecycle
+  governing monthly Working Group reports to the Technical Committee.
+resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/template.md
 tags:
+- guideline
 - governance
 - reporting
-- working-groups
 - technical-committee
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:54:45.273618+00:00'
+  at: '2026-12-28T21:03:02.910098+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-pr-62
-  resource: https://github.com/aaif/wg-observability-and-traceability/pull/62
-  author: mr-lee
-  last_modified: '2026-10-12T02:55:00+00:00'
+- id: evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2
+  resource: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/template.md
+  author: Alex Frazer
+  last_modified: '2026-10-26T11:07:46-04:00'
 ---
 
 # Overview
-The Working Group Reporting Template defines the standard structure, metadata conventions, and PR workflow required for Agentic AI Foundation (AAIF) working groups submitting monthly progress updates to the Technical Committee [^evt-wg-observability-and-traceability-pr-62]. Standardized reporting enables automated discovery, tracking of commitments across lifecycles, and asynchronous review by the Foundation's governing bodies [^evt-wg-observability-and-traceability-pr-62].
+
+The Working Group Reporting Template defines the standardized format, pull request metadata conventions, and asynchronous review lifecycle required for monthly Working Group reports submitted to the [Technical Committee](../governance/technical-committee.md)[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2]. Reports ensure that milestone delivery, ecosystem engagements, operational blockers, and explicit governance requests are documented with scannable, durable evidence[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
 
 # Architecture / Specification
-### Reporting PR Conventions
-Working groups submitting monthly reports must conform to strict naming and labeling standards to facilitate automated ingestion and cataloging by Technical Committee tools [^evt-wg-observability-and-traceability-pr-62]:
-- **Pull Request Title**: Must follow the explicit format `[Report] <YYYY-MM>` (e.g., `[Report] 2026-09`), replacing earlier unstructured working group naming variants [^evt-wg-observability-and-traceability-pr-62].
-- **PR Labeling**: Must include the `monthly-report` GitHub label to enable automated query aggregation and filtering [^evt-wg-observability-and-traceability-pr-62].
-- **File Naming**: Report files in repository working directories follow case-sensitive naming conventions aligned with Technical Committee specifications [^evt-wg-observability-and-traceability-pr-62].
 
-# Lifecycle History
-The reporting workflow was updated in late 2026 across working group repositories (such as `wg-observability-and-traceability` PR #62) to harmonize PR title formats and automated labeling with the centralized Technical Committee guidelines [^evt-wg-observability-and-traceability-pr-62].
+## Submission Contract
+Reports must strictly follow automated intake conventions[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2]:
+- **File Location:** `reporting/YYYY-MM-report.md` (case-sensitive, e.g., `reporting/2026-06-report.md`).
+- **Pull Request Title:** Exactly `[Report] YYYY-MM`.
+- **Pull Request Label:** `monthly-report`.
+- **Reviewers:** Designated Technical Committee GitHub team.
+- **Timeline:** Due by the last business day of the reporting month; review window closes 7 calendar days after submission. Reports are merged upon sign-off or window closure[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2].
+
+## Required Report Sections
+Each report is organized under eight canonical sections[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2]:
+1. **Header Metadata:** Working Group name, reporting period, chairs with affiliations, and submission date.
+2. **Summary:** Two to three sentences summarizing the month at a glance.
+3. **Progress Against Objectives:** Status of prior month focus items tied to charter deliverables and KPIs.
+4. **Ecosystem Highlights:** Engagements with external standard bodies such as OWASP, AARM, or MCP.
+5. **Blockers and Risks:** Operational dependencies, resource risks, or technical impediments.
+6. **Decisions Needed from the TC:** Explicit, actionable decision requests with deadlines.
+7. **Next Month's Focus:** Top two to three forward-looking priorities.
+8. **Metrics / Links:** Verifiable links to merged pull requests, closed issues, meeting notes, and releases.
 
 # References
-- Working Group: [Working Group Observability and Traceability](../working-groups/observability-and-traceability.md)
-- Governance: [Technical Committee](../governance/technical-committee.md)
-- Policy: [Working Group Lifecycle Policy](../policies/working-group-lifecycle-policy.md)
+- [AAIF WG Monthly Report](../skills/aaif-wg-monthly-report.md)
+- [Technical Committee](../governance/technical-committee.md)
 
-[^evt-wg-observability-and-traceability-pr-62]: https://github.com/aaif/wg-observability-and-traceability/pull/62
+[^evt-working-group-chairs-file-f863c50ea9a7-ebe3d9f2]: https://github.com/aaif/working-group-chairs/blob/64a22a2d76dbf349c074cbba3e22d4a509a85e6e/skills/aaif-wg-monthly-report/template.md

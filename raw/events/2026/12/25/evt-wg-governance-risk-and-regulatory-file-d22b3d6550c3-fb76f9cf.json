@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-governance-risk-and-regulatory-file-d22b3d6550c3-fb76f9cf",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-governance-risk-and-regulatory",
+  "reference_id": "charter.md",
+  "title": "charter.md",
+  "timestamp": "2026-12-25T03:43:09Z",
+  "author": "Sriram Natarajan",
+  "url": "https://github.com/aaif/wg-governance-risk-and-regulatory/blob/74faa339284d2fa2a80ced0dd7f6638801ce6f6a/charter.md",
+  "summary": "Update charter with new tasks identified by the group members",
+  "pointers": [
+    {
+      "repo": "wg-governance-risk-and-regulatory",
+      "commit_sha": "74faa339284d2fa2a80ced0dd7f6638801ce6f6a",
+      "path": "charter.md",
+      "blob_sha": "fb76f9cfd4ee46afb9d5eeb14c61e4c29a3fd804",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

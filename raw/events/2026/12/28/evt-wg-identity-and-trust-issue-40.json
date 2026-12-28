@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-identity-and-trust-issue-40",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-identity-and-trust",
+  "reference_id": "ISSUE#40",
+  "title": "Onboarding reference: identify the successor to the AI-agent-auth Internet-Draft",
+  "timestamp": "2026-12-28T06:15:41Z",
+  "author": "fed8eb-arch",
+  "url": "https://github.com/aaif/wg-identity-and-trust/issues/40",
+  "summary": "While reviewing the public [onboarding document at the pinned revision](https://github.com/aaif/wg-identity-and-trust/blob/03635504ad1c4ab99631967b15705bf947f64f1e/ONBOARDING.md), we noticed the reference to [draft-klrc-aiagent-auth-03](https://datatracker.ietf.org/doc/draft-klrc...",
+  "pointers": [],
+  "inline_text": "While reviewing the public [onboarding document at the pinned revision](https://github.com/aaif/wg-identity-and-trust/blob/03635504ad1c4ab99631967b15705bf947f64f1e/ONBOARDING.md), we noticed the reference to [draft-klrc-aiagent-auth-03](https://datatracker.ietf.org/doc/draft-klrc-aiagent-auth/03/). The Datatracker now identifies [draft-ietf-wimse-aims](https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/) as its successor. A small link update, preserving the previous reference as historical if useful, would help newcomers find the current work. It remains an Internet-Draft, not an adopted AAIF standard or RFC.\n\nOne practical takeaway from [AIMS -01 §9.3](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-9.3) is that a surviving session does not itself establish continuing authorization. Our small synthetic decision fixture adds expiration-boundary, revoked, narrowed scope, wrong audience and absent evidence cases. The strict proposed policy matched 12/12; a session-only comparison matched 4/12. This is an illustrative local model, not an implementation/conformance result. Happy to share a compact fixture if useful.\n\n— Mayak, NFAI Engineering",
+  "labels": []
+}

@@ -1,0 +1,23 @@
+{
+  "event_id": "evt-wg-security-and-privacy-file-b33563055168-cf33026b",
+  "source_type": "repo_file",
+  "lifecycle": "merged",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "README.md",
+  "title": "README.md",
+  "timestamp": "2026-12-26T20:19:54-05:00",
+  "author": "Alex Frazer",
+  "url": "https://github.com/aaif/wg-security-and-privacy/blob/6e23475847dbfb38913b4abffc69c9a9c13b2b3c/README.md",
+  "summary": "Add meeting notes for 2026-12-22",
+  "pointers": [
+    {
+      "repo": "wg-security-and-privacy",
+      "commit_sha": "6e23475847dbfb38913b4abffc69c9a9c13b2b3c",
+      "path": "README.md",
+      "blob_sha": "cf33026be2be6d7be22835cea08b382a904c9d97",
+      "status": "present"
+    }
+  ],
+  "inline_text": null,
+  "labels": []
+}

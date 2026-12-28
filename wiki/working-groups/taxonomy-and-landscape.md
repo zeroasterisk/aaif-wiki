@@ -1,10 +1,9 @@
 ---
 type: working-group
 title: Taxonomy and Landscape Workstream
-description: Cross-cutting AAIF workstream establishing shared agentic vocabulary,
-  term triage criteria, and landscape classifications across all foundation working
-  groups.
-resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-11-30.md
+description: Cross-cutting workstream curating pre-competitive agentic vocabularies,
+  term lifecycles, and landscape maps across the Agentic AI Foundation.
+resource: https://github.com/aaif/ws-taxonomy-landscape/issues/116
 tags:
 - governance
 - taxonomy
@@ -13,45 +12,46 @@ tags:
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:16:43.225986+00:00'
+  at: '2026-12-28T21:21:06.927653+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-11-30.md
-  author: Junjie Bu
-  last_modified: '2026-12-01T10:57:10-08:00'
-- id: evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-05.md
-  author: Junjie Bu
-  last_modified: '2026-12-01T10:57:10-08:00'
-- id: evt-ws-taxonomy-landscape-pr-110
-  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/110
-  author: galesky-a
-  last_modified: '2026-12-01T19:52:19+00:00'
+- id: evt-ws-taxonomy-landscape-issue-116
+  resource: https://github.com/aaif/ws-taxonomy-landscape/issues/116
+  author: smcd
+  last_modified: '2026-12-14T01:19:05+00:00'
 ---
 
 # Overview
-The Taxonomy and Landscape Workstream is a cross-cutting Agentic AI Foundation initiative standardizing agentic AI terminology, term evaluation rubrics, and technology landscape taxonomies across all seven technical working groups.[^evt-ws-taxonomy-landscape-pr-110] The workstream maintains the authoritative glossary of ratified and pending terms, establishing consistent semantic boundaries for concepts such as witness scopes, operational conformance, and runtime boundaries.[^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a]
+
+The Taxonomy and Landscape Workstream is an open, cross-cutting technical group within the Agentic AI Foundation responsible for maintaining pre-competitive vocabularies, reference definitions, and landscape categorizations across the agentic AI ecosystem. By establishing precise engineering and architectural definitions, the workstream enables disparate technical working groups to coordinate around standardized concepts such as harnesses, capabilities, tools, memory, and verification models.
+
+The workstream manages term proposals, review phases, and publication lifecycles, ensuring terms remain grounded in observable technical properties while providing scope notes that delineate architectural usage from distinct legal and regulatory definitions.
 
 # Architecture / Specification
-The workstream operates through a consensus-driven review pipeline enforcing explicit term triage criteria and multi-reviewer consensus.[^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a] Proposals must be presented live during working group sessions before being eligible for formal review in the repository.[^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a]
 
-## Triage and Term Classification
-Candidate terms undergo triage against criteria distinguishing novel agentic concepts from standard software engineering or dictionary terminology:
-- **Universal vs. Domain-Specific**: Universal terms apply across all agentic architectures, whereas domain-specific terms are organized into dedicated working-group taxonomy files (e.g., `WG-IDT` for [Identity and Trust](../working-groups/identity-and-trust.md)).[^evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642]
-- **Culled Concepts**: Self-defining phrases and standard English terms are culled from the master vocabulary; recent culled terms include `constraints` (covered by [guardrail](../taxonomy/guardrail.md)), `end user`, `role`, and `multi-agent system`.[^evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642]
-- **Review Workflow**: Pull requests require at least two reviewer approvals; repository practices mandate addressing and acknowledging open review comments before merging.[^evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642]
+## Core Responsibilities and Deliverables
 
-## 2026 Taxonomy Release
-The workstream authored the AAIF Agentic AI Taxonomy 2026 Release (v0.1), capturing 59 accepted terms (53 ratified, 6 pending) to serve as a unified reference baseline across the foundation.[^evt-ws-taxonomy-landscape-pr-110]
+- **Canonical Vocabulary**: Maintaining normative definitions and scope boundaries for terms encompassing agent lifecycles, autonomy levels, safety gates, and commercial mandates.
+- **Landscape Mapping**: Classifying open-source agent runtimes, orchestration engines, and verification tools into clear functional layers.
+- **Inter-Workstream Alignment**: Harmonizing terminology between domain-specific groups, including [Security and Privacy](../working-groups/security-and-privacy.md), [Identity and Trust](../working-groups/identity-and-trust.md), and [Agentic Commerce](../working-groups/agentic-commerce.md).
+
+## Legal and Jurisdictional Delineation Workstream
+
+In preparation for baseline term releases, the workstream evaluates divergence between engineering definitions and statutory terminology across global jurisdictions [^evt-ws-taxonomy-landscape-issue-116]:
+- **Accountability and Responsibility**: Distinguishing technical mechanism traceability and attestation logs from statutory legal responsibility and liability assignment.
+- **Human-in-the-Loop and Oversight**: Clarifying that technical human approval steps or checkpoints do not automatically equate to meaningful human review or editorial control under regulatory standards (such as the EU AI Act or consumer protection laws).
+- **Safety and Policy Compliance**: Defining safety within technical boundaries as adherence to configured operational policies, while clarifying that technical policy adherence does not guarantee statutory safety standards evaluated under foreseeable societal use.
+- **Mandates and Agency**: Ensuring commercial mandate records clearly differentiate technical expressions of principal intent or budget constraints from statutory legal authority to form binding commercial obligations.
 
 # Lifecycle History
-In October 2026, the workstream integrated the web-based [Taxonomy Explorer](../resources/taxonomy-explorer.md) directly into the repository and completed initial triage of [Observability and Traceability](../working-groups/observability-and-traceability.md) terms, ratifying [witness scope](../taxonomy/witness-scope.md), [emission conformant](../taxonomy/emission-conformant.md), and [operationally conformant](../taxonomy/operationally-conformant.md), while deprecating [self-reported](../taxonomy/self-reported.md).[^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a] By late November 2026, the workstream cleared 100% of its initial spreadsheet debate backlog, established the first working-group-specific export file (`WG-IDT`), and prepared transition into the landscape cataloging phase.[^evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642]
+
+- **2026-09**: Workstream established under Technical Committee oversight.
+- **2026-12**: Cross-jurisdictional legal review initiated to refine scope notes across published engineering terms prior to v0.1 snapshot finalization.
 
 # References
-- [Taxonomy Contribution Guide](../guidelines/taxonomy-contribution-guide.md)
-- [Taxonomy Landscape Meeting Notes](../guidelines/taxonomy-landscape-meeting-notes.md)
-- [Taxonomy Explorer](../resources/taxonomy-explorer.md)
 
-[^evt-ws-taxonomy-landscape-file-a2a240eb72d3-5dff9642]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-11-30.md
-[^evt-ws-taxonomy-landscape-file-ef681ca7158b-01adc16a]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-05.md
-[^evt-ws-taxonomy-landscape-pr-110]: https://github.com/aaif/ws-taxonomy-landscape/pull/110
+- [AAIF Governance and Technical Committee](../governance/technical-committee.md)
+- [Accuracy Taxonomy](../taxonomy/accuracy.md)
+- [Safety Taxonomy](../taxonomy/safety.md)
+- [Mandate Taxonomy](../taxonomy/mandate.md)
+
+[^evt-ws-taxonomy-landscape-issue-116]: https://github.com/aaif/ws-taxonomy-landscape/issues/116

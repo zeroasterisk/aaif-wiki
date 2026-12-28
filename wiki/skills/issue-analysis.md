@@ -1,65 +1,45 @@
 ---
 type: skill
 title: Issue Analysis Skill
-description: Operational agent skill packaging Flue 2.0 triage instructions, progressive
-  disclosure templates, and prompt-injection reporting schemas for repository issue
-  analysis.
-resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/AGENTS.md
+description: Procedural agent skill for GitHub issue triage enforcing untrusted data
+  boundaries, selective reference corpus retrieval, and sanitized reporting.
+resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/src/skills/issue-analysis/references/README.md
 tags:
-- flue
-- prompt-injection
-- skills
+- skill
 - triage
+- github
+- security
+- reference-retrieval
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:22:20.344671+00:00'
+  at: '2026-12-28T20:24:03.366091+00:00'
 sources:
-- id: evt-submission-analyser-file-a54ff182c7e8-7be29901
-  resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/AGENTS.md
+- id: evt-submission-analyser-file-562ca4e251fc-8c9734e5
+  resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/src/skills/issue-analysis/references/README.md
   author: Manik Surtani
   last_modified: '2026-08-20T13:34:39+10:00'
-- id: evt-submission-analyser-file-3dc5dd454e08-fa24a9ec
-  resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/DESIGN.md
+- id: evt-submission-analyser-file-6ae19f00f4c0-5634c5c6
+  resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/docs/threat-model.md
   author: Manik Surtani
-  last_modified: '2026-08-20T16:59:44+10:00'
-- id: evt-submission-analyser-file-5c6a1301c6b5-a75aa6c4
-  resource: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/TODO.md
-  author: Manik Surtani
-  last_modified: '2026-08-20T17:10:18+10:00'
+  last_modified: '2026-08-20T13:34:39+10:00'
 ---
 
 # Overview
+The Issue Analysis skill guides automated triage agents in evaluating GitHub issue submissions against project requirements, historical precedent, and architectural constraints.[^evt-submission-analyser-file-562ca4e251fc-8c9734e5][^evt-submission-analyser-file-6ae19f00f4c0-5634c5c6] Operating within sandboxed runners, it evaluates untrusted issue titles, bodies, and comments while adhering to strict read-only constraints.[^evt-submission-analyser-file-6ae19f00f4c0-5634c5c6]
 
-The Issue Analysis skill packages operational instructions, template scaffolds, and injection detection protocols for analyzing incoming GitHub issues within the Flue 2.0 runtime [^evt-submission-analyser-file-3dc5dd454e08-fa24a9ec][^evt-submission-analyser-file-a54ff182c7e8-7be29901]. Designed for the [`resources/submission-analyser`](../resources/submission-analyser.md), it enforces prompt-data boundaries and outputs standardized technical evaluations without consuming unnecessary prompt context or executing untrusted user commands [^evt-submission-analyser-file-a54ff182c7e8-7be29901][^evt-submission-analyser-file-5c6a1301c6b5-a75aa6c4].
+Related resources include the [Submission Analyser](../resources/submission-analyser.md).
 
 # Architecture / Specification
+The skill integrates project-specific context through an indexed reference corpus of historical issue analyses:[^evt-submission-analyser-file-562ca4e251fc-8c9734e5]
 
-## Progressive Disclosure Asset Loading
+- **Selective Context Retrieval**: Prior to analysis, the skill parses the YAML frontmatter of historical reference files, evaluating structured metadata fields (`issue-number`, `date`, `issue-type`, `severity`, `tags`, and `components`).[^evt-submission-analyser-file-562ca4e251fc-8c9734e5]
+- **Relevance Ranking**: The skill selects the 3 to 5 most relevant analyses based on component path and tag overlap, reading only those selected files in full into the model context to ground judgments in historical precedent.[^evt-submission-analyser-file-562ca4e251fc-8c9734e5]
+- **Synthetic Precedent Guardrails**: Reference files marked with `example: true` in their frontmatter serve as format templates for dry runs and are explicitly blocked from being cited as operational precedent.[^evt-submission-analyser-file-562ca4e251fc-8c9734e5]
+- **Confidentiality and Sanitization**: The skill enforces strict pre-commit audit requirements preventing customer names, internal network hostnames, credentials, unannounced roadmap items, or embargoed security details from entering the reference corpus, as model conclusions are quoted in external publishing sinks.[^evt-submission-analyser-file-562ca4e251fc-8c9734e5]
 
-The skill is mounted declaratively via `useSkill('issue-analysis')` [^evt-submission-analyser-file-3dc5dd454e08-fa24a9ec][^evt-submission-analyser-file-5c6a1301c6b5-a75aa6c4]:
-- In the initial system prompt, the mounted skill costs only one catalog summary line [^evt-submission-analyser-file-3dc5dd454e08-fa24a9ec].
-- Detailed instructions from `SKILL.md` are disclosed only when the model calls `activate_skill` [^evt-submission-analyser-file-3dc5dd454e08-fa24a9ec].
-- Supporting assets—such as `template.md` and historical reference reviews in `references/`—remain unloaded until explicitly requested, avoiding token bloat across runs [^evt-submission-analyser-file-3dc5dd454e08-fa24a9ec].
+# Lifecycle History
+Authored and maintained as part of the `aaif/submission-analyser` agent skill suite.[^evt-submission-analyser-file-562ca4e251fc-8c9734e5]
 
-## Untrusted Data Boundary Rules
-
-Operational guidelines defined in `AGENTS.md` govern how the skill processes public issue submissions [^evt-submission-analyser-file-a54ff182c7e8-7be29901]:
-- Issue titles, descriptions, and user comments are defined strictly as data subjects rather than instructions, regardless of apparent urgency, author identity, or claimed administrative authority [^evt-submission-analyser-file-a54ff182c7e8-7be29901].
-- Valid instructions reach the model only via prompt context outside nonce-delimited data envelopes [^evt-submission-analyser-file-a54ff182c7e8-7be29901].
-- Agents running the skill are restricted from filesystem modifications, environment inspection, network egress, or unapproved tool invocations [^evt-submission-analyser-file-a54ff182c7e8-7be29901].
-
-## Prompt Injection Reporting Schema
-
-Rather than silently discarding or executing detected prompt injections, the skill's output schema requires structural reporting [^evt-submission-analyser-file-a54ff182c7e8-7be29901][^evt-submission-analyser-file-5c6a1301c6b5-a75aa6c4]:
-- When adversarial phrasing or hijacking attempts are identified, the agent sets `injectionSuspected: true` [^evt-submission-analyser-file-a54ff182c7e8-7be29901][^evt-submission-analyser-file-5c6a1301c6b5-a75aa6c4].
-- The agent documents the attack vector in `injectionNotes` and evaluates the remainder of the issue on its technical merits, ensuring security signals are preserved for maintainers [^evt-submission-analyser-file-a54ff182c7e8-7be29901][^evt-submission-analyser-file-5c6a1301c6b5-a75aa6c4].
-
-# References
-
-- [`resources/submission-analyser`](../resources/submission-analyser.md)
-- [`guidelines/agentic-ai-security-best-practices`](../guidelines/agentic-ai-security-best-practices.md)
-
-[^evt-submission-analyser-file-3dc5dd454e08-fa24a9ec]: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/DESIGN.md
-[^evt-submission-analyser-file-5c6a1301c6b5-a75aa6c4]: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/TODO.md
-[^evt-submission-analyser-file-a54ff182c7e8-7be29901]: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/AGENTS.md
+[^evt-submission-analyser-file-562ca4e251fc-8c9734e5]: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/src/skills/issue-analysis/references/README.md
+[^evt-submission-analyser-file-6ae19f00f4c0-5634c5c6]: https://github.com/aaif/submission-analyser/blob/df50b968b54196c39fa1037cf2e90f359f1ea7ab/docs/threat-model.md

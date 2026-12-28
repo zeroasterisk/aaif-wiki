@@ -1,40 +1,34 @@
 ---
 type: resource
-title: Agentic Use Case Classification Schema
-description: Analytical schema defining classification dimensions and supporting attributes
-  for categorizing real-world agentic workflows.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/issues/58
+title: Agentic Use Case Classification
+description: Analytical schema defining structural classification dimensions, operational
+  archetypes, and empirical evidence standards for agentic use cases.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/62
 tags:
 - workflows
 - use-cases
+- taxonomy
 - classification
-- schema
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:02:12.692627+00:00'
+  at: '2026-12-28T21:10:27.216663+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-issue-58
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/issues/58
+- id: evt-wg-workflows-and-process-integration-pr-62
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/62
   author: jodeev
-  last_modified: '2026-10-29T15:37:04+00:00'
-- id: evt-wg-workflows-and-process-integration-issue-60
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/issues/60
-  author: mluciano-sbai
-  last_modified: '2026-10-30T20:12:06+00:00'
+  last_modified: '2026-11-12T16:32:21+00:00'
 ---
 
 # Overview
-The Agentic Use Case Classification Schema is an analytical framework maintained by the Workflows and Process Integration Working Group to categorize production agentic workflows across structural and operational dimensions.[^evt-wg-workflows-and-process-integration-issue-58][^evt-wg-workflows-and-process-integration-issue-60]
+The Agentic Use Case Classification framework establishes a standardized schema for cataloging and analyzing enterprise agentic workflows across operational dimensions [^evt-wg-workflows-and-process-integration-pr-62]. Maintained by the [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md), the specification standardizes how agent autonomy, workflow topology, and integration points are categorized across foundation reference architectures.
 
 # Architecture / Specification
-The schema standardizes workflow classification across core dimensions including trigger mechanisms, human-in-the-loop interaction models, agent topology, and orchestration styles, paired with operational metadata fields to characterize production implementations.[^evt-wg-workflows-and-process-integration-issue-58][^evt-wg-workflows-and-process-integration-issue-60]
+
+## Schema Governance and Alignment
+The classification schema categorizes agentic implementations across functional archetypes and structural constraints. Following formal working group approval of the core schema and baseline use case inventory, editorial maintenance transitions the artifact from provisional status by removing internal draft disclaimers and aligning terminology with the broader Reference Architecture workstream [^evt-wg-workflows-and-process-integration-pr-62].
 
 # Lifecycle History
-Active discussions within the working group include proposals to adjust schema terminology and scope:
-- Issue #58 proposes renaming the "Workflow Pattern" and "HITL Pattern" dimensions to "Workflow Shape" and "HITL Shape" to avoid confusion with reference architecture patterns.[^evt-wg-workflows-and-process-integration-issue-58]
-- Issue #60 proposes adding an explicit "Boundary" dimension (spanning same team, across teams, and across companies) to classify workflow handoffs and authorization boundaries.[^evt-wg-workflows-and-process-integration-issue-60]
+Developed by the Workflows and Process Integration Working Group. Working Group review formally approved the baseline schema and initial use-case catalog, leading to PR #62 which removes preliminary draft headers and aligns the document structure with ongoing reference architecture work [^evt-wg-workflows-and-process-integration-pr-62].
 
-# References
-[^evt-wg-workflows-and-process-integration-issue-58]: AAIF WG Workflows and Process Integration Issue #58 (https://github.com/aaif/wg-workflows-and-process-integration/issues/58)
-[^evt-wg-workflows-and-process-integration-issue-60]: AAIF WG Workflows and Process Integration Issue #60 (https://github.com/aaif/wg-workflows-and-process-integration/issues/60)
+[^evt-wg-workflows-and-process-integration-pr-62]: https://github.com/aaif/wg-workflows-and-process-integration/pull/62

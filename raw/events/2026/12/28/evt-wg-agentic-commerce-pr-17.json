@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-agentic-commerce-pr-17",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-agentic-commerce",
+  "reference_id": "PR#17",
+  "title": "Input for Deliverable 1 (Capability Map): repeated requests, how long they are remembered, lost answers and refusals (R1 to R5)",
+  "timestamp": "2026-12-28T13:58:02Z",
+  "author": "ogasurfproject-jpg",
+  "url": "https://github.com/aaif/wg-agentic-commerce/pull/17",
+  "summary": "Input for Deliverable 1 and for the Gap Analysis (charter §4). It is about the moment after an answer is lost and an agent sends the same order again. It is participant input, not a claim on either deliverable.\n\nWhat it adds, in `capability-map-input/repeated-requests.md`:\n\n- Fiv...",
+  "pointers": [],
+  "inline_text": "Input for Deliverable 1 and for the Gap Analysis (charter §4). It is about the moment after an answer is lost and an agent sends the same order again. It is participant input, not a claim on either deliverable.\n\nWhat it adds, in `capability-map-input/repeated-requests.md`:\n\n- Five rows: a repeat is answered by name, what counts as the same request, how long the answering side remembers, outcome unknown, and a refusal that can be shown later. Each is flagged for UCP, ACP, AP2, x402 and MPP.\n- One rule under the rows: when it is safe to send again, and when the agent has to ask first.\n- A worked example. A `409` for a repeated request has three different meanings across the protocols, and two of them ask for opposite things.\n- A list of the issues and pull requests where each protocol is already working on its own part of this.\n- Two candidate gaps. The first: no protocol lets a store say how long it remembers.\n\nEvery flag links to the cited lines at a pinned commit, so a cell can be checked with one click. Corrections from maintainers are welcome, above all where I found nothing.\n\nThe rows come from #16. Row R4 was worked out there with @fed8eb-arch and @minia2auk. The names, ids and place in the map are open, and a row can move into another section if that fits better.\n\nI maintain public test cases for some of these rows; they are linked in #16 and not in this file.\n\nToshikatsu Oga, The HORIZONs",
+  "labels": []
+}

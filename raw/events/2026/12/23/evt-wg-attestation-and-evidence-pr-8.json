@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-pr-8",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "PR#8",
+  "title": "Add worked cases for a decision that is missing from the record",
+  "timestamp": "2026-12-23T12:15:52Z",
+  "author": "ogasurfproject-jpg",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/8",
+  "summary": "Adds one page of worked cases for the assurance table, on a question the other contributions do not cover yet: what can a reader say when a decision is missing from the record?\n\n- **Row 1, acting side only:** a real day where a missing decision could not be explained, and a later...",
+  "pointers": [],
+  "inline_text": "Adds one page of worked cases for the assurance table, on a question the other contributions do not cover yet: what can a reader say when a decision is missing from the record?\n\n- **Row 1, acting side only:** a real day where a missing decision could not be explained, and a later day with a declared coverage log, where the claim \"no door decision for this call\" comes back supported for one call and contradicted for another. Three changed copies come back not established.\n- **Row 2, observer-preserved:** empty on purpose. We run the agent, the gateway and the door ourselves, and the page says so.\n- **Row 3, timing:** when the coverage was promised, and until when the day could still have been rewritten.\n\nThe cases are pinned to a commit and can be replayed offline. The verdicts come from a released verifier that we did not write (agent-evidence-verify 0.14.0).\n\nIt is one guidance document. It proposes no format and no requirement.",
+  "labels": []
+}

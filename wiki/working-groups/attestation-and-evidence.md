@@ -1,63 +1,49 @@
 ---
 type: working-group
 title: Attestation and Evidence Working Group
-description: Technical working group developing guidance to make agent attestations,
-  tool verifications, and execution evidence independently auditable without normative
-  specification constraints.
-resource: https://github.com/aaif/wg-attestation-and-evidence/pull/1
+description: Technical working group establishing open guidance, schemas, and verification
+  practices for tamper-evident agent execution records and attestation assurance.
+resource: https://github.com/aaif/wg-attestation-and-evidence/issues/10
 tags:
-- governance
 - working-group
+- governance
 - attestation
 - evidence
+- assurance
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:23:59.035055+00:00'
+  at: '2026-12-28T21:29:52.809978+00:00'
 sources:
-- id: evt-wg-attestation-and-evidence-pr-1
-  resource: https://github.com/aaif/wg-attestation-and-evidence/pull/1
-  author: DSHCorrectover
-  last_modified: '2026-12-21T06:33:24+00:00'
-- id: evt-wg-attestation-and-evidence-pr-2
-  resource: https://github.com/aaif/wg-attestation-and-evidence/pull/2
-  author: holistis
-  last_modified: '2026-12-21T12:30:08+00:00'
-- id: evt-wg-attestation-and-evidence-pr-4
-  resource: https://github.com/aaif/wg-attestation-and-evidence/pull/4
-  author: duolaAmengweb3
-  last_modified: '2026-12-20T04:49:10+00:00'
-- id: evt-wg-attestation-and-evidence-pr-5
-  resource: https://github.com/aaif/wg-attestation-and-evidence/pull/5
-  author: jw-ond
-  last_modified: '2026-12-20T14:32:58+00:00'
+- id: evt-wg-attestation-and-evidence-issue-10
+  resource: https://github.com/aaif/wg-attestation-and-evidence/issues/10
+  author: giskard09
+  last_modified: '2026-12-28T16:14:19+00:00'
 ---
 
 # Overview
-The Attestation and Evidence Working Group is an Agentic AI Foundation technical body chartered to establish practical guidance, replayable evaluation vectors, and evidence-reconciliation frameworks for autonomous agent systems.[^evt-wg-attestation-and-evidence-pr-1] Operating under a strict "guidance, not specifications" boundary, the group evaluates cross-verification methodologies rather than defining new cryptographic formats or transport protocols.[^evt-wg-attestation-and-evidence-pr-1]
 
-The working group's primary deliverable is an assurance-table matrix assessing evidence strength across three distinct observation tiers: acting-side-only records, observer-preserved telemetry, and both-sides timing boundaries.[^evt-wg-attestation-and-evidence-pr-1][^evt-wg-attestation-and-evidence-pr-2]
+The Attestation and Evidence Working Group is an Agentic AI Foundation technical body developing vendor-neutral frameworks, data schemas, and verification methodologies to record, sign, and audit agent interactions. The group's primary mandate is establishing rigorous criteria for tamper-evident [action records](../taxonomy/action-record.md) that prove what an autonomous agent executed, in what environment, and under what authorization [^evt-wg-attestation-and-evidence-issue-10].
+
+The working group defines objective evaluation criteria to differentiate cryptographic proof of data integrity from claims of operational correctness, preventing misleading assurance guarantees in autonomous systems [^evt-wg-attestation-and-evidence-issue-10].
 
 # Architecture / Specification
-The working group maps evidence claims onto four discrete evaluation outcomes: `ACCEPT`, `REJECT`, `AMBIGUOUS`, and `NOT_MEASURED`.[^evt-wg-attestation-and-evidence-pr-4] Guidance is demonstrated across four core worked-case domains:
-- **Agent Multi-party Evidence Protocol (AMEP)**: Mapping pinned test vectors from Correctover suites onto assurance rows to evaluate multi-party attestation.[^evt-wg-attestation-and-evidence-pr-1]
-- **Payment and Commerce Disputes**: Evaluating agentic commerce receipts concerning stripped signature families, on-chain settlement verification, and transaction deduplication keys.[^evt-wg-attestation-and-evidence-pr-2]
-- **Local Coding-Agent Enforcement Outages**: Evaluating failure modes where local approval services halt mid-session, deny patterns block file modifications, or untrusted hooks fail while the host CLI still exits `0`.[^evt-wg-attestation-and-evidence-pr-4]
-- **Retries After Reply Loss**: Disambiguating legitimate retries from unintended duplicate business writes when network replies are lost, using single-action receipt vectors from [Ambit](../resources/ambit.md).[^evt-wg-attestation-and-evidence-pr-5]
 
-These cases directly ground [Three-State Reconciliation](../taxonomy/three-state-reconciliation.md) and [Witness Scope](../taxonomy/witness-scope.md) taxonomy primitives in reproducible offline test suites.
+The working group coordinates technical deliverables across several workstreams:
+
+- **[Attestation Assurance Table](../guidelines/attestation-assurance-table.md)**: A structured framework mapping evidence strength across observer custody boundaries, temporal anchoring, and verification persistence lifecycles [^evt-wg-attestation-and-evidence-issue-10].
+- **[Evidence Record Specification](../standards/evidence-record-spec.md)**: Interoperable schemas defining signed envelope structures, witness attestations, and execution trace bindings.
+- **[Evidence Strength Labels](../taxonomy/evidence-strength-labels.md)**: Standardized appraisal taxonomy categorizing claims by observation source, custody boundary, and witness independence.
+- **Temporal and Cryptographic Anchoring**: Defining operational requirements for cryptographic timestamps, detailing the trust limits of rollup sequencer clocks, base-layer consensus timestamps, and ephemeral data availability windows [^evt-wg-attestation-and-evidence-issue-10].
 
 # Lifecycle History
-- **PR#1**: Added initial worked cases mapping AMEP pinned vectors to assurance-table rows.[^evt-wg-attestation-and-evidence-pr-1]
-- **PR#2**: Added worked cases for agentic commerce and payment dispute receipts.[^evt-wg-attestation-and-evidence-pr-2]
-- **PR#4**: Added nine sanitized, replayable vectors covering local coding-agent enforcement outages.[^evt-wg-attestation-and-evidence-pr-4]
-- **PR#5**: Added worked guidance and Ambit verification vectors resolving retries following reply loss on business writes.[^evt-wg-attestation-and-evidence-pr-5]
+
+- **Issue #10**: Deliberated worked examples for the assurance table exploring clock provenance (rollup sequencer vs base-layer consensus) and data retention expiration in on-chain anchors [^evt-wg-attestation-and-evidence-issue-10].
 
 # References
-- Operational guidance: [Attestation Assurance Table](../guidelines/attestation-assurance-table.md)
-- Evidence verification: [Ambit](../resources/ambit.md)
 
-[^evt-wg-attestation-and-evidence-pr-1]: https://github.com/aaif/wg-attestation-and-evidence/pull/1
-[^evt-wg-attestation-and-evidence-pr-2]: https://github.com/aaif/wg-attestation-and-evidence/pull/2
-[^evt-wg-attestation-and-evidence-pr-4]: https://github.com/aaif/wg-attestation-and-evidence/pull/4
-[^evt-wg-attestation-and-evidence-pr-5]: https://github.com/aaif/wg-attestation-and-evidence/pull/5
+- [Attestation Assurance Table](../guidelines/attestation-assurance-table.md)
+- [Evidence Record Specification](../standards/evidence-record-spec.md)
+- [Witness Scope](../taxonomy/witness-scope.md)
+
+[^evt-wg-attestation-and-evidence-issue-10]: https://github.com/aaif/wg-attestation-and-evidence/issues/10

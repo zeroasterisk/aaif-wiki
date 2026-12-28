@@ -1,40 +1,46 @@
 ---
 type: guideline
 title: Taxonomy Contribution Guide
-description: Operational contribution workflow, approval rules, schema validation,
-  and relational attributes governing the AAIF unified terminology catalog.
-resource: https://github.com/aaif/ws-taxonomy-landscape/pull/119
+description: Authoring standards, submission policies, and pull request validation
+  workflows governing term contributions to the AAIF taxonomy.
+resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-09-28.md
 tags:
-- guideline
 - taxonomy
 - governance
-- schema
+- contributions
+- standards
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:25:09.013546+00:00'
+  at: '2026-12-28T21:17:55.230352+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-pr-119
-  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/119
-  author: julianna-ciq
-  last_modified: '2026-12-21T16:58:11+00:00'
+- id: evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496
+  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-09-28.md
+  author: Junjie Bu
+  last_modified: '2026-12-01T10:57:10-08:00'
 ---
 
 # Overview
-The Taxonomy Contribution Guide defines the authoring standards, schema constraints, validation rules, and lifecycle procedures for submitting terms to the Agentic AI Foundation taxonomy catalog.[^evt-ws-taxonomy-landscape-pr-119] Maintained by the Taxonomy and Landscape workstream (../working-groups/taxonomy-and-landscape.md), the guide ensures consistent conceptual categorization across Foundation deliverables.[^evt-ws-taxonomy-landscape-pr-119]
+The Taxonomy Contribution Guide establishes the authoring criteria, review lifecycle, and repository submission rules for introducing or refining terminology within the Agentic AI Foundation taxonomy.[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496] Maintained by the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md), these guidelines mandate pre-submission consensus and strict structural hygiene to ensure definitions remain authoritative, deduplicated, and resilient against unvetted submissions.[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496]
 
 # Architecture / Specification
-Taxonomy submissions are validated against a formal JSON schema enforced via automated repository checks. Key metadata requirements include unique term identifiers, unambiguous definitions, authoritative domain classifications, and relational cross-references.[^evt-ws-taxonomy-landscape-pr-119]
 
-### Relational Attributes
-In addition to hierarchical mappings (`broader`, `narrower`) and related associations (`related`), the schema supports contrast definitions via the `contrastsWith` field:[^evt-ws-taxonomy-landscape-pr-119]
-- **String Array Notation**: Declares simple polar or contrasting terms without narrative qualifiers.[^evt-ws-taxonomy-landscape-pr-119]
-- **Object Array Notation**: Encodes structured contrast pairs containing both the target `term` identifier and an explicit `contrastDescription` detailing subtle semantic boundaries, such as distinguishing required operational intervention in Human-in-the-Loop from optional oversight in Human-on-the-Loop.[^evt-ws-taxonomy-landscape-pr-119]
+## Submission Intake and Governance Policies
+To curb low-quality submissions and automated pull request spam, the workstream enforces explicit intake gates before terms enter repository version control:[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496]
+- **Meeting-First Proposal Mandate**: Contributors must present candidate terms and secure approval during a scheduled workstream meeting before opening a pull request.[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496] Pull requests submitted without prior meeting sign-off are closed without prejudice until verbal review occurs.[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496]
+- **Single-Term Pull Request Granularity**: Pull requests must target a single term to prevent cross-domain approval bottlenecks, accelerate review cycles, and isolate editorial debate.[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496]
+- **Cross-Domain and Universal Classification**: Terms must be classified into specialized working group domains or marked Universal when spanning multi-domain primitives.[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496] Ambiguous terms (such as `agent card`) must be reviewed for commercial payment-card collisions and identity overlap.[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496]
+
+## Automated Review and Screening Controls
+The workstream integrates layered automated screening to assist human maintainers:[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496]
+- Continuous integration validation suites verify schema formatting and validate data integrity against the central taxonomy repository.[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496]
+- Automated review bots and AI assistance layers (including GitHub Copilot reviews and evaluated tools like CodeRabbit) check PR structure against documented contribution rules.[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496]
 
 # Lifecycle History
-In late 2026, PR #119 introduced the enhanced `contrastsWith` union schema and viewer integration to clarify opposing terms and easily conflated concepts across working group boundaries.[^evt-ws-taxonomy-landscape-pr-119]
+- **2026-09-28**: Workstream adopted the meeting-first proposal rule, established single-term PR limits, and reinforced CI gate requirements to eliminate automated PR slop.[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496]
 
 # References
-- [WS Taxonomy Landscape PR #119: Define contrastsWith](https://github.com/aaif/ws-taxonomy-landscape/pull/119)
+- [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md)
+- [Taxonomy Explorer](../resources/taxonomy-explorer.md)
 
-[^evt-ws-taxonomy-landscape-pr-119]: https://github.com/aaif/ws-taxonomy-landscape/pull/119
+[^evt-ws-taxonomy-landscape-file-08869b59caf0-939e2496]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-09-28.md

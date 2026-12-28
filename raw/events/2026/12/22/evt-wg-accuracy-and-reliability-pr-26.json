@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-accuracy-and-reliability-pr-26",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-accuracy-and-reliability",
+  "reference_id": "PR#26",
+  "title": "D4: propose a section on objectives and error budgets",
+  "timestamp": "2026-12-22T14:17:31Z",
+  "author": "AdoraNwodo",
+  "url": "https://github.com/aaif/wg-accuracy-and-reliability/pull/26",
+  "summary": "Adds a proposed section for D4 on how a quality threshold is expressed and accounted for once an agent is in production. It is a starting point for WG discussion, not a WG decision, and it does not change the charter. D4 ownership is for the chairs to confirm.\n\n**What it covers:*...",
+  "pointers": [],
+  "inline_text": "Adds a proposed section for D4 on how a quality threshold is expressed and accounted for once an agent is in production. It is a starting point for WG discussion, not a WG decision, and it does not change the charter. D4 ownership is for the chairs to confirm.\n\n**What it covers:** the form of an objective (a D1 metric claim with a target and a window), error budgets including zero-budget objectives, unresolved outcomes and a three-value budget status, baseline and burn above baseline, a run-level origin tag with the evidence each tag needs, the controls that missed a failure as a separate question, reporting, the signals handed to D5, and eight tool-neutral conformance scenarios. Numeric thresholds are left open.\n\n**How it relates to existing work:** it reuses D1 terms from #8 (the reporting rule, deployment profiles and metric stacks, the failure-aware axes, the attribution order and the failure-class labels) rather than redefining them. It stops where D5 starts and hands #23 three signals for its decision model. Signal emission stays with the Observability & Traceability WG. It follows the discussion in #25, and thanks go to gouda11-11 and roli-lpci for the corrections there.\n\n**Open questions for review:** whether this belongs in D4 as a section or should start as a D2 question card, whether it should run as a workstream with a lead, a goal and a target date, and who would like to co-author or try it on a real agent.\n\n**Declared interest:** none commercial.\n\nRefs #25",
+  "labels": []
+}

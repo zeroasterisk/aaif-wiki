@@ -1,54 +1,43 @@
 ---
 type: skill
-title: AAIF Check Setup
-description: Read-only diagnostic skill validating Python environments, Google Workspace
-  connection files, intake sheet permissions, Slack/Luma tokens, and runtime dependencies.
-resource: https://github.com/aaif/community-events/pull/66
+title: aaif-check-setup
+description: Diagnostic agent skill validating local runtime prerequisites, Google
+  Workspace credentials, Slack user tokens, and Luma API access for AAIF tooling.
+resource: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/skills/aaif-check-setup/SKILL.md
 tags:
-- community-events
-- skills
+- skill
 - diagnostics
-- credentials
+- tooling
+- google-workspace
+- security
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:05:28.077088+00:00'
+  at: '2026-12-28T21:08:01.372265+00:00'
 sources:
-- id: evt-community-events-pr-66
-  resource: https://github.com/aaif/community-events/pull/66
-  author: rparundekar
-  last_modified: '2026-11-04T06:24:30+00:00'
-- id: evt-community-events-file-06572a96a58d-8cb799a7
-  resource: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/CHANGELOG.md
+- id: evt-community-events-file-3422d7005bbb-6740e451
+  resource: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/skills/aaif-check-setup/SKILL.md
   author: Rahul Parundekar
-  last_modified: '2026-11-03T22:34:13-08:00'
+  last_modified: '2026-11-03T22:44:51-08:00'
+- id: evt-community-events-file-953dd2e86174-8ce1fa27
+  resource: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/MAINTAINING.md
+  author: Rahul Parundekar
+  last_modified: '2026-11-03T22:44:51-08:00'
+- id: evt-community-events-pr-67
+  resource: https://github.com/aaif/community-events/pull/67
+  author: rparundekar
+  last_modified: '2026-11-04T06:47:21+00:00'
 ---
 
 # Overview
-`aaif-check-setup` is a read-only operational diagnostic skill in the AAIF Community Events Toolkit that verifies local runtime configuration, credentials, and API access prior to running event management workflows [^evt-community-events-pr-66] [^evt-community-events-file-06572a96a58d-8cb799a7]. Built exclusively with the Python standard library, it can execute directly from standalone zip archives across both [Goose](../resources/goose.md) and Claude Desktop execution harnesses [^evt-community-events-file-06572a96a58d-8cb799a7].
-
-The diagnostic reports pass/fail status across prerequisites, providing explicit, non-technical remediation steps whenever a configuration check fails [^evt-community-events-file-06572a96a58d-8cb799a7].
+The `aaif-check-setup` skill is a read-only diagnostic capability that inspects an operator's host computer to verify all required dependencies, authentication tokens, and service permissions needed to execute the AAIF Community Events toolkit[^evt-community-events-file-3422d7005bbb-6740e451]. Designed for non-technical community operators, the skill verifies Python runtime compatibility, the Google Workspace (`gws`) CLI installation, edit access to the Community Intake sheet, Slack user tokens, Luma calendar keys, and headless Chrome for PDF reports[^evt-community-events-file-3422d7005bbb-6740e451].
 
 # Architecture / Specification
-The skill inspects local and remote prerequisites across seven functional areas without mutating host state [^evt-community-events-pr-66] [^evt-community-events-file-06572a96a58d-8cb799a7]:
-- **Python and Core Dependencies**: Verifies interpreter availability and standard library compatibility.
-- **Google Workspace CLI (`gws`)**: Validates installation and checks for an authorized Google connection file provided by AAIF administrators, reporting missing connection configurations rather than prompting for unsupported interactive browser logins [^evt-community-events-pr-66] [^evt-community-events-file-06572a96a58d-8cb799a7].
-- **Sheet Access**: Probes edit permissions against the central community intake sheet.
-- **Slack Tokens**: Verifies existence and access scope of user or bot tokens, preventing erroneous requests for bot-only privileges such as `channels:join` on user credentials [^evt-community-events-pr-66].
-- **Luma API Keys**: Ensures event management API credentials resolve successfully.
-- **Browser Automation**: Verifies local Chrome binaries for headless automation components.
+The diagnostic check runs via `check_setup.py`, issuing read-only probes including Google Sheet metadata reads, Slack `auth.test`, and Luma `calendars/get`[^evt-community-events-file-3422d7005bbb-6740e451]. The skill enforces strict security and operational boundaries:
+- **Token Masking and Privacy:** Secrets and tokens are never printed; output is limited to pass/fail readiness indicators and plain-language remediation instructions[^evt-community-events-file-3422d7005bbb-6740e451].
+- **Individual Credential Isolation:** Operators generate individual credentials rather than sharing tokens. Each operator configures their own Google client connection and generates an individual Slack user token (`xoxp-`), preventing shared-token search access across private messages and ensuring auditability[^evt-community-events-file-953dd2e86174-8ce1fa27][^evt-community-events-pr-67].
+- **Workspace Tooling Rules:** Drive operations are strictly mediated via Python driving `gws` on native Google formats (`application/vnd.google-apps.*`). Third-party suites such as LibreOffice are prohibited to prevent font substitutions and OOXML corruption[^evt-community-events-file-3422d7005bbb-6740e451].
 
-## Credential Hierarchy and Keychain Resolution
-The credential resolution layer (`aaif_events.credentials`) follows a strict precedence model [^evt-community-events-file-06572a96a58d-8cb799a7]:
-1. Active process shell environment variables.
-2. Repository-root `.env` file configuration.
-3. macOS Keychain entries (`aaif-slack-read-token`, `aaif-slack-write-token`, and `luma-api-key`).
-
-Because packaged agent plugins execute without inherited shell environments and plugin updates overwrite local `.env` files, macOS Keychain integration provides durable token storage across operator sessions, caching lookups per execution to prevent repeated system permission prompts [^evt-community-events-file-06572a96a58d-8cb799a7].
-
-# Lifecycle History
-- **PR #66** decoupled setup instructions from technical 'helper' workflows, introducing dedicated documentation for first-time administrators and secondary operators while updating `aaif-check-setup` to validate administrative Google connection files [^evt-community-events-pr-66].
-- **Unreleased Toolkit Update** added stdlib-only validation and pinned credential retrieval ordering across environment variables, `.env`, and macOS Keychain [^evt-community-events-file-06572a96a58d-8cb799a7].
-
-[^evt-community-events-file-06572a96a58d-8cb799a7]: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/CHANGELOG.md
-[^evt-community-events-pr-66]: https://github.com/aaif/community-events/pull/66
+[^evt-community-events-file-3422d7005bbb-6740e451]: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/skills/aaif-check-setup/SKILL.md
+[^evt-community-events-file-953dd2e86174-8ce1fa27]: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/MAINTAINING.md
+[^evt-community-events-pr-67]: https://github.com/aaif/community-events/pull/67

@@ -1,47 +1,47 @@
 ---
 type: resource
 title: Agent Identity Telemetry
-description: Telemetry conventions and data models binding agent spans, delegation
-  depth, and refusal states across distributed traces.
-resource: https://github.com/aaif/wg-observability-and-traceability/pull/75
+description: Telemetry conventions, semantic attribution fields, and async trace specifications
+  binding agent spans, delegation chains, and refusal states across boundaries.
+resource: https://github.com/aaif/wg-observability-and-traceability/pull/76
 tags:
-- telemetry
 - observability
-- opentelemetry
+- telemetry
 - identity
-- tracing
+- delegation
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:08:03.147180+00:00'
+  at: '2026-12-28T21:10:27.216663+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-pr-75
-  resource: https://github.com/aaif/wg-observability-and-traceability/pull/75
+- id: evt-wg-observability-and-traceability-pr-76
+  resource: https://github.com/aaif/wg-observability-and-traceability/pull/76
+  author: wlad232
+  last_modified: '2026-11-14T10:09:49+00:00'
+- id: evt-wg-identity-and-trust-issue-30
+  resource: https://github.com/aaif/wg-identity-and-trust/issues/30
   author: MarcMolas
-  last_modified: '2026-11-12T20:50:28+00:00'
+  last_modified: '2026-11-12T20:51:03+00:00'
 ---
 
 # Overview
-Agent Identity Telemetry defines standardized observability conventions, span attributes, and contextual references that bind distributed trace spans to autonomous agent identities and accountable principals. Maintained by the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md), these conventions enable operational auditing, provenance tracking, and policy verification across multi-agent workflows.
+Agent identity telemetry standardizes the semantic attributes and distributed tracing conventions needed to represent agent identity, delegation depth, execution refusals, and authorization status across execution boundaries [^evt-wg-observability-and-traceability-pr-76]. It defines how observability traces record agent attribution while distinguishing operational span attributes from verifiable audit evidence [^evt-wg-identity-and-trust-issue-30].
 
 # Architecture / Specification
 
-## Accountability Attribute Group
-Under active working document specifications [^evt-wg-observability-and-traceability-pr-75], the `agent.accountability.*` namespace introduces structured metadata linking execution spans to responsible principals:
-- `agent.accountability.result`: Operational outcome of authorization and identity policy checks during agent invocation.
-- `agent.accountability.reference`: A local span-to-record identifier (`agent.accountability.ref`) referencing the full authorization and policy decision record behind an action [^evt-wg-observability-and-traceability-pr-75].
-- `agent.accountability.assurance`: Level of cryptographic or evidentiary guarantee supporting the principal identity assertion.
+## Attribution Fields and Asynchronous Traces
+The telemetry specification defines explicit identity attribution attributes on agent execution spans [^evt-wg-observability-and-traceability-pr-76]:
+- **Span Attribution vs. Audit Records**: Decouples lightweight runtime trace fields passed in distributed context from heavy cryptographic evidence and audit logs retained by deciding authorities [^evt-wg-observability-and-traceability-pr-76].
+- **Asynchronous Lifecycle Events**: Models execution states across asynchronous message queues, explicitly capturing pre-dispatch refusals versus post-dispatch revocations [^evt-wg-observability-and-traceability-pr-76].
+- **Refusal Distinction**: Formally differentiates between an explicit security/policy refusal and a policy evaluation check that did not run [^evt-wg-observability-and-traceability-pr-76].
 
-## Reference Boundary and Trust Domains
-To maintain security boundaries, `agent.accountability.ref` is defined as a span-to-record pointer constrained by strict domain isolation [^evt-wg-observability-and-traceability-pr-75]:
-1. The reference does not resolve outside the deciding authority's local domain.
-2. The reference must not be exported across foreign trust domains without explicit translation or filtering.
-3. Telemetry schemas coordinate with OpenTelemetry GenAI semantic conventions regarding the standardization of reference attributes [^evt-wg-observability-and-traceability-pr-75].
-
-## Redaction and Sanitization Rules
-In coordination with the [Security and Privacy Working Group](../working-groups/security-and-privacy.md), four core redaction rules govern accountability telemetry to prevent sensitive credential and PII leakage during trace export [^evt-wg-observability-and-traceability-pr-75].
+## Cross-Boundary Delegation and Correlation
+At trust boundaries and intermediate hops, trace context provides correlation handles rather than authoritative proof of principal continuity [^evt-wg-identity-and-trust-issue-30]:
+- **Correlation vs. Evidence**: Distributed tracing context links hops via identifiers, but cannot self-attest continuous principal delegation without external evidence references [^evt-wg-identity-and-trust-issue-30].
+- **Trust Boundary Translation**: Where agent identifiers are translated or mapped across administrative boundaries, identity telemetry records cross-references to accountable root certificates and delegation chains governed by the [Identity and Trust Working Group](../working-groups/identity-and-trust.md) [^evt-wg-identity-and-trust-issue-30].
 
 # Lifecycle History
-- **PR #75**: Proposed `agent-identity-accountability-attributes.md` introducing the `agent.accountability.*` attribute group, domain-bounded span references, and cross-working-group redaction requirements [^evt-wg-observability-and-traceability-pr-75].
+Initiated within the [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md) under PR #76 (updating issue #50) to introduce identity attribution schemas, test vectors for asynchronous dispatch queues, and export/baggage constraints [^evt-wg-observability-and-traceability-pr-76]. Harmonized with cross-working-group delegation requirements articulated in Identity and Trust issue #30 [^evt-wg-identity-and-trust-issue-30].
 
-[^evt-wg-observability-and-traceability-pr-75]: aaif/wg-observability-and-traceability PR #75, "docs: agent identity in telemetry, the accountable principal".
+[^evt-wg-identity-and-trust-issue-30]: https://github.com/aaif/wg-identity-and-trust/issues/30
+[^evt-wg-observability-and-traceability-pr-76]: https://github.com/aaif/wg-observability-and-traceability/pull/76
