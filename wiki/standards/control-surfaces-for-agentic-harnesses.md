@@ -1,41 +1,45 @@
 ---
 type: standard
 title: Control Surfaces for Agentic Harnesses
-description: Client profile standardizing lifecycle events, Policy Enforcement Points,
-  and authorization checkpoints between agent harnesses, gateways, and execution sandboxes.
-resource: https://github.com/aaif/wg-security-and-privacy/blob/eac16ff39ccf42cf6026ca0ba59d9cf04d0d8256/reporting/2026-11-report.md
+description: Standardized policy decision and enforcement interfaces regulating agent
+  execution, context exposure, tool invocation hooks, and administrative lifecycle
+  controls.
+resource: https://github.com/aaif/wg-security-and-privacy/blob/1fbb291af7a81db85b89983b70e11224c0f8dc0c/meeting-notes/2026-11-30.md
 tags:
 - standard
 - security
 - harness
-- authzen
-- authorization
-- pdp-pep
+- control-surfaces
+- policy
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:25:09.013546+00:00'
+  at: '2026-12-28T21:20:17.624612+00:00'
 sources:
-- id: evt-wg-security-and-privacy-file-a2d4439398c4-68018c5f
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/eac16ff39ccf42cf6026ca0ba59d9cf04d0d8256/reporting/2026-11-report.md
+- id: evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217
+  resource: https://github.com/aaif/wg-security-and-privacy/blob/1fbb291af7a81db85b89983b70e11224c0f8dc0c/meeting-notes/2026-11-30.md
   author: Alex Frazer
-  last_modified: '2026-12-21T10:19:37-05:00'
+  last_modified: '2026-12-09T09:00:52-05:00'
+- id: evt-wg-security-and-privacy-file-d7a6875f36a3-b6329a10
+  resource: https://github.com/aaif/wg-security-and-privacy/blob/1fbb291af7a81db85b89983b70e11224c0f8dc0c/meeting-notes/README.md
+  author: Alex Frazer
+  last_modified: '2026-12-09T09:00:52-05:00'
 ---
 
 # Overview
-Control Surfaces for Agentic Harnesses is an architectural profile defining standardized lifecycle events, authorization checkpoints, and telemetry hooks exposed by agent execution runtimes.[^evt-wg-security-and-privacy-file-a2d4439398c4-68018c5f] Originating in the Security and Privacy Working Group (../working-groups/security-and-privacy.md), the profile harmonizes interaction contracts between Policy Decision Points (PDP) and Policy Enforcement Points (PEP) across agent harnesses, gateways, identity providers, and containerized sandboxes.[^evt-wg-security-and-privacy-file-a2d4439398c4-68018c5f]
+Control Surfaces for Agentic Harnesses defines standardized interfaces and boundary hooks through which external policy engines, security controls, and administrators inspect and regulate agent runtime activity.[^evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217] The specification establishes requirements for agent execution environments to expose runtime context, lifecycle state, and pre-tool execution hooks to policy decision points (PDPs) and policy enforcement points (PEPs).[^evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217]
 
 # Architecture / Specification
-The specification establishes interoperability across four complementary industry standards:
-- **Authorization Evaluation**: Binds authorization checks to OpenID AuthZEN protocols to evaluate runtime permissions before tool or delegation dispatch.[^evt-wg-security-and-privacy-file-a2d4439398c4-68018c5f]
-- **Hook Alignment**: Adopts lifecycle hook naming conventions established by ../standards/agent-plugins.md to intercept tool execution, prompt compilation, and state transitions.[^evt-wg-security-and-privacy-file-a2d4439398c4-68018c5f]
-- **Security Telemetry**: Maps audit and execution logs to the Open Cybersecurity Schema Framework (OCSF) for uniform ingestion by security information and event management systems.[^evt-wg-security-and-privacy-file-a2d4439398c4-68018c5f]
-- **Delegation Exchange**: Employs RFC 8693 OAuth 2.0 Token Exchange to propagate delegated authority and contextual scopes across subagent boundaries.[^evt-wg-security-and-privacy-file-a2d4439398c4-68018c5f]
+The control surfaces standard defines integration points across the harness and adjacent infrastructure boundaries:[^evt-wg-security-and-privacy-file-d7a6875f36a3-b6329a10]
+- **Context Inspection Hooks**: Mandatory execution hooks exposing prompt and context state prior to external tool calls (such as Model Context Protocol dispatches) to evaluate potential context poisoning or unauthorized skill execution.[^evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217]
+- **Policy Enforcement Interception**: Interfaces connecting harness execution with [Agent Gateway](../resources/agentgateway.md) proxies, identity validation services, and isolated execution sandboxes.[^evt-wg-security-and-privacy-file-d7a6875f36a3-b6329a10]
+- **Containment and Out-of-Band Controls**: Administrative control hooks supporting execution pausing, policy revocation, and emergency [kill-switch](../patterns/kill-switch.md) actuation.[^evt-wg-security-and-privacy-file-d7a6875f36a3-b6329a10]
 
 # Lifecycle History
-Introduced in November 2026 as PR #45 by Alex Frazer in the Security and Privacy Working Group, the profile initiated broader Technical Committee discussions regarding unowned cross-cutting governance boundaries, notably emergency ../patterns/kill-switch.md triggers and multi-tier delegation chains.[^evt-wg-security-and-privacy-file-a2d4439398c4-68018c5f]
+Originally proposed in PR #45, the specification underwent cross-working-group review between the drafting Agent Harness working group proposal and the [Security and Privacy Working Group](../working-groups/security-and-privacy.md).[^evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217] Following consensus that harness control surfaces constitute a core security discipline, the deliverable was adopted by the Security and Privacy Working Group under the leadership of Alex Frazer.[^evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217]
 
 # References
-- [WG Security & Privacy PR #45: Control Surfaces Profile](https://github.com/aaif/wg-security-and-privacy/pull/45)
+- [Security and Privacy Working Group PR #45](https://github.com/aaif/wg-security-and-privacy/pull/45)
 
-[^evt-wg-security-and-privacy-file-a2d4439398c4-68018c5f]: https://github.com/aaif/wg-security-and-privacy/blob/eac16ff39ccf42cf6026ca0ba59d9cf04d0d8256/reporting/2026-11-report.md
+[^evt-wg-security-and-privacy-file-a2a240eb72d3-9b237217]: https://github.com/aaif/wg-security-and-privacy/blob/1fbb291af7a81db85b89983b70e11224c0f8dc0c/meeting-notes/2026-11-30.md
+[^evt-wg-security-and-privacy-file-d7a6875f36a3-b6329a10]: https://github.com/aaif/wg-security-and-privacy/blob/1fbb291af7a81db85b89983b70e11224c0f8dc0c/meeting-notes/README.md

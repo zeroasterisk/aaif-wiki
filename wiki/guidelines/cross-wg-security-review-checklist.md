@@ -1,42 +1,38 @@
 ---
 type: guideline
 title: Cross-WG Security Review Checklist
-description: Operational framework and intake checklist evaluating security, privacy,
-  identity, and commerce risks across AAIF working group deliverables.
-resource: https://github.com/aaif/wg-security-and-privacy/pull/50
+description: Lightweight review checklist and operational intake framework enabling
+  the Security and Privacy Working Group to evaluate specifications and architectures.
+resource: https://github.com/aaif/wg-security-and-privacy/pull/64
+tags:
+- security
+- privacy
+- review
+- checklist
+- guidelines
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:11:58.031526+00:00'
+  at: '2026-12-28T21:27:07.695842+00:00'
 sources:
-- id: evt-wg-security-and-privacy-pr-50
-  resource: https://github.com/aaif/wg-security-and-privacy/pull/50
-  author: frmoretto
-  last_modified: '2026-11-23T14:47:30+00:00'
+- id: evt-wg-security-and-privacy-pr-64
+  resource: https://github.com/aaif/wg-security-and-privacy/pull/64
+  author: tinatsou
+  last_modified: '2026-12-25T21:23:43+00:00'
 ---
 
 # Overview
-
-The Cross-WG Security Review Checklist provides an operational evaluation framework used by the [Security and Privacy Working Group](../working-groups/security-and-privacy.md) to audit deliverables from other technical workstreams for security, privacy, authorization, and data boundary controls.
-
-The checklist coordinates domain-specific security criteria across working groups, ensuring deliverables account for threat models, privilege boundaries, and identity requirements prior to formal publication.
+The Cross-WG Security Review Checklist is an operational intake and evaluation guide used by the [Security and Privacy Working Group](../working-groups/security-and-privacy.md) to review emerging specifications, reference architectures, and tool interfaces across foundation workstreams [^evt-wg-security-and-privacy-pr-64]. It provides structured criteria to prevent credential leaks, unauthorized scope expansion, and hardware identity exposure.
 
 # Architecture / Specification
+The review methodology structures evaluation across key operational checkpoints:
+- **Pre-Authentication Attestation Controls**: Audits whether servers disclose hardware-bound identities or platform claims prior to authenticating client requests, preventing identity leaks when a tool call is subsequently denied [^evt-wg-security-and-privacy-pr-64].
+- **Disclosure Matrix and Acceptance Scenarios**: Employs acceptance test cases tracking recipient observations from initial response through retries, logging, and data retention, differentiating permitted disclosures from confirmed leaks [^evt-wg-security-and-privacy-pr-64].
+- **Authority and Context Separation**: Enforces isolation between observation telemetry handoffs and operational purchase authority across reconnection and retry loops [^evt-wg-security-and-privacy-pr-64].
 
-## Domain Inputs and Commerce Requirements
-
-To evaluate domain-specialized systems, the checklist incorporates tailored requirement maps as input modules [^evt-wg-security-and-privacy-pr-50]. In particular, review requirements for agentic purchasing workflows define verification questions across each transaction step:
-
-- **Agent Purchase Step Scrutiny**: Reviewers verify how proposals handle authentication, delegated payment authority, and mandate bounds during cart discovery, checkout negotiation, and payment execution [^evt-wg-security-and-privacy-pr-50].
-- **Cross-Group Coordination**: Draft requirements submitted from the [Agentic Commerce Working Group](../working-groups/agentic-commerce.md) point of contact bridge purchase lifecycle specifications with baseline security invariants [^evt-wg-security-and-privacy-pr-50].
-
-# Lifecycle History
-
-- Submitted as draft input `workstreams/review-checklist/agentic-commerce-requirements.md` to link commercial purchasing steps with cross-cutting security evaluation questions [^evt-wg-security-and-privacy-pr-50].
-
-# References
-
-- [Agentic Commerce Capability Map](../resources/agentic-commerce-capability-map.md)
+# Related Concepts
+- [Attested Isolated Runtime](../patterns/attested-isolated-runtime.md)
 - [Security and Privacy Working Group](../working-groups/security-and-privacy.md)
+- [Inherited Security Floor](../patterns/inherited-security-floor.md)
 
-[^evt-wg-security-and-privacy-pr-50]: https://github.com/aaif/wg-security-and-privacy/pull/50
+[^evt-wg-security-and-privacy-pr-64]: https://github.com/aaif/wg-security-and-privacy/pull/64

@@ -1,53 +1,52 @@
 ---
 type: working-group
 title: Identity and Trust Working Group
-description: Technical working group developing vendor-neutral standards, attestation
-  models, and delegation semantics for authenticating and governing AI agents.
-resource: https://github.com/aaif/wg-identity-and-trust/blob/03635504ad1c4ab99631967b15705bf947f64f1e/reporting/2026-08-report.md
+description: Technical working group establishing vendor-neutral standards, attestation
+  models, delegation chains, and verifiable records for agent identity.
+resource: https://github.com/aaif/wg-identity-and-trust/pull/31
 tags:
-- working-group
 - identity
 - trust
-- delegation
-- governance
+- attestation
+- working-groups
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:02:51.631027+00:00'
+  at: '2026-12-28T21:16:58.340231+00:00'
 sources:
-- id: evt-wg-identity-and-trust-file-922f59c26329-928a222f
-  resource: https://github.com/aaif/wg-identity-and-trust/blob/03635504ad1c4ab99631967b15705bf947f64f1e/reporting/2026-08-report.md
-  author: Dedeoglu
-  last_modified: '2026-11-01T20:45:38+01:00'
-- id: evt-wg-identity-and-trust-issue-22
-  resource: https://github.com/aaif/wg-identity-and-trust/issues/22
-  author: MarcMolas
-  last_modified: '2026-10-31T22:24:55+00:00'
+- id: evt-wg-identity-and-trust-pr-31
+  resource: https://github.com/aaif/wg-identity-and-trust/pull/31
+  author: wlad232
+  last_modified: '2026-11-30T04:50:02+00:00'
+- id: evt-wg-identity-and-trust-issue-32
+  resource: https://github.com/aaif/wg-identity-and-trust/issues/32
+  author: wlad232
+  last_modified: '2026-11-30T04:50:05+00:00'
+- id: evt-wg-identity-and-trust-issue-33
+  resource: https://github.com/aaif/wg-identity-and-trust/issues/33
+  author: astrogilda
+  last_modified: '2026-12-01T08:15:29+00:00'
 ---
 
 # Overview
-
-The Identity and Trust Working Group (WG Identity & Trust) is an AAIF technical body responsible for defining open standards, attestation models, and architectural specifications governing agent identity, delegated authority, and trust relationships.[^evt-wg-identity-and-trust-file-922f59c26329-928a222f] The working group is chaired by Grant Miller (IBM) and Alper Dedeoğlu (SAP SE).[^evt-wg-identity-and-trust-file-922f59c26329-928a222f]
+The Identity and Trust Working Group is an AAIF technical body focused on vendor-neutral standards, delegation structures, and cryptographic attestation models governing autonomous agent identities and mandates.
 
 # Architecture / Specification
+The group standardizes protocols and evidence schemas that establish verifiable trust across heterogeneous agent deployments.
 
-### Sub-Working Groups
+## Round 2 Conformance Records
+The working group is developing standardized, checkable machine-readable record schemas (`case-record.schema.json`) along with dependency-free validators to record conformance across common evaluation cases[^evt-wg-identity-and-trust-pr-31][^evt-wg-identity-and-trust-issue-32]. These schemas capture execution start events, status versions, declared bounds, refusal reasons, in-flight policies, and evidence digests, mapped against reference baselines[^evt-wg-identity-and-trust-pr-31][^evt-wg-identity-and-trust-issue-32].
 
-The working group organizes its deliverables across three primary sub-working groups:[^evt-wg-identity-and-trust-file-922f59c26329-928a222f]
+## Agent Payment Dispute Evidence
+Discussions in the working group address shared formats for agent payment dispute evidence in commercial transactions[^evt-wg-identity-and-trust-issue-33]. Proposals evaluate reconciling four distinct operational records—agent platform instructions, gateway policy checks, card issuer/network authorizations, and merchant delivery receipts—to allow independent verification when cryptographic validation succeeds but transaction intent is disputed[^evt-wg-identity-and-trust-issue-33].
 
-- **Taxonomy:** Establishes foundational definitions for trust, attestation, delegation, and identifiers, aligning terminology with the broader [Taxonomy and Landscape Working Group](../working-groups/taxonomy-and-landscape.md).[^evt-wg-identity-and-trust-file-922f59c26329-928a222f]
-- **Reference Architecture:** Formulates modular primitives and system interaction models governing agent identity attestation, verifiable delegation chains, cascade revocation, and accountability isolation.[^evt-wg-identity-and-trust-file-922f59c26329-928a222f] It also develops conformance appendices evaluating designs against standard delegation invariants.[^evt-wg-identity-and-trust-issue-22]
-- **Critical Use Cases:** Maps identity lifecycle stages (naming, deployment, delegation, access control, audit, and retirement) across Internal, B2B, and B2C interaction models, detailing requirements for dynamic per-request authorization and selective disclosure.[^evt-wg-identity-and-trust-file-922f59c26329-928a222f]
-
-### External Alignment
-
-To ensure enterprise applicability, the working group systematically evaluates external production designs and reference frameworks, including NVIDIA's Secure Agent Workspace architecture and Uber's agentic identity systems.[^evt-wg-identity-and-trust-file-922f59c26329-928a222f]
+# Lifecycle History
+Proposed agendas and governance issues introduced formal maintenance roles for Round 2 record schemas[^evt-wg-identity-and-trust-pr-31][^evt-wg-identity-and-trust-issue-32], while commercial dispute evidence formats were submitted for cross-group consideration with [Observability and Traceability](../working-groups/observability-and-traceability.md)[^evt-wg-identity-and-trust-issue-33].
 
 # References
+- [Agentic Commerce Working Group](../working-groups/agentic-commerce.md)
+- [Observability and Traceability Working Group](../working-groups/observability-and-traceability.md)
 
-- [Delegated-Authority Conformance Cases](../resources/delegated-authority-conformance-cases.md)
-- [Agent Identity Primitives](../standards/agent-identity-primitives.md)
-- [Identity](../taxonomy/identity.md)
-
-[^evt-wg-identity-and-trust-file-922f59c26329-928a222f]: https://github.com/aaif/wg-identity-and-trust/blob/03635504ad1c4ab99631967b15705bf947f64f1e/reporting/2026-08-report.md
-[^evt-wg-identity-and-trust-issue-22]: https://github.com/aaif/wg-identity-and-trust/issues/22
+[^evt-wg-identity-and-trust-issue-32]: https://github.com/aaif/wg-identity-and-trust/issues/32
+[^evt-wg-identity-and-trust-issue-33]: https://github.com/aaif/wg-identity-and-trust/issues/33
+[^evt-wg-identity-and-trust-pr-31]: https://github.com/aaif/wg-identity-and-trust/pull/31

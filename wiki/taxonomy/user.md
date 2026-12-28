@@ -1,46 +1,42 @@
 ---
 type: taxonomy
 title: User
-description: An entity interacting with an agentic system, encompassing both human
-  operators and autonomous AI agents.
-resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-12.md
+description: An entity interacting with an agentic system, encompassing human operators
+  and distinguishing interactive form submitters from agent operators.
+resource: https://github.com/aaif/ws-taxonomy-landscape/pull/96
 tags:
 - taxonomy
-- universal
-- core
 - identity
+- interaction
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:15:37.870199+00:00'
+  at: '2026-12-28T21:04:21.009595+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-file-52bb4d5679e5-c95843bf
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-12.md
-  author: Junjie Bu
-  last_modified: '2026-12-01T10:57:10-08:00'
-- id: evt-ws-taxonomy-landscape-file-53731cf2d2ba-9b1c5ae3
-  resource: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-19.md
-  author: Junjie Bu
-  last_modified: '2026-12-01T10:57:10-08:00'
+- id: evt-ws-taxonomy-landscape-pr-96
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/96
+  author: julianna-ciq
+  last_modified: '2026-10-28T12:41:22+00:00'
 ---
 
 # Overview
-A user is an entity that interacts with, commands, or consumes services from an agentic system[^evt-ws-taxonomy-landscape-file-52bb4d5679e5-c95843bf]. Within the Agentic AI Foundation taxonomy, the term encompasses both human participants and autonomous software agents interacting through conversational interfaces, application programming interfaces, or protocol boundaries[^evt-ws-taxonomy-landscape-file-52bb4d5679e5-c95843bf].
+
+A user is an entity interacting with an agentic system, directly engaging interfaces, supplying prompt input, or observing outputs.[^evt-ws-taxonomy-landscape-pr-96] The user may or may not be the ultimate [principal](../taxonomy/principal.md) whose mandate governs the agent's operational parameters.
 
 # Architecture / Specification
-The classification of users within agentic architectures establishes specific boundary constraints:
 
-- **Inclusion of Non-Human Agents**: An autonomous agent acting as a client to another agent or service is categorized as a user within that session's boundary[^evt-ws-taxonomy-landscape-file-52bb4d5679e5-c95843bf].
-- **Human Qualification Scope Note**: Because the unqualified term `user` includes both synthetic and natural entities, specification authors and system implementers must explicitly use the term "human user" whenever human physical presence, legal accountability, or direct oversight is strictly required[^evt-ws-taxonomy-landscape-file-52bb4d5679e5-c95843bf].
-- **Distinction from Principal**: While a user is the direct conversational or operational counterparty interacting with a runtime interface, a [principal](../taxonomy/principal.md) is the entity bearing ultimate legal or operational accountability on whose behalf actions are executed[^evt-ws-taxonomy-landscape-file-53731cf2d2ba-9b1c5ae3].
+The taxonomy provides structural scope notes clarifying user roles in automated and interactive contexts:[^evt-ws-taxonomy-landscape-pr-96]
+
+- **Interface vs. Agent Users:** Explicitly distinguishes the user of an online form (who submits structured transactional input into a system) from the user of an autonomous agent (who prompts, steers, and interacts with probabilistic agent sessions).[^evt-ws-taxonomy-landscape-pr-96]
+- **Hierarchy Status:** Category and taxonomic hierarchy attributes are deferred to avoid premature commitment to particular interaction models.[^evt-ws-taxonomy-landscape-pr-96]
+- **Principal Relationship:** A user may act as a principal or as a non-principal operator (such as an employee operating an enterprise agent under corporate authority).
 
 # Lifecycle History
-On 2026-10-12, the Taxonomy and Landscape workstream voted unanimously (4–0) to keep the term `user` with an expanded definition covering both humans and AI agents, pairing the definition with a scope note mandating the explicit qualifier "human user" where human participation is necessary[^evt-ws-taxonomy-landscape-file-52bb4d5679e5-c95843bf].
+
+Refined in Pull Request #96 in the Taxonomy and Landscape workstream to formalize universal acceptance and resolve ambiguities between web application users and agent operators.[^evt-ws-taxonomy-landscape-pr-96]
 
 # References
-- [Principal](../taxonomy/principal.md)
-- [Identity](../taxonomy/identity.md)
-- [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md)
 
-[^evt-ws-taxonomy-landscape-file-52bb4d5679e5-c95843bf]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-12.md
-[^evt-ws-taxonomy-landscape-file-53731cf2d2ba-9b1c5ae3]: https://github.com/aaif/ws-taxonomy-landscape/blob/f01fbfa3c779725da1a4df5e61adb89579b32fe2/meeting-notes/2026-10-19.md
+- AAIF Taxonomy Term Definition: User [^evt-ws-taxonomy-landscape-pr-96]
+
+[^evt-ws-taxonomy-landscape-pr-96]: https://github.com/aaif/ws-taxonomy-landscape/pull/96

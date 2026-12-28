@@ -1,36 +1,39 @@
 ---
 type: taxonomy
 title: Workflow
-description: The primary unit of structured, multi-activity work with a defined goal,
-  outcome, and coordination logic.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/taxonomy/terms.md
+description: A structured composition of activities executed with a defined goal,
+  coordinated lifecycle logic, and operational boundary controls.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md
 tags:
 - taxonomy
-- workflows
-- coordination
+- workflow
+- composition
+- orchestration
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:25:32.397108+00:00'
+  at: '2026-12-28T20:39:24.245486+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/taxonomy/terms.md
-  author: Mario Zagar
-  last_modified: '2026-08-28T22:43:08-04:00'
-- id: evt-wg-workflows-and-process-integration-pr-31
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/31
-  author: mzagar
-  last_modified: '2026-08-29T02:43:08+00:00'
+- id: evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md
+  author: Yaron Schneider
+  last_modified: '2026-09-27T17:45:13-07:00'
 ---
 
 # Overview
-A Workflow is the primary unit of structured, multi-activity work with a defined goal and outcome in agentic systems[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f]. It is composed of one or more [../taxonomy/activity.md](../taxonomy/activity.md) primitives, their relationships, and the execution logic required to achieve that outcome[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f].
+
+A workflow is a structured composition of one or more [activities](../taxonomy/activity.md) organized to achieve a specific goal through explicit coordination logic and operational boundaries[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]. Formally voted into the Phase One Core Terms by the [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md) in August 2026, the definition resolves earlier circularity concerns by defining workflows entirely in terms of pre-defined activities[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
 
 # Architecture / Specification
-Within the Workflows and Process Integration Working Group taxonomy, Workflows are characterized across several distinct execution dimensions[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f]:
-- **Workflow Execution**: A runtime instance of a Workflow definition, with independent state and lifecycle progression[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f].
-- **Workflow State**: The cumulative data representing the execution condition at a specific time, ensuring progress tracking and resumability[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f].
-- **Workflow Context**: The shared information, inputs, configuration, and execution history available across Activities and boundaries[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f].
-- **Control Flow**: The ordering, branching, parallelism, and synchronization logic governing Activity dispatch[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f].
 
-[^evt-wg-workflows-and-process-integration-file-612fd92abd3a-7d19866f]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/taxonomy/terms.md
+In the AAIF workflow taxonomy, a workflow is characterized by:
+
+- **Activity Composition**: Composed strictly of bounded [activities](../taxonomy/activity.md), each carrying explicit inputs, outputs, and execution roles[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
+- **Lifecycle Coordination**: Replaces generic execution engines with explicit lifecycle management, tracking progression through state transitions, escalation limits, and completion states[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
+- **Boundary Separation**: Excludes embedded policy gate, compliance check, or evaluation nomenclature, which belong to the domains of Security, Observability, and Accuracy & Reliability[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
+
+# Lifecycle History
+
+Approved at the August 2026 plenary as part of WG Workflows & Process Integration's first delivered asset, marking the formal resolution of the circular dependency between workflow and activity concepts[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
+
+[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md

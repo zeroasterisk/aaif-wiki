@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-issue-7",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "ISSUE#7",
+  "title": "Can an auditor verify a shipment quantity after the checks pass?",
+  "timestamp": "2026-12-23T09:43:27Z",
+  "author": "nahatav",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/issues/7",
+  "summary": "Hi @StevenMih, would this example fit the auditor section of the evidence overview?\n\nSay an agent reports that 40 units shipped. I varied the shipped quantity from 1 to 69 in a [UN/CEFACT example](https://opensource.unicc.org/un/unece/uncefact/spec-unvtd/-/blob/52154a8f8fce3fcad4...",
+  "pointers": [],
+  "inline_text": "Hi @StevenMih, would this example fit the auditor section of the evidence overview?\n\nSay an agent reports that 40 units shipped. I varied the shipped quantity from 1 to 69 in a [UN/CEFACT example](https://opensource.unicc.org/un/unece/uncefact/spec-unvtd/-/blob/52154a8f8fce3fcad4e35e7cd093e83f0e61cb12/research/despatch-advice/erpnext-v15.md), adjusting the balance each time. All 69 notices passed schema and balance checks. Only one supported the agent’s claim.\n\nWith the example’s context and jsonld.js defaults, all 69 expanded credential subjects were identical. An auditor keeping only that output and the check results couldn’t tell what quantity the supplier reported. Safe mode rejected all 69.\n\nThis builds on a [two-case example I proposed to ITU FG-TIDA](https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/30).",
+  "labels": []
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-pr-14",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "PR#14",
+  "title": "Add Accuracy & Reliability half-page and evaluation-record worked cases",
+  "timestamp": "2026-12-28T13:42:27Z",
+  "author": "KomalSrinivasan",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/14",
+  "summary": "The proposal's sibling-WG table has an Accuracy & Reliability row (\"Evaluation and verdict records / What record an eval can rest on\") marked \"To be proposed\". This PR is a first draft of that half-page, plus one page of worked cases for the assurance table.\n\nTwo files:\n\n- `docs/...",
+  "pointers": [],
+  "inline_text": "The proposal's sibling-WG table has an Accuracy & Reliability row (\"Evaluation and verdict records / What record an eval can rest on\") marked \"To be proposed\". This PR is a first draft of that half-page, plus one page of worked cases for the assurance table.\n\nTwo files:\n\n- `docs/accuracy-and-reliability-half-page.md`: what a reader needs to see before relying on an evaluation result. It starts from A&R's own lost-reply refund case (D2 card Q-PRD-02, TEST-B) and maps the result onto the assurance-table columns. The A&R contact should hold the pen; I wrote it so they have something to cut.\n- `contributions/evaluation-record-worked-cases.md`: the same refund run judged three ways, laid out as Row 1 (evaluator sees only the agent's account), Row 2 (evaluator reads the ledger), Row 3 (criteria timing and stated grader error rates).\n\nThe point I care about most: an evaluation result is a record in its own right, and the proposal already says such a record is no stronger than what it rested on. An LLM grader from the agent's own model family, reading only the agent's transcript, gives you \"the grader accepted the transcript\". It doesn't tell you the refund happened once.\n\nThe cases are synthetic and name no product.\n\nThis sits next to #5 (retries after reply loss): #5 covers the retry itself, this covers the record an evaluator leaves when it judges that run.\n\nOpen questions are at the end of the half-page: per-fault-type error rates, minimum sample size, and whether this should sit next to A&R's D6 once D6 has an owner.",
+  "labels": []
+}

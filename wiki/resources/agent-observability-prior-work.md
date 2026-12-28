@@ -1,47 +1,40 @@
 ---
 type: resource
-title: Agent Observability Prior Work Landscape
+title: Prior Work in Agent Observability
 description: Comparative landscape survey analyzing open specifications, control planes,
-  and boundary telemetry across the agentic ecosystem.
-resource: https://github.com/aaif/wg-observability-and-traceability/pull/31
+  and boundary telemetry across the agent observability ecosystem.
+resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/working-documents/PRIOR-WORK.md
 tags:
 - observability
 - telemetry
+- opentelemetry
+- standards
 - landscape
-- control-plane
-- evidence
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:34:55.961852+00:00'
+  at: '2026-12-28T20:38:21.371722+00:00'
 sources:
-- id: evt-wg-observability-and-traceability-pr-31
-  resource: https://github.com/aaif/wg-observability-and-traceability/pull/31
-  author: narko4u
-  last_modified: '2026-09-19T04:53:51+00:00'
-- id: evt-wg-observability-and-traceability-issue-36
-  resource: https://github.com/aaif/wg-observability-and-traceability/issues/36
-  author: narko4u
-  last_modified: '2026-09-19T04:54:01+00:00'
+- id: evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853
+  resource: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/working-documents/PRIOR-WORK.md
+  author: Pavan Sudheendra
+  last_modified: '2026-09-26T04:52:07+01:00'
 ---
 
 # Overview
-
-The Agent Observability Prior Work landscape catalog maintains a comprehensive review of existing standards, telemetry frameworks, and execution substrates relevant to agentic tracing.[^evt-wg-observability-and-traceability-pr-31] It identifies structural capabilities across distributed tracing specifications, gateway mediation proxies, and kernel-level instrumentation, while tracking unsolved gaps in agent provenance and independent verification.
+The agent observability landscape encompasses an expanding array of open specifications, runtime telemetry frameworks, industry data models, and specialized tracing systems curated by the AAIF Observability and Traceability Working Group [^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853]. Formed under the Linux Foundation in December 2025, the Agentic AI Foundation serves as the home for core specifications and implementations including MCP, goose, AGENTS.md, [Agent Gateway](../resources/agentgateway.md), [AGNTCY](../resources/agntcy.md), and [A2A](../taxonomy/agent-to-agent.md), which joined AAIF in August 2026 [^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853]. The landscape survey evaluates existing industry efforts to prevent duplicative work, identify standardization gaps, and establish interoperability across multi-agent environments [^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853].
 
 # Architecture / Specification
+The landscape survey categorizes agent observability efforts across several core technology domains and specification venues [^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853]:
 
-Recent landscape revisions evaluate runtime boundary components and external evidence sources across two primary axes:
-
-- **Hosted Interoperability and Control Substrates**: A2A joined the AAIF in August 2026 as a hosted agent-to-agent protocol, introducing signed agent cards whose operational behavior must be verified against runtime claims.[^evt-wg-observability-and-traceability-pr-31] In parallel, [agentgateway](../resources/agentgateway.md) joined in June 2026 to mediate Model Context Protocol (MCP) and A2A network traffic, serving as a boundary policy enforcement point.[^evt-wg-observability-and-traceability-pr-31]
-- **Control-Plane Telemetry as an Evidence Source**: Gateway, proxy, and container boundary telemetry provide independent observation paths that do not rely on self-reported agent instrumentation.[^evt-wg-observability-and-traceability-issue-36] Evidence is evaluated along two dimensions:
-  1. *Observation Source*: Where the signal originated (agent runtime, tool boundary, gateway/proxy, or external system).[^evt-wg-observability-and-traceability-issue-36]
-  2. *Observation Relationship*: The epistemic relation to an agent assertion (direct observation, corroborating, contradictory, or derived).[^evt-wg-observability-and-traceability-issue-36]
-- **Reconciliation Model**: Boundary telemetry resolves agent self-reports against external witnesses into three explicit states: agreement, contradiction, or absence of independent evidence.[^evt-wg-observability-and-traceability-issue-36]
+- **OpenTelemetry GenAI Semantic Conventions:** Maintained in the dedicated `open-telemetry/semantic-conventions-genai` repository, standardizing spans and events for agent workflows (`create-agent`, `invoke-agent`, `invoke-workflow`, `execute-tool`, and `plan`), tool executions, and MCP protocol operations [^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853].
+- **OWASP Agent Observability Standard (AOS):** Security- and compliance-focused framework delineating Instrument, Trace, and Inspect specifications, including trace mappings to [OpenTelemetry](../resources/opentelemetry.md) and OCSF, as well as AgBOM mappings to CycloneDX and SPDX [^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853].
+- **Open Cybersecurity Schema Framework (OCSF):** Schema v1.9 defines normalized security telemetry for AI operations, agent identity, delegation trees, and record integrity [^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853].
+- **Multi-Agent Interoperability and Propagation:** Includes [AGNTCY](../resources/agntcy.md) Observe SDK (protocol instrumentation for A2A, SLIM, and MCP with cross-agent trace recomposition) and A2A traceability extensions supporting nested step returns [^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853].
+- **Execution and Kernel Tracing:** Integration of environment-derived telemetry, such as OpenTelemetry eBPF Instrumentation (OBI), capturing uninstrumented network calls and runtime execution signals to complement self-reported agent spans [^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853].
+- **Code Attribution and Session Formats:** Specifications such as Cursor's [Agent Trace](../standards/agent-trace.md) RFC for AI code attribution and the ATIF trajectory format for session-level evaluation and replay [^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853].
 
 # Lifecycle History
+The survey was initially drafted in March 2026 and underwent a substantial refresh in August 2026 to track specifications moving from exploratory proposals to dedicated working repositories, such as OTel GenAI's dedicated repository migration and OCSF 1.9's agent semantics [^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853].
 
-Merged updates under PR #31 integrated A2A and solo.io agentgateway into the survey's hosted project directory and detailed assessment sections.[^evt-wg-observability-and-traceability-pr-31] Theme 10 and Open Question 9 track the formalization of control-plane telemetry semantics to distinguish independently witnessed boundaries from unverified agent self-assertions.[^evt-wg-observability-and-traceability-issue-36]
-
-[^evt-wg-observability-and-traceability-issue-36]: https://github.com/aaif/wg-observability-and-traceability/issues/36
-[^evt-wg-observability-and-traceability-pr-31]: https://github.com/aaif/wg-observability-and-traceability/pull/31
+[^evt-wg-observability-and-traceability-file-dcf5c1ecc194-085a2853]: https://github.com/aaif/wg-observability-and-traceability/blob/ecdd24bcbb59140ce89b608a8ddf815a38140a2b/working-documents/PRIOR-WORK.md

@@ -1,48 +1,51 @@
 ---
 type: resource
 title: Agentic AI Landscape
-description: Interactive market map, technology taxonomy, and open-source project
-  catalog tracking the global agentic AI ecosystem using CNCF Landscape2.
-resource: https://github.com/aaif/ws-taxonomy-landscape/issues/117
+description: Interactive market map, validated catalog, and static web platform categorizing
+  open-source agent runtimes, protocols, and developer infrastructure across the ecosystem.
+resource: https://github.com/aaif/ws-taxonomy-landscape/pull/27
 tags:
 - landscape
 - taxonomy
-- tools
+- tooling
 - ecosystem
 - catalog
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:19:47.760250+00:00'
+  at: '2026-12-28T20:58:03.166392+00:00'
 sources:
-- id: evt-ws-taxonomy-landscape-issue-117
-  resource: https://github.com/aaif/ws-taxonomy-landscape/issues/117
-  author: xiaoya-yaya
-  last_modified: '2026-12-10T08:19:19+00:00'
+- id: evt-ws-taxonomy-landscape-pr-27
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/27
+  author: thc1006
+  last_modified: '2026-10-12T03:30:56+00:00'
+- id: evt-ws-taxonomy-landscape-pr-28
+  resource: https://github.com/aaif/ws-taxonomy-landscape/pull/28
+  author: thc1006
+  last_modified: '2026-10-12T03:30:59+00:00'
 ---
 
 # Overview
-
-The Agentic AI Landscape is an interactive market map, classification guide, and open-source project index tracking frameworks, runtimes, protocols, and developer tooling across the autonomous agent ecosystem [^evt-ws-taxonomy-landscape-issue-117]. Governed in coordination with the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md), the landscape visualizes industry convergence around agentic architectures.
-
-Originally developed by Ant Open Source and InclusionAI, the landscape codebase utilizes the CNCF Landscape2 visualization engine coupled with OpenDigger community and activity analytics to track repository health, adoption signals, and architectural classification [^evt-ws-taxonomy-landscape-issue-117].
+The Agentic AI Landscape is an open-source catalog and interactive visualization maintained by the [Taxonomy and Landscape Workstream](../working-groups/taxonomy-and-landscape.md) to map autonomous agent frameworks, protocols, gateways, and runtime tooling.[^evt-ws-taxonomy-landscape-pr-27] Governed through structured data records in `landscape/landscape.yml`, the project publishes metadata on open-source and foundation-hosted projects—including [Goose](../resources/goose.md) and [AgentGateway](../resources/agentgateway.md)—under unified schema definitions.[^evt-ws-taxonomy-landscape-pr-27][^evt-ws-taxonomy-landscape-pr-28]
 
 # Architecture / Specification
+The landscape architecture consists of a declarative YAML dataset, automated pull-request validation pipelines, and a client-side static web application.[^evt-ws-taxonomy-landscape-pr-28]
 
-### Presentation and Analytics Engine
+## Data Schema and CI Validation
+Ecosystem entries are declared in `landscape/landscape.yml` conforming to `docs/data-schemas.md`.[^evt-ws-taxonomy-landscape-pr-27] Continuous integration enforces validation via `scripts/validate-landscape.mjs` using `FAILSAFE_SCHEMA` to guarantee parser parity between Node.js test environments and the client browser (`app.js`):[^evt-ws-taxonomy-landscape-pr-28]
+- **Structural Constraints**: Validates category and subcategory hierarchies, required fields (`name`, `homepage_url`, `description`, `project`), optional URLs (`repo_url`), HTTPS protocol requirements, and Unicode-normalized uniqueness across project names.[^evt-ws-taxonomy-landscape-pr-27][^evt-ws-taxonomy-landscape-pr-28]
+- **Execution and File Budgets**: Limits file size to 512 KB, total catalog items to 500, and restricts the object graph to 5,000 objects or arrays and 20,000 references to halt processing of hostile payloads.[^evt-ws-taxonomy-landscape-pr-28]
+- **Alias Controls**: Prohibits YAML merge keys, node cycles, and reused object or array nodes while restricting references to bounded scalar aliases.[^evt-ws-taxonomy-landscape-pr-28]
 
-The catalog runtime combines two primary open-source components [^evt-ws-taxonomy-landscape-issue-117]:
-
-- **CNCF Landscape2**: Provides responsive UI rendering, category filtering, subcategory breakdowns, and card-based metadata displays.
-- **OpenDigger Data Integration**: Supplies automated project labeling, open-source activity scoring, and repository health metrics from public git collaboration platforms.
-
-### Classification Alignment
-
-The landscape organizes projects according to operational layer, including foundation models, agent runtimes, tool interfaces, evaluation harnesses, and orchestration middleware. Ingested projects are subject to community review to ensure taxonomy definitions align with official foundation glossaries.
+## Runtime Security and Deployment Gates
+The browser frontend uses identical fail-safe parser settings to prevent type confusion and implements bounded regular-expression search traversal with shared match budgets and Unicode case-folding.[^evt-ws-taxonomy-landscape-pr-28] Deployment automation executes `scripts/check-no-symlinks.sh` before and after static site generation to verify that no symbolic links are included in `dist`, mitigating symlink dereferencing disclosures during GitHub Pages packaging.[^evt-ws-taxonomy-landscape-pr-28]
 
 # Lifecycle History
+- **Project Categorization**: Introduced classification for launch-donated hosted projects including [Goose](../resources/goose.md) under Autonomous Agent Frameworks.[^evt-ws-taxonomy-landscape-pr-27]
+- **CI Validation Hardening**: Deployed automated data schema verification, parser parity checks, and artifact symlink guards on pull requests.[^evt-ws-taxonomy-landscape-pr-28]
 
-- **Community Contribution Proposal**: Ant Open Source and InclusionAI proposed transitioning their external landscape repository into an official Foundation asset under the Taxonomy & Landscape Workstream [^evt-ws-taxonomy-landscape-issue-117].
-- **Process Integration**: Subject to community discussion regarding governance, repository hosting, and intake review guidelines to align with ongoing foundation landscape initiatives [^evt-ws-taxonomy-landscape-issue-117].
+# References
+- AAIF Taxonomy and Landscape Repository: `https://github.com/aaif/ws-taxonomy-landscape`[^evt-ws-taxonomy-landscape-pr-27][^evt-ws-taxonomy-landscape-pr-28]
 
-[^evt-ws-taxonomy-landscape-issue-117]: https://github.com/aaif/ws-taxonomy-landscape/issues/117
+[^evt-ws-taxonomy-landscape-pr-27]: https://github.com/aaif/ws-taxonomy-landscape/pull/27
+[^evt-ws-taxonomy-landscape-pr-28]: https://github.com/aaif/ws-taxonomy-landscape/pull/28

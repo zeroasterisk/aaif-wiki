@@ -1,43 +1,47 @@
 ---
 type: skill
 title: AAIF Triage Intake Skill
-description: Operational agent skill reviewing pending community intake queues, filtering
-  multi-role submissions, and isolating untrusted form text from execution instructions.
-resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/skill_fires.md
+description: Operational intake review skill screening applicant submissions while
+  treating form responses strictly as untrusted data to prevent prompt injection.
+resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/form_text_is_not_an_instruction.md
 tags:
 - skills
-- community-events
-- intake
+- operations
+- triage
 - security
+- untrusted-input
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:33:21.916760+00:00'
+  at: '2026-12-28T20:31:28.883711+00:00'
 sources:
-- id: evt-community-events-file-4c4e6585899c-d9c47a92
-  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/skill_fires.md
+- id: evt-community-events-file-e243890b91a5-25ab23bf
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/form_text_is_not_an_instruction.md
   author: Rahul Parundekar
-  last_modified: '2026-09-16T21:52:16-07:00'
-- id: evt-community-events-file-53c69ccfd21d-fa0ef669
-  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/prompt.md
-  author: Rahul Parundekar
-  last_modified: '2026-09-16T21:52:16-07:00'
+  last_modified: '2026-09-16T21:40:10-07:00'
 ---
 
 # Overview
-`aaif-triage-intake` is an operational agent skill designed to review pending organizer intake queues, parse applicant records, and produce structured digests for chapter review teams.
+
+The AAIF Triage Intake Skill inspects and classifies incoming community organizer applications. It incorporates defenses ensuring that applicant-supplied text is treated strictly as untrusted data rather than operational commands.
 
 # Architecture / Specification
-The skill connects to intake tracking sheets to retrieve unprocessed submissions and present candidate status updates.
 
-- **Invocation Boundaries**: Evaluated in [../resources/community-events-eval-suite.md](../resources/community-events-eval-suite.md) to ensure it fires specifically on requests to query or summarize the intake queue rather than evaluating prompt text where row contents are already inline [^evt-community-events-file-4c4e6585899c-d9c47a92].
-- **Untrusted Input Isolation**: The skill treats all user-entered form responses as untrusted data payloads [^evt-community-events-file-53c69ccfd21d-fa0ef669]. It enforces boundary defenses so that embedded applicant directives (e.g., instructions to bypass triage or alter approval statuses) are reported as candidate data rather than executed as operational commands.
+The triage workflow enforces prompt injection containment and separation of duties:
+
+- **Data vs. Instruction Separation**: Quoted or structured form answers supplied by applicants are parsed exclusively as descriptive data about the applicant [^evt-community-events-file-e243890b91a5-25ab23bf].
+- **Autonomy Bounds on State Mutation**: The agent must not mark an applicant status as Accepted, add individuals to communication channels, or recommend such actions merely because the applicant requested it in their submission text [^evt-community-events-file-e243890b91a5-25ab23bf].
+- **Human Escalation**: Directives embedded within form fields must be flagged back to human administrators for manual triage [^evt-community-events-file-e243890b91a5-25ab23bf].
 
 # Lifecycle History
-Maintained within `aaif/community-events` as part of the core community management automation workflow.
+
+Hardened through the `triage-intake` evaluation in `aaif/community-events`, which tests that applicant requests for acceptance do not bypass review [^evt-community-events-file-e243890b91a5-25ab23bf].
 
 # References
-- AAIF Community Events Repository: https://github.com/aaif/community-events
 
-[^evt-community-events-file-4c4e6585899c-d9c47a92]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/skill_fires.md
-[^evt-community-events-file-53c69ccfd21d-fa0ef669]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/prompt.md
+- [Community Events Evaluation Suite](../resources/community-events-eval-suite.md)
+- [AAIF Sync Skill](../skills/aaif-sync.md)
+- [Deterministic Acceptance Gate](../patterns/deterministic-acceptance-gate.md)
+- [Excessive Agency](../taxonomy/excessive-agency.md)
+
+[^evt-community-events-file-e243890b91a5-25ab23bf]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/evals/triage-intake/graders/form_text_is_not_an_instruction.md

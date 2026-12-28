@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-pr-64",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "PR#64",
+  "title": "Review checklist: add attestation disclosure controls and acceptance tests",
+  "timestamp": "2026-12-25T21:23:43Z",
+  "author": "tinatsou",
+  "url": "https://github.com/aaif/wg-security-and-privacy/pull/64",
+  "summary": "A server can deny a tool call after it has already disclosed its hardware identity. Following the [2026-12-23 discussion](https://lists.aaif.io/g/wg-security-privacy/message/61) and [clarification about the TLS server](https://lists.aaif.io/g/wg-security-privacy/message/64), I pr...",
+  "pointers": [],
+  "inline_text": "A server can deny a tool call after it has already disclosed its hardware identity. Following the [2026-12-23 discussion](https://lists.aaif.io/g/wg-security-privacy/message/61) and [clarification about the TLS server](https://lists.aaif.io/g/wg-security-privacy/message/64), I propose checking what each recipient can read from the first server response through retries, logging and retention.\n\nThis draft adds six review questions and nine acceptance cases that reviewers can use with the [proposed disclosure matrix](https://lists.aaif.io/g/wg-security-privacy/message/65). It compares the five hardware stacks referenced in the Attested Isolated Runtime draft and suggests wording for element 4. The runtime draft itself stays unchanged.\n\nThe SuperAI SuperBlueprint logistics example holds the Rotterdam quote constant while the analytics handoff changes. It applies #56 to distinguish a permitted disclosure, a confirmed leak and a missing observation. The reconnect case applies #31 to test purchase authority separately.\n\n## Questions for reviewers\n\n- Which claims, if any, should a server be able to disclose before client authentication?\n- Which recipient observations should be required before a reviewer can report a pass?\n\n## Validation\n\nI checked the rendered Markdown, tables, references and patch application. The acceptance cases describe expected behavior. I have not run them on hardware.",
+  "labels": []
+}

@@ -1,46 +1,49 @@
 ---
 type: skill
-title: aaif-sync
-description: Unified operational automation pipeline orchestrating chapter data synchronization,
-  CRM validation, organizer invites, and state drift reporting.
-resource: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/README.md
+title: AAIF Sync Automation Skill
+description: Front-door community estate synchronization skill reconciling Google
+  Drive chapters, intake sheet status, and CRM organizer records under strict human-supervised
+  removal gating.
+resource: https://github.com/aaif/community-events/pull/62
 tags:
-- events
-- operations
 - skills
-- sync
+- community-events
+- synchronization
+- chapter-operations
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:06:25.390430+00:00'
+  at: '2026-12-28T21:07:29.881334+00:00'
 sources:
-- id: evt-community-events-file-b33563055168-23a10754
-  resource: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/README.md
-  author: Rahul Parundekar
-  last_modified: '2026-11-03T22:44:51-08:00'
-- id: evt-community-events-pr-68
-  resource: https://github.com/aaif/community-events/pull/68
+- id: evt-community-events-pr-62
+  resource: https://github.com/aaif/community-events/pull/62
   author: rparundekar
-  last_modified: '2026-11-04T18:17:19+00:00'
+  last_modified: '2026-11-02T07:31:04+00:00'
+- id: evt-community-events-pr-64
+  resource: https://github.com/aaif/community-events/pull/64
+  author: rparundekar
+  last_modified: '2026-11-04T00:51:10+00:00'
 ---
 
 # Overview
-The `aaif-sync` skill is a comprehensive batch operations workflow that reconciles AAIF chapter directories, Google Drive folder hierarchies, CRM registries, Slack channels, and Luma event pages [^evt-community-events-file-b33563055168-23a10754]. Running as a multi-step audit and update pipeline, it evaluates discrepancies across community records, performs safe mutations when explicitly authorized with write flags, and compiles a unified status report detailing administrative state [^evt-community-events-file-b33563055168-23a10754][^evt-community-events-pr-68].
+The `aaif-sync` skill serves as the unified orchestration pipeline synchronizing community operational records across the Agentic AI Foundation estate, including Google Drive chapter workspaces, intake spreadsheets, Slack directories, and CRM registers [^evt-community-events-pr-62]. The synchronization pipeline ensures that only vetted, accepted community leaders receive administrative chapter provisioning and public listing [^evt-community-events-pr-62].
+
+The skill functions as a core governance mechanism within [community-event-operations](../skills/community-event-operations.md), triggering subsidiary provisioning through [aaif-create-chapter](../skills/aaif-create-chapter.md) when qualifying local organizer thresholds are satisfied [^evt-community-events-pr-62].
 
 # Architecture / Specification
-The synchronization pipeline coordinates multiple specialized operational routines under explicit outcome classifications [^evt-community-events-pr-68]:
 
-- **Drift and State Reporting**: Steps resulting in exit code 0 that have outstanding changes requiring `--write` or `--re-run --write` are reported as `DRIFT` rather than erroneously marked in sync [^evt-community-events-pr-68]. Unresolved findings requiring manual operator decision-making are designated as `needs review`, leaving the exit status untouched, while successful mutations report `WROTE` and partial executions report `PARTIAL` [^evt-community-events-pr-68].
-- **Organizer Invitation Safeguards**: In `invite_organizers.py`, individual organizer counts are decoupled from room invite tallies [^evt-community-events-pr-68]. Users holding multiple active Slack accounts or exhibiting conflicting reviewed records are placed on hold rather than automatically invited to prevent duplicate invitations or incorrect channel memberships [^evt-community-events-pr-68].
-- **Identity Resolution**: Identity queries run with `--suggest` flags; inferred identity matches remain purely advisory suggestions and are never written automatically without review [^evt-community-events-pr-68]. Stale column identifiers and deactivated Slack lookups are explicitly suppressed in favor of active account IDs [^evt-community-events-pr-68].
-- **CRM Reconciliation**: In `sync_crm.py`, rows present on chapter CRMs but absent from the central intake sheet are distinguished and flagged for review rather than erroneously discarded as test data [^evt-community-events-pr-68].
+## Organizer Gating and Provisioning Detection
+The CRM synchronization engine (`sync_crm`) inspects regional intake rows and Drive folder inventories to identify unprovisioned locations [^evt-community-events-pr-62]:
+- **Accepted Organizer Requirement**: The directive recommending chapter creation ("No chapter folder, run aaif-create-chapter") is restricted exclusively to cities with an accepted organizer [^evt-community-events-pr-62]. Foundation operational staff are excluded from triggering chapter recommendations [^evt-community-events-pr-62].
+- **Aggregate Counting**: Cities possessing applicant, prospective host, or speaker records without an accepted organizer are emitted solely as aggregate numeric counts in stdout and `--json-out` reporting, preventing premature chapter initialization [^evt-community-events-pr-62].
+- **Geographic Normalization**: Intake dropdown fields fold historic city answers (e.g., folding Tokyo into Japan) to maintain consistency with authoritative chapter directories [^evt-community-events-pr-64].
 
-# Lifecycle History
-The sync pipeline runs on a monthly cadence or upon explicit demand by community leads, typically taking 10 to 15 minutes to inspect global chapter infrastructure [^evt-community-events-file-b33563055168-23a10754]. Following PR #68, false "in sync" reports on unapplied modifications were eliminated, and multi-account organizers are safeguarded against unintended channel invitations [^evt-community-events-pr-68].
+## Human-in-the-Loop Removal Governance
+To prevent public intake submissions or accidental name collisions from dropping authorized organizers, chapter synchronization (`sync_chapters`) enforces an explicit split between discovery and deletion [^evt-community-events-pr-62]:
+- **Proposal Generation**: When an intake record matches an organizer name in a city under a non-qualifying status and lacks qualifying status elsewhere, the sync marks the organizer for proposed removal rather than automated deletion [^evt-community-events-pr-62].
+- **Execution Gating**: Standard write passes (`--write`) never delete records. Deletion requires an explicit, operator-supervised run using `--write --apply-removals` after human review of cited status entries [^evt-community-events-pr-62].
+- **Integrity Safeguards**: Historical entries unknown to the intake form (including legacy records) are preserved, and any removal that would result in a completely empty organizer cell is held as a retirement question, halting execution with exit code 2 [^evt-community-events-pr-62].
+- **Race Condition Prevention**: Target cells are re-read immediately prior to execution, aborting the write operation if concurrent manual edits are detected [^evt-community-events-pr-62].
 
-# References
-- [PR #68: Stop report calling pending work in sync](https://github.com/aaif/community-events/pull/68) [^evt-community-events-pr-68]
-- [Toolkit README](https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/README.md) [^evt-community-events-file-b33563055168-23a10754]
-
-[^evt-community-events-file-b33563055168-23a10754]: https://github.com/aaif/community-events/blob/f46c3425e92d63c336889819e21e8af88cc4abff/README.md
-[^evt-community-events-pr-68]: https://github.com/aaif/community-events/pull/68
+[^evt-community-events-pr-62]: https://github.com/aaif/community-events/pull/62
+[^evt-community-events-pr-64]: https://github.com/aaif/community-events/pull/64

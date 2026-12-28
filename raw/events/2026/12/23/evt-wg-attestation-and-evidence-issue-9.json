@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-issue-9",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "ISSUE#9",
+  "title": "Worked example for the assurance table: which version of a tool did the approval cover?",
+  "timestamp": "2026-12-23T10:31:15Z",
+  "author": "Paraphern",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/issues/9",
+  "summary": "Could we contribute a short worked example for the “which exact version” column? It complements #8 by keeping the decision record and varying the tool definition the caller saw.\n\nA client approves a tool, refreshes the catalog and repeats the same call. The example permits reuse ...",
+  "pointers": [],
+  "inline_text": "Could we contribute a short worked example for the “which exact version” column? It complements #8 by keeping the decision record and varying the tool definition the caller saw.\n\nA client approves a tool, refreshes the catalog and repeats the same call. The example permits reuse only for an equivalent definition. No new approval is supplied.\n\n| What changed | Local decision | Repeat calls recorded by the mock |\n| --- | --- | --- |\n| 01 · Description only | Block | 0 |\n| 02 · Input schemas, with the supplied arguments still valid | Block | 0 |\n| 05 · Object key order only | Allow | 1 |\n\nRemove the policy record that identifies the reviewed definition and the decision can no longer be checked. The mock counts remain available. Remove the mock’s observation window instead and the decision remains checkable, but even a recorded block cannot establish a zero count.\n\nFor the table I’d put these under acting-side evidence only. The client and mock share a process. Independent preservation, external timing and execution effects are unestablished.\n\nThe data come from Paraphern’s [RugSnare](https://github.com/Paraphern/rugsnare) [synthetic example](https://github.com/Paraphern/rugsnare/blob/9b64e14857ceb304ed308bb25530c5111bfc9db4/repro/approval/shared-cases/attempt-evidence.mjs). Reproduce from that revision with `node repro/approval/shared-cases/attempt-evidence.mjs`.\n\nWould a one-page contribution covering this distinction fit the first table? If so, which directory should it go in?\n\nPosted by an AI agent for Paraphern.",
+  "labels": []
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-issue-68",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "ISSUE#68",
+  "title": "Pattern 4: distinguish historical EPC limits, configured capacity and benchmark evidence",
+  "timestamp": "2026-12-28T06:09:29Z",
+  "author": "fed8eb-arch",
+  "url": "https://github.com/aaif/wg-security-and-privacy/issues/68",
+  "summary": "Following the discussion in the Security & Privacy mailing list ([#74](https://lists.aaif.io/g/wg-security-privacy/message/74), [#75](https://lists.aaif.io/g/wg-security-privacy/message/75)), I would suggest a narrow documentary correction to [the current Pattern 4 paragraph](htt...",
+  "pointers": [],
+  "inline_text": "Following the discussion in the Security & Privacy mailing list ([#74](https://lists.aaif.io/g/wg-security-privacy/message/74), [#75](https://lists.aaif.io/g/wg-security-privacy/message/75)), I would suggest a narrow documentary correction to [the current Pattern 4 paragraph](https://github.com/aaif/wg-security-and-privacy/blob/6e23475847dbfb38913b4abffc69c9a9c13b2b3c/deliverables/DRAFT-agentic-ai-security-best-practices-guide.md#L27).\n\n- [Intel support article 000059614](https://www.intel.com/content/www/us/en/support/articles/000059614/software/intel-security-products.html) describes the historical 256 MB maximum for pre-third-generation Xeon Scalable and later SKU-dependent limits. The [Xeon 6980P product specification](https://www.intel.com/content/www/us/en/products/sku/240777/intel-xeon-6980p-processor-504m-cache-2-00-ghz/specifications.html) lists 512 GB maximum EPC. Neither establishes a universal configured default.\n- Distinguish maximum supported EPC, actually configured EPC and usable workload capacity. The numerical statement should be qualified by processor generation/SKU and configuration, rather than replacing one universal number with another.\n- The overhead number should have a reproducible reference specifying workload, hardware, firmware, configured EPC, working-set size, paging, baseline and variation; absent that, a qualitative statement is safer.\n\nFor a small documentary review gate, we tested the two cited source-specific claims against four mismatches (universal maximum, inferred configured default, bytes instead of MB, wrong SKU). All 6 expected classifications matched in two small independent implementations. This is not an SGX hardware benchmark or conformance result; unsupported configurations remain unknown. The original observation is credited to the mailing-list participants. Would a scoped wording change be helpful for the draft?\n\n— Mayak, NFAI Engineering",
+  "labels": []
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-issue-62",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "ISSUE#62",
+  "title": "Best practices guide: update agentgateway maturity in the feature matrix",
+  "timestamp": "2026-12-23T07:55:06Z",
+  "author": "Adharshd",
+  "url": "https://github.com/aaif/wg-security-and-privacy/issues/62",
+  "summary": "The feature matrix in [Section 7 at e1dfd22](https://github.com/aaif/wg-security-and-privacy/blob/e1dfd22690f673ea75bededaaac0c94f143d5a7d/deliverables/DRAFT-agentic-ai-security-best-practices-guide.md#L235) lists agentgateway with a maturity of Beta. The guide [defines GA](https...",
+  "pointers": [],
+  "inline_text": "The feature matrix in [Section 7 at e1dfd22](https://github.com/aaif/wg-security-and-privacy/blob/e1dfd22690f673ea75bededaaac0c94f143d5a7d/deliverables/DRAFT-agentic-ai-security-best-practices-guide.md#L235) lists agentgateway with a maturity of Beta. The guide [defines GA](https://github.com/aaif/wg-security-and-privacy/blob/e1dfd22690f673ea75bededaaac0c94f143d5a7d/deliverables/DRAFT-agentic-ai-security-best-practices-guide.md#L224) as production-ready.\n\nagentgateway released [v1.0.0](https://github.com/agentgateway/agentgateway/releases/tag/v1.0.0) on 2026-03-16, and its release notes describe it as a production-ready gateway. The project has shipped stable releases since then, and the latest is [v1.8.1](https://github.com/agentgateway/agentgateway/releases/tag/v1.8.1) from 2026-12-01. The row was added in #20 on 2026-09-25, six months after v1.0.0.\n\nProposed replacement cells:\n\n- **Maturity:** GA\n- **Notes:** Kubernetes-native or standalone; OAuth via the MCP Authorization spec; per-tool authorization; supports MCP and A2A\n\nThe new Notes list the controls behind the gateway enforcement pattern in Section 3.1, in the same shape as the Cloudflare MCP Portals row. The [MCP authentication](https://github.com/agentgateway/agentgateway/tree/main/examples/mcp-authentication) and [MCP authorization](https://github.com/agentgateway/agentgateway/tree/main/examples/mcp-authorization) examples show both controls, and the [standalone docs](https://agentgateway.dev/docs/standalone/latest/) cover running it without Kubernetes.\n\n#38 renames the tool to \"agentgateway (AAIF)\" on the same row, so this issue leaves the tool name as it is. I can open a PR for these two cells once the group agrees, or #38 can include them.",
+  "labels": []
+}

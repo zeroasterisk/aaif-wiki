@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-observability-and-traceability-pr-85",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-observability-and-traceability",
+  "reference_id": "PR#85",
+  "title": "Add the approval-wait worked example (#84)",
+  "timestamp": "2026-12-26T05:42:05Z",
+  "author": "akshit9162",
+  "url": "https://github.com/aaif/wg-observability-and-traceability/pull/85",
+  "summary": "## Summary\n\nAdds `working-documents/approval-wait/`, the worked example discussed on #84: a small Python agent whose second turn waits for approval before it creates a ticket, and a reader that follows the exported records. It shows the wait while the turn is still open, from an ...",
+  "pointers": [],
+  "inline_text": "## Summary\n\nAdds `working-documents/approval-wait/`, the worked example discussed on #84: a small Python agent whose second turn waits for approval before it creates a ticket, and a reader that follows the exported records. It shows the wait while the turn is still open, from an OpenTelemetry log record exported right away, about 2 s before the turn's span is exported.\n\nThe folder has the fixture (`agent.py`, `telemetry.py`), the reader (`reader.py`), expected conclusions for four outcomes, and six tests that run it: approved, denied, no receipt, a feed cut off mid-turn, redelivered and shuffled records, and a receipt that arrives after the live reader has exited. The last test is @mattheliu's. The README lists the results, four gaps found in stock instrumentation, and what the telemetry can't show, the point @gouda11-11 raised.\n\nIt was reviewed on the fork first: akshit9162/wg-observability-and-traceability#1 added mattheliu's test, and the README picks up both rounds of their feedback from #84.\n\n```sh\ncd working-documents/approval-wait\nuv sync\nuv run python -m unittest test_fixture -v   # 6 tests, OK on Python 3.14\n```\n\n## Related Issue\n\nUpdates #84.\n\n## Review Notes\n\n- Working documents here are single Markdown files so far. This one is a folder with code and a lock file. Is `working-documents/` the right place, or would you rather have it somewhere else?\n- The README's last section suggests the decision #84 asks for: a worked example is enough for now, and what needs agreeing is small (minimum event semantics, a record identity for de-duplication, setting `timestamp`). Reviewers may disagree with that reading.\n- `fourtheye-listener.json` is the listener behind the \"fired within about 0.8 s\" row. Any tool that tails the log export would do; it can go if you'd rather not have a tool-specific file.\n\nSuggested review window: the default for living documents (1 week).\n\n## Follow-ups\n\n- AGNTCY Observe as a reference implementation, and an OTLP collector or backend between the exporter and the reader, are not covered.\n- Who reconciles an outcome that stays unconfirmed is still open on #84.\n\n## Checklist\n\n- [x] Linked the relevant issue, meeting note, or action item\n- [ ] Updated issue status or next step if needed\n- [x] Added or updated a freshness/status marker for living documents, if applicable",
+  "labels": []
+}

@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-pr-13",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "PR#13",
+  "title": "Agentic-commerce half-page (verifier-side columns filled, AMEP side open)",
+  "timestamp": "2026-12-25T16:04:58Z",
+  "author": "DSHCorrectover",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/13",
+  "summary": "Second of the three Dec-4 contributions agreed in WG proposal #6 ([comment 7426365261](https://github.com/aaif/working-group-proposals/issues/6#issuecomment-7426365261), delivery update in [7868431208](https://github.com/aaif/working-group-proposals/issues/6#issuecomment-78684312...",
+  "pointers": [],
+  "inline_text": "Second of the three Dec-4 contributions agreed in WG proposal #6 ([comment 7426365261](https://github.com/aaif/working-group-proposals/issues/6#issuecomment-7426365261), delivery update in [7868431208](https://github.com/aaif/working-group-proposals/issues/6#issuecomment-7868431208)).\n\nDrafted from the AP2 fixtures crosswalk ([google-agentic-commerce/AP2#402](https://github.com/google-agentic-commerce/AP2/issues/402), open): the three refusal/dispute scenarios, with the **verifier-side columns filled** and the AMEP-side cells left **OPEN** for the AMEP maintainers, per the split agreed on Dec 4.\n\nAll anchors public and pinned:  (2026-11-25, inputs fetched from stafordtituss/amep conformance fixtures with per-input sha256); verifier divergence corpus @ ; DOI 10.5281/zenodo.24618874; vector lock .\n\nSelection and mapping only; no new format, no normative claims. Individual submissions at the IETF layer; not an RFC or IETF endorsement.",
+  "labels": []
+}

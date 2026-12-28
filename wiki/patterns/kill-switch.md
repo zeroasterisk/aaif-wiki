@@ -1,44 +1,50 @@
 ---
 type: pattern
 title: Kill Switch
-description: Architectural control plane pattern establishing an out-of-band containment
-  loop to detect runaway agent behavior, sever execution loops, and revoke delegated
-  credentials.
-resource: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/2026-11-10.md
+description: Architectural control plane pattern establishing out-of-band containment
+  through credential revocation, session termination, or lapsed leases.
+resource: https://github.com/aaif/wg-security-and-privacy/issues/69
 tags:
-- pattern
 - security
+- governance
 - containment
 - runtime
-- governance
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:10:25.200155+00:00'
+  at: '2026-12-28T21:29:20.586196+00:00'
 sources:
-- id: evt-wg-security-and-privacy-file-6623dd4920c0-d9c3520f
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/2026-11-10.md
-  author: Alex Frazer
-  last_modified: '2026-11-16T11:50:26-05:00'
+- id: evt-wg-security-and-privacy-issue-69
+  resource: https://github.com/aaif/wg-security-and-privacy/issues/69
+  author: lumirosh
+  last_modified: '2026-12-28T11:52:40+00:00'
+- id: evt-wg-security-and-privacy-pr-66
+  resource: https://github.com/aaif/wg-security-and-privacy/pull/66
+  author: awfrazer
+  last_modified: '2026-12-28T08:01:44+00:00'
 ---
 
 # Overview
-The Kill Switch pattern establishes an out-of-band containment mechanism capable of terminating an agent's execution loop, revoking runtime capabilities, and halting destructive side effects across external tools and systems.[^evt-wg-security-and-privacy-file-6623dd4920c0-d9c3520f] It provides operators and automated supervisors with an independent, non-bypassable channel to intercept probabilistic workflows when policy violations, cascading errors, or runaway behavior occur.[^evt-wg-security-and-privacy-file-6623dd4920c0-d9c3520f]
+The Kill Switch pattern establishes an out-of-band architectural control plane mechanism to immediately halt, quarantine, or revoke capabilities from an autonomous agent system during anomalous execution or policy violations[^evt-wg-security-and-privacy-pr-66]. It ensures that administrative containment actions operate independently of the agent's internal reasoning loop or probabilistic control plane.
 
-Within the AAIF architecture taxonomy, the pattern operates along two distinct planes: an authorization/access kill switch that invalidates tokens and delegations, and an environmental runtime kill switch implemented at the harness or sandbox boundary to freeze execution threads.[^evt-wg-security-and-privacy-file-6623dd4920c0-d9c3520f]
+Empirical testing demonstrates that credential revocation alone is insufficient to stop execution on pre-existing open connections such as persistent SSH sessions or pooled database connections, requiring explicit server-side session termination or per-action authorization checks[^evt-wg-security-and-privacy-issue-69].
 
 # Architecture / Specification
-The Kill Switch decouples monitoring and intervention from the primary agent loop:
+A comprehensive kill switch architecture operates across multiple enforcement layers and mandates strict operational sequencing:
 
-1. **Detection and Triggering**: Out-of-band signals originate from heartbeat monitors, policy enforcement points (PEPs), human supervisors, or anomaly detection systems.
-2. **Signal Disconnection**: The control plane cuts the prompt/completion exchange between the language model and the agent orchestration loop, preventing further iterative reasoning steps.[^evt-wg-security-and-privacy-file-6623dd4920c0-d9c3520f]
-3. **Capability Revocation**: Active bearer tokens, tool leases, and delegated permissions are immediately invalidated at identity and gateway layers.
-4. **State Snapshotting**: The harness preserves memory buffers, tool logs, and execution state for post-mortem forensics before terminating sandbox containers or process worker threads.
+## Sequencing and Connection Persistence
+1. **Revocation Before Termination**: Credential revocation must execute prior to terminating active sessions; severing connections before removing authorization keys allows agents or subagents to immediately reconnect[^evt-wg-security-and-privacy-issue-69].
+2. **Session Severing vs. Continuous Authorization**: In protocols maintaining persistent sessions (such as OpenSSH), invalidating authorization keys leaves established sessions intact and capable of state modifications until the host process actively terminates the connection[^evt-wg-security-and-privacy-issue-69]. In contrast, systems with per-statement or per-action permission checks (such as PostgreSQL statement evaluations) stop unauthorized actions immediately upon role revocation even over open connections[^evt-wg-security-and-privacy-issue-69].
+3. **Refusal Verification**: Validation of containment requires testing both new connection attempts and writes over pre-existing connections, verifying target rejection rather than client-side timeouts[^evt-wg-security-and-privacy-issue-69].
+
+## Tripartite Containment Mechanisms
+Working group consensus delineates three distinct architectural mechanisms for agent containment:
+- **Credential Revocation**: Invalidates agent authentication keys and API tokens[^evt-wg-security-and-privacy-pr-66].
+- **Runtime Quarantine or Halt**: Forcibly suspends container, process, or sandbox execution and isolates networking[^evt-wg-security-and-privacy-pr-66].
+- **Lapsed Authority (Dead Man's Switch)**: Requires continuous cryptographic lease renewal, causing agent authority to expire automatically if not actively renewed[^evt-wg-security-and-privacy-pr-66].
 
 # Lifecycle History
-Governance discussions across [working-groups/security-and-privacy](../working-groups/security-and-privacy.md), [working-groups/identity-and-trust](../working-groups/identity-and-trust.md), and [working-groups/accuracy-and-reliability](../working-groups/accuracy-and-reliability.md) highlighted the kill switch as a critical cross-cutting architectural seam.[^evt-wg-security-and-privacy-file-6623dd4920c0-d9c3520f] Working group chairs noted that while credential and delegation revocation aligns with identity control planes, process termination and signal disconnection inherently reside inside the agent [taxonomy/harness](../taxonomy/harness.md), necessitating shared standardization in harness control surface profiles.[^evt-wg-security-and-privacy-file-6623dd4920c0-d9c3520f]
+- **2026-12**: Working group discussions and test findings clarified gaps in credential revocation for open connections and split kill switch mechanics into revocation, quarantine, and lease expiration[^evt-wg-security-and-privacy-pr-66][^evt-wg-security-and-privacy-issue-69].
 
-# References
-- [AAIF WG Security and Privacy Meeting Notes (2026-11-10)](https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/2026-11-10.md)
-
-[^evt-wg-security-and-privacy-file-6623dd4920c0-d9c3520f]: https://github.com/aaif/wg-security-and-privacy/blob/9fdce8acf3b6640e31a08498bcfaa66f53c9c53b/meeting-notes/2026-11-10.md
+[^evt-wg-security-and-privacy-issue-69]: https://github.com/aaif/wg-security-and-privacy/issues/69
+[^evt-wg-security-and-privacy-pr-66]: https://github.com/aaif/wg-security-and-privacy/pull/66

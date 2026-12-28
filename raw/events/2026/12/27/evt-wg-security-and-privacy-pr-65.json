@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-pr-65",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "PR#65",
+  "title": "Best practices: verify the Verifier during attestation migration",
+  "timestamp": "2026-12-27T07:31:29Z",
+  "author": "tinatsou",
+  "url": "https://github.com/aaif/wg-security-and-privacy/pull/65",
+  "summary": "If a Verifier rejects a policy upload, how can a reviewer tell whether the service still stored the policy? I propose checking the saved revision, the active policy digest and the resulting decision again after reload.\n\nFollowing [Usama’s 2026-12-26 disclosure](https://lists.aaif...",
+  "pointers": [],
+  "inline_text": "If a Verifier rejects a policy upload, how can a reviewer tell whether the service still stored the policy? I propose checking the saved revision, the active policy digest and the resulting decision again after reload.\n\nFollowing [Usama’s 2026-12-26 disclosure](https://lists.aaif.io/g/wg-security-privacy/message/67), this companion draft proposes text for the [Remote Attestation Best Practices Guide](https://docs.google.com/document/d/159mlhHoGAomrE-y1_jKv2jloCmkj5ngPcO9H5A7gwXs/edit). It keeps the five existing invariants and adds the following checks.\n\n- Clarify how Requirement 3 treats failed and incomplete checks.\n- Add Requirements 6–9 for trust anchors, input limits, policy integrity and operational confidentiality.\n- Extend the five migration steps with seven acceptance cases, including cutover and rollback.\n- Map the five CVEs and two additional advisories to release evidence and cite [revision 73](https://www.ietf.org/archive/id/draft-intra-handshake-fail-73.html) alongside the [date correction](https://github.com/muhammad-usama-sardar/intra-handshake-fail/pull/81).\n\nThe existing disclosure checklist in #64 remains separate. This PR changes one Markdown file in the best practices workstream.\n\n## Questions for reviewers\n\n1. For R6, what evidence should a reviewer require to establish who authorized an Endorsement signer?\n2. For R8, should M5 require independent readback after reload for every persistent policy store?\n\n## Validation\n\nThe draft cites upstream source and CI results for Veraison Services v0.0.261000. The proposed migration tests have not been run on a deployment or on hardware. The CommonMark rendering and internal reference links were checked.\n\nI used AI assistance to prepare the draft and cross-check references.",
+  "labels": []
+}

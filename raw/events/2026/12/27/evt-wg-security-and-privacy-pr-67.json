@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-security-and-privacy-pr-67",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-security-and-privacy",
+  "reference_id": "PR#67",
+  "title": "Add 2026 Wrapped year-in-review page and share cards",
+  "timestamp": "2026-12-27T15:28:09Z",
+  "author": "awfrazer",
+  "url": "https://github.com/aaif/wg-security-and-privacy/pull/67",
+  "summary": "## Summary\n\nThis PR adds a playful year-in-review for the working group's 2026, styled like a music app's annual recap.\n\n- `wrapped-2026/index.html` is the full page. It covers calls and attendance, top topics, the most-mentioned voices in the notes, a milestone timeline, shipped...",
+  "pointers": [],
+  "inline_text": "## Summary\n\nThis PR adds a playful year-in-review for the working group's 2026, styled like a music app's annual recap.\n\n- `wrapped-2026/index.html` is the full page. It covers calls and attendance, top topics, the most-mentioned voices in the notes, a milestone timeline, shipped work, News You Can Use highlights, the notetaker bots that tried to join our calls, and the dad joke of the year.\n- `wrapped-2026/cards/` holds seven 1080×1350 share cards for Discord and social posts, and each PNG has its SVG source beside it.\n- `wrapped-2026/README.md` shows the cards on GitHub, since GitHub displays HTML as source.\n- The root README's Repository Structure table now lists the new folder.\n\n## How we counted\n\n- **Calls, hours and attendance:** LFX records for the primary meeting, the APAC session, and the best practices and checklist workstream calls. AI notetakers and dial-in lines are left out of the people count, two one-minute sessions are dropped, and a 2026-09-15 session that LFX shows running 413 minutes counts as its scheduled hour.\n- **Topics and names:** mention counts across the 26 sets of meeting notes in this repository.\n- **PRs and issues:** this repository only, for 2026. The taxonomy repository is out of scope.\n\n## Review notes\n\nTo preview the page, check out the branch and open `wrapped-2026/index.html` in a browser.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": []
+}

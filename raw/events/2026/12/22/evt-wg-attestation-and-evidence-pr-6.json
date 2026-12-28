@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-pr-6",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "PR#6",
+  "title": "Add worked cases for delegated mandate revocation, ordering ties, and organizational residual",
+  "timestamp": "2026-12-22T09:26:29Z",
+  "author": "Cheliot",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/6",
+  "summary": "Contributes a third domain of pinned, zero-dependency Python standard-library worked cases (`python3 -I`, Apache-2.0, commit `23a956c385`) mapped onto the working group's three assurance-table rows (`acting-side-only` / `observer-preserved` / `both-sides & timing boundaries`), co...",
+  "pointers": [],
+  "inline_text": "Contributes a third domain of pinned, zero-dependency Python standard-library worked cases (`python3 -I`, Apache-2.0, commit `23a956c385`) mapped onto the working group's three assurance-table rows (`acting-side-only` / `observer-preserved` / `both-sides & timing boundaries`), covering mid-execution human revocation, same-second ordering ties (`Unknown/Pending` HOLD), HORA-TAI governance-separation guardrails, and dual-rail (`x402 v2` + `RFC 9110 MPP`) replay/ambiguity rejection.",
+  "labels": []
+}

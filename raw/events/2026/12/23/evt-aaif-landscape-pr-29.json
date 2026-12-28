@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-aaif-landscape-pr-29",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/aaif-landscape",
+  "reference_id": "PR#29",
+  "title": "Update Deepgram logo to the new brand",
+  "timestamp": "2026-12-23T14:23:59Z",
+  "author": "mwygant-dg",
+  "url": "https://github.com/aaif/aaif-landscape/pull/29",
+  "summary": "Deepgram (a Silver member) rebranded in 2026, and the landscape still shows the old Deepgram wordmark.\n\nThis replaces `hosted_logos/deepgram-member.svg` with the current wordmark: black on a transparent background, with the company name, as the README asks. No other changes; the ...",
+  "pointers": [],
+  "inline_text": "Deepgram (a Silver member) rebranded in 2026, and the landscape still shows the old Deepgram wordmark.\n\nThis replaces `hosted_logos/deepgram-member.svg` with the current wordmark: black on a transparent background, with the company name, as the README asks. No other changes; the `landscape.yml` entry already points at this file.\n\nNew brand assets: https://deepgram.com/company/newsroom\n\nI work at Deepgram. I prepared this with AI assistance and reviewed it.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01Ai1d4gdaUAC6TMwcgZWQbV",
+  "labels": []
+}

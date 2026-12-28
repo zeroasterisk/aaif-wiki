@@ -2,49 +2,45 @@
 type: pattern
 title: Attested Isolated Runtime
 description: Architectural security pattern isolating policy enforcement and evidence
-  signing inside hardware trusted execution environments while leaving agent execution
-  outside the enclave.
-resource: https://github.com/aaif/wg-security-and-privacy/pull/11
+  signing inside hardware trust roots to verify agent behavior on untrusted infrastructure.
+resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-attested-isolated-runtime.md
 tags:
+- pattern
 - security
-- confidential-computing
 - tee
+- confidential-computing
 - attestation
-- patterns
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:20:00.656263+00:00'
+  at: '2026-12-28T20:41:51.201566+00:00'
 sources:
-- id: evt-wg-security-and-privacy-pr-11
-  resource: https://github.com/aaif/wg-security-and-privacy/pull/11
-  author: imran-siddique
-  last_modified: '2026-08-17T19:17:48+00:00'
+- id: evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb
+  resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-attested-isolated-runtime.md
+  author: sagardashora
+  last_modified: '2026-09-30T10:16:03-04:00'
 ---
 
 # Overview
-The Attested Isolated Runtime pattern secures agentic deployments where infrastructure operators sit inside the threat model by relocating the policy decision point and evidence signer into a hardware-isolated environment.[^evt-wg-security-and-privacy-pr-11] Rather than attempting to encapsulate non-deterministic model inference or untrusted context within the enclave, the architecture strictly limits the trusted computing base to the deterministic governance layer, gating access and action authorization on independent appraisal.[^evt-wg-security-and-privacy-pr-11]
 
-Under this model, agent code remains outside the trust boundary because agents routinely process untrusted, attacker-controlled inputs; enclosing agent execution inside a Trusted Execution Environment (TEE) would unnecessarily expand the trusted computing base with the component most susceptible to subversion.[^evt-wg-security-and-privacy-pr-11]
+The Attested Isolated Runtime pattern (also termed TEE-isolated agent runtime or confidential agent execution) isolates policy enforcement, key generation, and evidence signing inside hardware trusted execution environments (TEEs) [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb]. It enables relying parties to verify that an agent complied with contractual or regulatory constraints even when executed on untrusted host infrastructure [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb].
 
 # Architecture / Specification
-The pattern mandates four core architectural elements to guarantee integrity without overextending enclave boundaries:[^evt-wg-security-and-privacy-pr-11]
 
-1. **Enforcement Point Isolation**: The Policy Decision Point (PDP) and cryptographic evidence signer run within a hardware-isolated enclave, while agent reasoning and tooling remain in the untrusted host environment.[^evt-wg-security-and-privacy-pr-11]
-2. **Internal Key Generation**: Cryptographic signing keys are generated inside the enclave boundary and bound to the hardware measurement, ensuring evidence cannot be forged by host processes.[^evt-wg-security-and-privacy-pr-11]
-3. **Policy Sealing and Conditional Release**: Authorization policies and sensitive credentials are cryptographically sealed to specific measurement digests and released only upon successful attestation appraisal.[^evt-wg-security-and-privacy-pr-11]
-4. **Per-Unit-of-Work Verification**: An independent verifier appraises signed evidence records for each unit of work before sensitive data release or tool execution occurs.[^evt-wg-security-and-privacy-pr-11]
+The pattern establishes an architectural boundary across four distinct organizational roles: Data Owner, Agent Operator, Infrastructure Operator, and Relying Party [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb]. It applies specifically when the Infrastructure Operator is included within the system's threat model [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb].
 
-### Target Architectures and Standards
-The specification is vendor-neutral, providing compatibility across AMD SEV-SNP, Intel TDX, ARM CCA, NVIDIA GPU confidential computing, and TPM 2.0 implementations, alongside a software-only fallback mode for testing and development environments.[^evt-wg-security-and-privacy-pr-11] Conformance aligns with established specifications including RFC 9334 (RATS), RFC 9711, RFC 8747, IETF SCITT, and SLSA provenance requirements.[^evt-wg-security-and-privacy-pr-11]
+### Deficiencies of Software-Only Controls
+Placing policy engines and audit logging in the same operating system privilege domain as the agent leaves several properties unverifiable [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb]:
+- **Unprovable Policy:** A host operator with administrative access can swap policy bundles without detection from inside the trust domain [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb].
+- **In-Memory Tampering:** Vulnerabilities in the host or evaluator dependencies allow evaluation verdicts to be mutated in memory while recording compliant log entries [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb].
+- **Fate-Shared Audit Trails:** Possessors of host signing keys can fabricate valid historical logs after the fact [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb].
 
-### Trade-offs and Open Questions
-The architecture explicitly recognizes operational limitations, including side-channel exposure, prompt injection susceptibility of external agents, availability risks from verifier dependencies, and measurement churn during frequent prompt or policy updates.[^evt-wg-security-and-privacy-pr-11] Active discussion within [WG Security and Privacy](../working-groups/security-and-privacy.md) focuses on three unsettled questions:
-- Validating the exclusion of agent code from the trust boundary.[^evt-wg-security-and-privacy-pr-11]
-- Defining the exact boundary of the measured artifact set, specifically regarding whether dynamic memory state and retrieved context belong in measurements alongside system prompts, policy bundles, and model weight digests.[^evt-wg-security-and-privacy-pr-11]
-- Establishing a shared assurance vocabulary (signed, attested, and transparency-anchored) coordinated with the [Identity and Trust WG](../working-groups/identity-and-trust.md).[^evt-wg-security-and-privacy-pr-11]
+### Four-Part Enclave Architecture
+1. **Isolate Enforcement:** Position the Policy Enforcement Point inside the hardware enclave while keeping non-critical agent execution external [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb].
+2. **In-Enclave Key Generation:** Generate signing keys directly inside the enclave and bind execution evidence to the attested key [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb].
+3. **Measured Policy Sealing:** Seal policy bundles to enclave hardware measurements, decrypting secrets only upon successful attestation appraisal [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb].
+4. **Verifiable Evidence Emission:** Emit tamper-evident evidence records per execution unit for independent verification by relying parties [^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb].
 
-# Lifecycle History
-- **Draft v0.1**: Initial design pattern proposed in WG Security and Privacy pull request #11 by Opaque Systems, detailing confidential computing requirements and TEE boundary splits.[^evt-wg-security-and-privacy-pr-11]
+Emergency containment and credential invalidation are coordinated using the [Kill Switch Pattern](../patterns/kill-switch.md) [^evt-wg-security-and-privacy-file-d2691d0f1f64-8e9abf01].
 
-[^evt-wg-security-and-privacy-pr-11]: https://github.com/aaif/wg-security-and-privacy/pull/11
+[^evt-wg-security-and-privacy-file-d74b6b55d493-0ef833eb]: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-attested-isolated-runtime.md

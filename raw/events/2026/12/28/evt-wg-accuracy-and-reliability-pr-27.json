@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-accuracy-and-reliability-pr-27",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-accuracy-and-reliability",
+  "reference_id": "PR#27",
+  "title": "D2: LLM grader reliability card (Q-PRE-01)",
+  "timestamp": "2026-12-28T10:37:16Z",
+  "author": "KomalSrinivasan",
+  "url": "https://github.com/aaif/wg-accuracy-and-reliability/pull/27",
+  "summary": "Adds one question card for section 6: \"How do I know an LLM grader's verdict is reliable enough to gate a release?\" I couldn't find a card or section that covers graders or judges yet.\n\nIt uses Q-PRD-02's refund example. The agent issues two refunds and reports one, and a grader ...",
+  "pointers": [],
+  "inline_text": "Adds one question card for section 6: \"How do I know an LLM grader's verdict is reliable enough to gate a release?\" I couldn't find a card or section that covers graders or judges yet.\n\nIt uses Q-PRD-02's refund example. The agent issues two refunds and reports one, and a grader reading the transcript accepts it. The card covers what exists today (model-graded checks in common eval frameworks, the bias literature, calibration against labelled sets), five typed gaps from §8, and three tests a team can run:\n\n- plant known-wrong outcomes into runs the grader passed, re-grade, report acceptance per fault type\n- re-grade with a grader from a different model family and compare\n- swap answer order for pairwise graders\n\nStage is Pre-release, so I used `Q-PRE-01`. Happy to renumber if the group wants a different prefix. All five arXiv references were checked against arXiv before I added them. Also adds the card's row to the README table.\n\nSigned off for DCO.",
+  "labels": []
+}

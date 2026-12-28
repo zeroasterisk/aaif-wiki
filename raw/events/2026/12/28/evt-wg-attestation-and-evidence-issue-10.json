@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-issue-10",
+  "source_type": "issue",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "ISSUE#10",
+  "title": "Worked example for the assurance table: whose clock sets the time of an on-chain anchor?",
+  "timestamp": "2026-12-28T16:14:19Z",
+  "author": "giskard09",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/issues/10",
+  "summary": "Would this example fit the \"when\" and \"for how long\" columns of the assurance table? #8 notes that an anchor gives a latest time for the bytes. This example asks whose clock that time comes from.\n\nA hash is anchored by a transaction on Arbitrum One, a rollup. The rollup's sequenc...",
+  "pointers": [],
+  "inline_text": "Would this example fit the \"when\" and \"for how long\" columns of the assurance table? #8 notes that an anchor gives a latest time for the bytes. This example asks whose clock that time comes from.\n\nA hash is anchored by a transaction on Arbitrum One, a rollup. The rollup's sequencer sets the time of its own blocks. Later, a batch holding many transactions is posted to Ethereum.\n\n| What the reader has | Time | What it rests on |\n|---|---|---|\n| The rollup transaction | 2026-06-23 02:42:01 UTC | The sequencer's clock. The limits recorded for this batch let it run up to 24 hours behind Ethereum's, or about 13 minutes ahead. |\n| Plus the Ethereum transaction that posted the batch | 02:43:35 UTC, 94 seconds later | Ethereum's block time, and a node's word that the batch contains the transaction |\n| Plus the batch data | 02:43:35 UTC | Ethereum's block time. The reader checks the data against the hashes on Ethereum and finds the transaction in it. |\n\nIf the sequencer's clock runs behind, a record looks older than it is. The party that anchors does not control that clock.\n\nThe third row also expires. Ethereum nodes are only required to serve this kind of batch data for about 18 days. For this batch that window has passed, and I used a public archive. A later reader needs a copy that someone kept, which can still be checked against the hashes.\n\nLimits: this is one transaction, and it is ours. Ethereum's block time and finality were read from public nodes. That time says when the block was due, not when it was published. Nothing here shows that the anchored content is true.\n\nThe steps and sources are in [this comment](https://github.com/ietf-wg-scitt/examples/issues/9#issuecomment-7973999269). If it fits, I would write one page under `contributions/`, with the batch data and the script pinned at a commit so that anyone can rerun it.\n\nDisclosure: I maintain argentum-core, which anchors records on Arbitrum One.",
+  "labels": []
+}

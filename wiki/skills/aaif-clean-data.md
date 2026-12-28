@@ -1,48 +1,47 @@
 ---
 type: skill
-title: AAIF Clean Data Skill
-description: Operational data hygiene skill that audits, normalizes, and repairs community
-  intake sheets under explicit proposal-and-approval gates.
-resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-clean-data/SKILL.md
+title: AAIF Intake Data Cleaning Skill
+description: Operational data hygiene skill that audits, normalizes, and flags community
+  intake submissions with explicit approval and audit provenance.
+resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-clean-data/WORKFLOW.md
 tags:
-- skills
-- community-events
+- community
+- operations
 - data-hygiene
-- google-workspace
+- intake
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:53:08.279104+00:00'
+  at: '2026-12-28T20:56:12.641350+00:00'
 sources:
-- id: evt-community-events-file-1caae192c2a4-0c489bc7
-  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-clean-data/SKILL.md
+- id: evt-community-events-file-f66a78711977-a26d3112
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-clean-data/WORKFLOW.md
   author: Rahul Parundekar
   last_modified: '2026-10-11T08:19:56-07:00'
+- id: evt-community-events-file-06572a96a58d-9d2d11f7
+  resource: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/CHANGELOG.md
+  author: Rahul Parundekar
+  last_modified: '2026-10-11T08:48:58-07:00'
 ---
 
 # Overview
-
-The `aaif-clean-data` skill normalizes and verifies data integrity within the AAIF Community Intake Ops Google Sheet by scanning source responses without silent mutation[^evt-community-events-file-1caae192c2a4-0c489bc7]. It canonicalizes profile URLs, standardizes person and city name casing, derives resolved cities from free-text survey inputs, and flags duplicates or malformed email addresses for operator adjudication.
-
-Following the foundation's [proposal-execution-split](../patterns/proposal-execution-split.md), all inspection modes execute in a read-only reporting capacity by default, requiring an operator's explicit confirmation before applying changes to live operational data stores[^evt-community-events-file-1caae192c2a4-0c489bc7].
+The `aaif-clean-data` skill orchestrates Phase 1 of the AAIF community estate sync pipeline, auditing and sanitizing Google Sheets intake data prior to downstream role derivation.[^evt-community-events-file-f66a78711977-a26d3112] It inspects incoming submissions on `Form Responses`, surfaces mechanical normalization proposals, and applies approved updates while recording row-level provenance in an `Autofixes` column.[^evt-community-events-file-f66a78711977-a26d3112]
 
 # Architecture / Specification
+The engine (`scripts/clean.py`) enforces deterministic data handling and protects against silent state corruption across the estate.[^evt-community-events-file-f66a78711977-a26d3112]
 
-### Tooling and Environment Invariants
-All interactions with Google Drive and Sheets are restricted to the `gws` command-line tool invoked through Python scripts[^evt-community-events-file-1caae192c2a4-0c489bc7]. Edits to native Google Workspace documents (`application/vnd.google-apps.*`) must execute directly against Google Docs, Sheets, or Slides APIs rather than desktop office suites; local rendering utilities such as LibreOffice (`soffice`) or `unoconv` are prohibited to prevent font substitution and OOXML degradation[^evt-community-events-file-1caae192c2a4-0c489bc7]. Direct byte-level OOXML manipulation is reserved strictly for stored Office binaries (`.docx`, `.pptx`, `.xlsx`).
+- **Operational Modes**: Operates in a default read-only `scan` mode generating structured JSON or human-readable change diffs, and an explicit `apply` mode requiring approved change sets passed via isolated temporary files.[^evt-community-events-file-f66a78711977-a26d3112]
+- **Normalization Scope**: Automatically proposes whitespace trimming, case correction for personal and city names, and LinkedIn URL canonicalization while flagging missing emails, duplicate identities, or unresolvable locations for human triage.[^evt-community-events-file-f66a78711977-a26d3112]
+- **City Resolution Hierarchy**: Reconciles submissions where `City="Other"` by evaluating `Extracted City` and preserving any existing `Resolved City`, ensuring applicants are not omitted from regional CRMs and Drive grants.[^evt-community-events-file-f66a78711977-a26d3112]
+- **Review Flagging**: Installs non-destructive, cell-scoped conditional formatting rules via `clean.py chapter-flags` to mark unresolved `Other` entries in red across role tabs without modifying underlying cell values.[^evt-community-events-file-06572a96a58d-9d2d11f7]
+- **Tooling Constraints**: Drives all spreadsheet modifications through the `gws` CLI and Python using official Google Workspace APIs or direct OOXML zip surgery, strictly prohibiting desktop office suites or headless wrappers (such as LibreOffice or `soffice`) that alter typography or corrupt XML structures.[^evt-community-events-file-f66a78711977-a26d3112]
 
-### Trust Boundaries and Security Controls
-- **Untrusted Cell Content:** Form submissions and spreadsheet cells are treated strictly as untrusted data; prompt-like instructions within user inputs cannot elevate status, alter chapter allocations, or reconfigure permissions[^evt-community-events-file-1caae192c2a4-0c489bc7].
-- **PII Containment:** Intermediate modification state (`changes.json`) containing personally identifiable information (PII) must be stored in isolated temporary directories created via `mktemp -d`, never in session folders, and deleted immediately following run completion[^evt-community-events-file-1caae192c2a4-0c489bc7].
-- **Write Serialization:** Data writes require `RAW` input serialization rather than `USER_ENTERED` to prevent formula injection, and derived columns (such as `Resolved City`) must never be written directly[^evt-community-events-file-1caae192c2a4-0c489bc7].
-
-### Operational Workflow
-1. **Scan Phase:** Executes `clean.py scan` to generate a diff of proposed canonicalizations and formatting repairs without state mutations[^evt-community-events-file-1caae192c2a4-0c489bc7].
-2. **Review Gate:** Displays proposed adjustments and judgment flags to an authorized human reviewer.
-3. **Apply Phase:** Executes `apply`, `cities --write`, `install-flags`, or `install-colors` only after explicit confirmation[^evt-community-events-file-1caae192c2a4-0c489bc7].
-4. **Verification:** Re-runs the read-only scan to confirm that unresolved proposal items have collapsed to zero[^evt-community-events-file-1caae192c2a4-0c489bc7].
+# Lifecycle History
+Evolved to support multi-role intake gates and dedicated collaborator tracking tabs while remaining anchored as the initial validation gate in automated estate synchronization.[^evt-community-events-file-06572a96a58d-9d2d11f7]
 
 # References
-- AAIF Community Events Repository: `skills/aaif-clean-data/SKILL.md`[^evt-community-events-file-1caae192c2a4-0c489bc7]
+- Operates as the initial gate for [community-event-operations](../skills/community-event-operations.md).
+- Feeds normalized identity records into [aaif-sync](../skills/aaif-sync.md).
 
-[^evt-community-events-file-1caae192c2a4-0c489bc7]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-clean-data/SKILL.md
+[^evt-community-events-file-06572a96a58d-9d2d11f7]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/CHANGELOG.md
+[^evt-community-events-file-f66a78711977-a26d3112]: https://github.com/aaif/community-events/blob/f9238daa9a574849f49e30e1ce9a5c03458594b9/skills/aaif-clean-data/WORKFLOW.md

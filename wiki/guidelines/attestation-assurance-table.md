@@ -1,65 +1,59 @@
 ---
 type: guideline
 title: Attestation Assurance Table
-description: Guidance framework and worked-case matrix evaluating agent execution
-  evidence across acting-side, observer-preserved, and timing boundaries into discrete
-  verification outcomes.
-resource: https://github.com/aaif/wg-attestation-and-evidence/pull/1
+description: Framework evaluating agent execution evidence strength across witness
+  custody, assertion source, clock attribution, and verification retention limits.
+resource: https://github.com/aaif/wg-attestation-and-evidence/issues/10
 tags:
-- guideline
 - attestation
 - evidence
 - verification
+- assurance
+- temporal-anchoring
+- blockchain
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:23:59.035055+00:00'
+  at: '2026-12-28T21:29:52.809978+00:00'
 sources:
-- id: evt-wg-attestation-and-evidence-pr-1
-  resource: https://github.com/aaif/wg-attestation-and-evidence/pull/1
-  author: DSHCorrectover
-  last_modified: '2026-12-21T06:33:24+00:00'
-- id: evt-wg-attestation-and-evidence-pr-2
-  resource: https://github.com/aaif/wg-attestation-and-evidence/pull/2
-  author: holistis
-  last_modified: '2026-12-21T12:30:08+00:00'
-- id: evt-wg-attestation-and-evidence-pr-4
-  resource: https://github.com/aaif/wg-attestation-and-evidence/pull/4
-  author: duolaAmengweb3
-  last_modified: '2026-12-20T04:49:10+00:00'
-- id: evt-wg-attestation-and-evidence-pr-5
-  resource: https://github.com/aaif/wg-attestation-and-evidence/pull/5
-  author: jw-ond
-  last_modified: '2026-12-20T14:32:58+00:00'
+- id: evt-wg-attestation-and-evidence-issue-10
+  resource: https://github.com/aaif/wg-attestation-and-evidence/issues/10
+  author: giskard09
+  last_modified: '2026-12-28T16:14:19+00:00'
 ---
 
 # Overview
-The Attestation Assurance Table is a guidance framework developed by the [Attestation and Evidence Working Group](../working-groups/attestation-and-evidence.md) to assess the evidentiary weight of agent attestations, action records, and third-party observations.[^evt-wg-attestation-and-evidence-pr-1] It structures verification without prescribing normative protocol specifications by evaluating replayable, pinned test vectors against three custody and observation tiers.[^evt-wg-attestation-and-evidence-pr-1][^evt-wg-attestation-and-evidence-pr-4]
+
+The Attestation Assurance Table is an evaluation framework maintained by the [Attestation and Evidence Working Group](../working-groups/attestation-and-evidence.md) to assess the evidentiary strength and tamper-resistance of agent execution records. It establishes standardized appraisal dimensions—including witness custody, assertion provenance, temporal boundaries, and persistence lifecycles—to verify what an agent did and under what trust assumptions that evidence can be independently audited.
+
+Rather than treating digital signatures or hashes as binary proof of correctness, the assurance table evaluates the structural boundaries and trust dependencies of each evidence claim, differentiating self-attested telemetry from third-party witnessed traces [^evt-wg-attestation-and-evidence-issue-10].
 
 # Architecture / Specification
-The framework organizes verification vectors across three horizontal observation rows:
-1. **Acting-Side-Only Records**: Claims emitted solely by the acting agent runtime without external witness confirmation.[^evt-wg-attestation-and-evidence-pr-1]
-2. **Observer-Preserved Telemetry**: Attestations witnessed and recorded by independent intermediaries, gateways, or target systems.[^evt-wg-attestation-and-evidence-pr-1][^evt-wg-attestation-and-evidence-pr-2]
-3. **Both-Sides Timing Boundaries**: Reconciled logs evaluating concurrent timestamps, deduplication keys, and sequencing between client and server.[^evt-wg-attestation-and-evidence-pr-2][^evt-wg-attestation-and-evidence-pr-4]
 
-Each case evaluates inputs against minimally differing criteria to assign one of four standardized states: `ACCEPT`, `REJECT`, `AMBIGUOUS`, or `NOT_MEASURED`.[^evt-wg-attestation-and-evidence-pr-4]
+The assurance table organizes evaluation criteria across several primary verification axes:
 
-The framework documents four practical operational domains:
-- **Protocol Evidence**: Evaluated against the Agent Multi-party Evidence Protocol (AMEP) test suite.[^evt-wg-attestation-and-evidence-pr-1]
-- **Payment Disputes**: Evaluating agent commerce receipts with stripped signature suites, on-chain settlement proofs, and deduplication keys.[^evt-wg-attestation-and-evidence-pr-2]
-- **Coding-Agent Enforcement Outages**: Addressing local runs where approval services terminate mid-session, deny patterns trigger silent halts, or pre-execution hooks fail while the process exits cleanly.[^evt-wg-attestation-and-evidence-pr-4]
-- **Reply Loss and Retries**: Establishing whether a fresh request ID constitutes a legitimate retry or an unintended second effect when write confirmations are lost, utilizing [Ambit](../resources/ambit.md) single-action receipts.[^evt-wg-attestation-and-evidence-pr-5]
+- **Custody and Witnessing**: Classifying observation records by their observer boundary, aligning with [witness scope](../taxonomy/witness-scope.md) and [evidence strength labels](../taxonomy/evidence-strength-labels.md).
+- **Assertion Provenance**: Determining whether claims are self-reported by the agent harness or corroborated by independent network, gateway, or hardware infrastructure [^evt-wg-attestation-and-evidence-issue-10].
+- **Temporal Anchoring ("When")**: Determining the authority and clock source that establishes an [action record](../taxonomy/action-record.md)'s latest timestamp [^evt-wg-attestation-and-evidence-issue-10].
+- **Retention and Availability ("For How Long")**: Identifying data retention windows, consensus prune cycles, and external archive dependencies required to independently re-verify cryptographic proofs over time [^evt-wg-attestation-and-evidence-issue-10].
+
+## Clock Attribution and Anchor Boundaries
+
+Worked examples under evaluation illustrate that anchoring a digest to a distributed ledger or rollup proves existence prior to a timestamp, but the reliability of that timestamp depends directly on clock governance [^evt-wg-attestation-and-evidence-issue-10]:
+
+1. **Sequencer-Clock Anchoring**: In Layer 2 rollups, initial block timestamps are asserted by the sequencer's clock [^evt-wg-attestation-and-evidence-issue-10]. Permissible drift parameters may allow the sequencer clock to operate significantly behind (e.g., up to 24 hours) or ahead (e.g., ~13 minutes) of Layer 1 consensus, meaning a compromised or lagging sequencer can cause records to appear older than they are [^evt-wg-attestation-and-evidence-issue-10].
+2. **Consensus-Clock Batching**: When batch data is posted to a base layer, the block time is governed by consensus validators, but node timestamps reflect when a block was due rather than strict wall-clock publication [^evt-wg-attestation-and-evidence-issue-10].
+3. **Data Availability Pruning**: On-chain data availability layers may enforce finite retention windows (such as ~18-day pruning cycles for blob transactions), requiring verifiers to rely on persistent archive copies checked against on-chain root hashes for post-window auditability [^evt-wg-attestation-and-evidence-issue-10].
+4. **Non-Truth of Anchored Content**: Cryptographic timestamps establish a latest time bound for the existence of specific bytes but provide zero assurance regarding the truthfulness or correctness of the agent's reported actions [^evt-wg-attestation-and-evidence-issue-10].
 
 # Lifecycle History
-- **Initial Mapping**: Proposed via working group proposals and implemented with AMEP vectors in PR#1.[^evt-wg-attestation-and-evidence-pr-1]
-- **Domain Expansion**: Expanded with commerce vectors (PR#2), coding-agent outages (PR#4), and reply-loss retry verification (PR#5).[^evt-wg-attestation-and-evidence-pr-2][^evt-wg-attestation-and-evidence-pr-4][^evt-wg-attestation-and-evidence-pr-5]
+
+- **Issue #10 Discussion**: Introduced worked examples analyzing clock attribution, rollup sequencer drift, and data availability expiry for the "when" and "for how long" columns of the table [^evt-wg-attestation-and-evidence-issue-10].
 
 # References
-- Working group: [Attestation and Evidence Working Group](../working-groups/attestation-and-evidence.md)
-- Taxonomy: [Three-State Reconciliation](../taxonomy/three-state-reconciliation.md), [Witness Scope](../taxonomy/witness-scope.md)
-- Vector source: [Ambit](../resources/ambit.md)
 
-[^evt-wg-attestation-and-evidence-pr-1]: https://github.com/aaif/wg-attestation-and-evidence/pull/1
-[^evt-wg-attestation-and-evidence-pr-2]: https://github.com/aaif/wg-attestation-and-evidence/pull/2
-[^evt-wg-attestation-and-evidence-pr-4]: https://github.com/aaif/wg-attestation-and-evidence/pull/4
-[^evt-wg-attestation-and-evidence-pr-5]: https://github.com/aaif/wg-attestation-and-evidence/pull/5
+- [Evidence Record Specification](../standards/evidence-record-spec.md)
+- [Evidence Strength Labels](../taxonomy/evidence-strength-labels.md)
+- [Witness Scope](../taxonomy/witness-scope.md)
+
+[^evt-wg-attestation-and-evidence-issue-10]: https://github.com/aaif/wg-attestation-and-evidence/issues/10

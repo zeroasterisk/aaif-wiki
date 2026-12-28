@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-wg-attestation-and-evidence-pr-12",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/wg-attestation-and-evidence",
+  "reference_id": "PR#12",
+  "title": "Add worked cases for consumed, replayed, and rebound one-time approvals from ACS 687 vectors",
+  "timestamp": "2026-12-24T04:13:45Z",
+  "author": "arian-gogani",
+  "url": "https://github.com/aaif/wg-attestation-and-evidence/pull/12",
+  "summary": "Adds worked cases for consumed, replayed, and rebound one-time approvals from `arian-gogani/acs687-vectors` pinned at `ae44251`, mapped onto the three assurance-table rows. Includes a positive control of the same envelope shape. Refusal-as-record is marked proposed in the source ...",
+  "pointers": [],
+  "inline_text": "Adds worked cases for consumed, replayed, and rebound one-time approvals from `arian-gogani/acs687-vectors` pinned at `ae44251`, mapped onto the three assurance-table rows. Includes a positive control of the same envelope shape. Refusal-as-record is marked proposed in the source repo. No new format or normative claim.\n\nAI-use disclosure: an AI assistant helped draft the wording; I checked the claims and ran the verifier before submitting.\n\nSource repo is Apache-2.0. Happy to adjust wording or drop the refusal vector to fit the group's boundary.",
+  "labels": []
+}

@@ -1,51 +1,40 @@
 ---
 type: guideline
-title: Reference Architecture Use-Case Validation Guide
-description: Evaluation guide and classification framework defining criteria to validate
-  reference architectures against real-world use cases.
-resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/35
+title: Reference Architecture Validation Guide
+description: Evaluation methodology and four-outcome classification framework validating
+  reference architectures against empirical agent use cases.
+resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md
 tags:
-- guidelines
 - reference-architecture
 - validation
-- workflows
+- governance
+- classification
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T19:29:59.760789+00:00'
+  at: '2026-12-28T20:39:24.245486+00:00'
 sources:
-- id: evt-wg-workflows-and-process-integration-pr-35
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/pull/35
-  author: mzagar
-  last_modified: '2026-09-15T20:19:55+00:00'
-- id: evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30
-  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/AGENTS.md
-  author: Mario Zagar
-  last_modified: '2026-09-15T16:19:55-04:00'
+- id: evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7
+  resource: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md
+  author: Yaron Schneider
+  last_modified: '2026-09-27T17:45:13-07:00'
 ---
 
 # Overview
 
-The Reference Architecture Use-Case Validation Guide establishes a systematic process for testing reference architectures against production use cases[^evt-wg-workflows-and-process-integration-pr-35]. It provides evaluation criteria to assess architectural fit while preventing domain-specific scenarios from being mistaken for generic reference architecture definitions[^evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30].
+The Reference Architecture Validation Guide defines the operational methodology used by the [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md) to assess whether a proposed reference architecture accurately satisfies real-world agent operational requirements[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]. The framework isolates architectural fit—verifying matching job responsibilities and boundary controls—from underlying runtime implementation details[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
 
 # Architecture / Specification
 
-## Validation Classification States
-Use-case evaluations categorize architectural fit under four standardized states[^evt-wg-workflows-and-process-integration-pr-35]:
-- **Validated:** The use case demonstrates all invariants, boundary conditions, and pattern interactions defined by the reference architecture.
-- **Partial:** The use case satisfies primary architectural patterns but omits specific boundary guarantees or requires distinct authority mechanisms.
-- **No fit:** The operational requirements, failure modes, or trust boundaries conflict with the core guarantees of the architecture.
-- **Candidate:** An unverified use case proposed for benchmarking and analysis prior to formal validation.
+Validation evaluations assess reference architecture models against documented use cases from the working group's catalog using a four-outcome classification scale[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]:
 
-## Authoring and Review Rules
-Contributors validating architectures must adhere to foundational rules[^evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30]:
-- Ground assessments strictly in supplied, verifiable evidence rather than conjecture.
-- Preserve vendor neutrality across all logical capability definitions.
-- Maintain an explicit boundary between probabilistic agent behaviors and deterministic workflow controls.
-- State evidence separately from working group interpretation and record unresolved boundaries as open questions.
+- **Validated**: The reference architecture matches the target job boundaries and control topologies, supported by a directly verified production use case (e.g., [bounded-autonomous-remediation](../architectures/bounded-autonomous-remediation.md))[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
+- **Partial**: The architecture matches core aspects of the target job but lacks defined topologies for critical variants (such as parallel execution loops)[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
+- **Candidate**: The pattern structurally addresses the operational scenario but awaits validation against additional distinct use case inventory entries (e.g., [single-agent-human-approval](../architectures/single-agent-human-approval.md))[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
+- **No Fit**: The operational requirements, state transitions, or trust boundaries diverge significantly from the architectural model[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
 
-# References
-Validation outcomes are submitted as pull requests or issue proposals to the [Workflows and Process Integration Working Group](../working-groups/workflows-and-process-integration.md)[^evt-wg-workflows-and-process-integration-pr-35].
+# Lifecycle History
 
-[^evt-wg-workflows-and-process-integration-file-cd94574f9d34-a7acfb30]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/workstreams/reference-architectures/AGENTS.md
-[^evt-wg-workflows-and-process-integration-pr-35]: https://github.com/aaif/wg-workflows-and-process-integration/pull/35
+Formally defined in August 2026 by the Reference Architectures workstream to structure validation tracking for initial reference deliverables and prioritize future candidate architectures[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7].
+
+[^evt-wg-workflows-and-process-integration-file-922f59c26329-f75096f7]: https://github.com/aaif/wg-workflows-and-process-integration/blob/3b4d645499620b10b313297e7f365148fa6d0ee1/reporting/2026-08-report.md

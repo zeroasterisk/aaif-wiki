@@ -2,36 +2,42 @@
 type: guideline
 title: Brand Guidelines
 description: Visual identity standards, design tokens, typography rules, surface constraints,
-  and OOXML style conventions governing all human-facing AAIF materials.
-resource: https://github.com/aaif/community-events/blob/a411604181e6a15dc2278221bc7501c8bb3c49fc/DESIGN.md
+  and official asset inventories governing Foundation collateral.
+resource: https://github.com/aaif/community-events/pull/41
 tags:
+- brand
 - design
-- branding
-- tokens
-- typography
-- guidelines
+- governance
+- visual-identity
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-21T20:04:45.542557+00:00'
+  at: '2026-12-28T20:50:31.568815+00:00'
 sources:
-- id: evt-community-events-file-3dc5dd454e08-bbae69b7
-  resource: https://github.com/aaif/community-events/blob/a411604181e6a15dc2278221bc7501c8bb3c49fc/DESIGN.md
-  author: Rahul Parundekar
-  last_modified: '2026-11-01T22:38:32-08:00'
+- id: evt-community-events-pr-41
+  resource: https://github.com/aaif/community-events/pull/41
+  author: Suryals
+  last_modified: '2026-10-07T19:22:24+00:00'
 ---
 
 # Overview
-The AAIF Brand Guidelines define the single source of truth for visual identity, typography, color tokens, and asset rendering across all human-facing artifacts, audit reports, and Google Drive presentations.[^evt-community-events-file-3dc5dd454e08-bbae69b7] The design system is authored in `design/aaif-design-system.html` and extracted to CSS custom properties via automated CI tooling.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
+The Brand Guidelines define visual identity requirements, typography standards, color tokens, and asset usage rules for the Agentic AI Foundation. These standards ensure consistent, accessible presentation across documentation portals, community chapter estates, presentation decks, and social media channels.
 
 # Architecture / Specification
-The system mandates specific constraints to maintain structural consistency and prevent visual drift:[^evt-community-events-file-3dc5dd454e08-bbae69b7]
-- **Color and Surfaces**: The primary accent is black (`--accent: var(--ink)`).[^evt-community-events-file-3dc5dd454e08-bbae69b7] Spectrum hues (`--spec-1` through `--spec-10`, with coral as `--spec-8`) serve as contextual accents within specific surfaces, never as primary brand colors.[^evt-community-events-file-3dc5dd454e08-bbae69b7] The system specifies two fixed surfaces—white editorial and black plate—without dynamic dark mode or `prefers-color-scheme` adaptation.[^evt-community-events-file-3dc5dd454e08-bbae69b7] Page grounds use `--paper`, tinted panels use `--paper-3`, and `--paper-2` is restricted to occasional section banding.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
-- **Typography**: Standardized exclusively on Instrument Sans (weights 400, 500, 600, 700) for all display and UI text.[^evt-community-events-file-3dc5dd454e08-bbae69b7] Monospace stacks are restricted to eyebrows and metadata.[^evt-community-events-file-3dc5dd454e08-bbae69b7] Headings use weight 500 with `-0.02em` tracking and 1.05–1.15 line-height, with h5/h6 scaled at weight 600.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
-- **Component Geometry**: Layouts are flat without drop shadows, using 1px hairlines and inset strokes for depth.[^evt-community-events-file-3dc5dd454e08-bbae69b7] Cards, tables, and chips remain square (`border-radius: 0`), reserving rounded pill geometry exclusively for interactive buttons and count badges.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
-- **Brand Mark and Motifs**: Official SVG lockups in `assets/` must be used verbatim without redrawing.[^evt-community-events-file-3dc5dd454e08-bbae69b7] The agent motif (composed of the mark's primitive shapes) is reserved for empty states, loading screens, and graphic dividers, but is strictly prohibited from governance, board, audit, or press materials.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
+
+## Official Vector Assets
+Canonical brand assets are maintained in designated repository `assets/` directories and must be referenced directly rather than regenerated or redrawn [^evt-community-events-pr-41]:
+
+- `aaif-mark.svg`: The full official brand lockup combining the symbol and logotype (named `aaif-mark.svg` for historical compatibility).
+- `aaif-symbol.svg`: The standalone graphical mark for compact surfaces, chapter badges, and square profile icons.
+- `aaif-monogram.svg`: Simplified typographic mark for low-resolution or small-footprint embeds.
+
+## Invariable Rules
+- **Never Redraw the Mark**: Agents, automated workflows, and contributors must never redraw or trace the AAIF mark from screenshots, raster previews, or third-party sites [^evt-community-events-pr-41]. Always pull directly from verified vector sources.
+- **Contrast Ratios**: Core palette combinations must satisfy WCAG AA contrast compliance across dark and light presentation surfaces.
+- **Typography**: Primary headings and display type adhere to foundation font tokens documented in `DESIGN.md`.
 
 # Lifecycle History
-- Defined in the authoritative design specification `DESIGN.md` in `aaif/community-events`.[^evt-community-events-file-3dc5dd454e08-bbae69b7]
+Maintained as an operational standard across foundation repositories. Updated in August 2026 to add explicit inventory pointers in design documentation and mandate direct vector asset consumption to prevent AI agents from redrawing the mark [^evt-community-events-pr-41].
 
-[^evt-community-events-file-3dc5dd454e08-bbae69b7]: https://github.com/aaif/community-events/blob/a411604181e6a15dc2278221bc7501c8bb3c49fc/DESIGN.md
+[^evt-community-events-pr-41]: https://github.com/aaif/community-events/pull/41

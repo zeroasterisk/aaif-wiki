@@ -1,53 +1,47 @@
 ---
 type: pattern
-title: Approval Checkpoint Pattern
+title: Approval Checkpoint
 description: Runtime governance pattern binding human or policy approval records to
-  exact execution payloads, validity intervals, and decoupled effect confirmations.
-resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-approval_checkpoint_pattern.md
+  exact execution payloads while enforcing single-step release and pre-execution withdrawal
+  checks.
+resource: https://github.com/aaif/wg-security-and-privacy/pull/63
 tags:
 - security
 - governance
 - runtime
-- patterns
-- auditability
+- pattern
 status: draft
 generated:
   by: agent:aaif-wiki-curator/gemini-3.8-flash
-  at: '2026-12-07T10:08:33.839083+00:00'
+  at: '2026-12-28T21:27:54.708946+00:00'
 sources:
-- id: evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5
-  resource: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-approval_checkpoint_pattern.md
-  author: sagardashora
-  last_modified: '2026-09-30T10:16:03-04:00'
+- id: evt-wg-security-and-privacy-pr-63
+  resource: https://github.com/aaif/wg-security-and-privacy/pull/63
+  author: suirindo
+  last_modified: '2026-12-26T04:57:51+00:00'
+- id: evt-wg-observability-and-traceability-pr-85
+  resource: https://github.com/aaif/wg-observability-and-traceability/pull/85
+  author: akshit9162
+  last_modified: '2026-12-26T05:42:05+00:00'
 ---
 
 # Overview
-The Approval Checkpoint pattern binds an explicit human or policy approval record to the exact action payload that executes, enforcing strict validity intervals and decoupling authorization decisions from execution attempts and confirmed effects [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]. In naive architectures, approvals are often tracked as simple boolean flags on a mutable request object, allowing an agent to alter parameters, target endpoints, or generated artifacts after authorization is granted, or to replay lapsed approvals across multiple invocations [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
-
-This pattern governs agent operations that mutate external state—such as tickets, financial transactions, source code, or cloud infrastructure—where policy mandates consent before dispatch, execution is asynchronous or subject to retry, and auditors must independently verify authorization, dispatch, and result [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
+The Approval Checkpoint pattern binds an agent action proposal to an immutable verification and authorization record before downstream dispatch. It ensures that critical actions cannot proceed without an explicit approval token matched against the exact action parameters, while supporting cancellation and state withdrawal before release[^evt-wg-security-and-privacy-pr-63].
 
 # Architecture / Specification
+In an approval checkpoint, an agent execution engine pauses execution when an action crosses a high-impact policy boundary, such as a financial transaction or infrastructure modification. The checkpoint evaluates incoming approval records against the proposal payload[^evt-wg-security-and-privacy-pr-63].
 
-## Payload Binding and Enforcement
-The approval record specifies the authorized tool or action, the target service, arguments or artifact digests over a canonical serialization, permitted variation fields, approver identity, validity interval, and maximum usage count [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]:
-- **Digest Binding**: Where arguments or artifacts are large or sensitive, a cryptographic digest over a declared canonical format is stored in lieu of raw payload values [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
-- **Independent Enforcement**: The policy enforcement point recomputes payload digests directly from the action about to execute; it does not trust agent- or client-supplied digest assertions [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
-- **Clock Evaluation and Skew**: Validity windows are evaluated against the enforcement point's local clock using a declared skew tolerance [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
-- **Disambiguated Reporting**: Approval record integrity failures, argument non-matches, and unavailable verification checks are recorded and reported as distinct error conditions [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
+## Atomic Release and Withdrawal Checks
+Proposed enhancements to the pattern introduce a strict single-step release mechanism to prevent time-of-check to time-of-use (TOCTOU) race conditions between approval validation and tool release[^evt-wg-security-and-privacy-pr-63]:
+- **Pre-Release Withdrawal**: If an authorized principal or policy engine issues a withdrawal prior to tool dispatch, the action is halted immediately and marked as cancelled.
+- **Late Withdrawal**: A withdrawal received after execution release is rejected as too late for the immediate action, but it invalidates the approval token for any subsequent releases if the approval permitted multiple uses.
+- **Single-Step Release**: Validation of the approval token's current revocation status and action dispatch must occur atomically in a single step to prevent execution of withdrawn authorizations.
 
-## Tripartite Record Separation
-The pattern separates the lifecycle into three distinct, immutable audit records [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]:
-1. **Decision Record**: Captures the authorization grant, bounded parameters, approver identity, and allowable execution budget.
-2. **Execution Record**: Generated by the enforcement point upon releasing an action for dispatch, assigning an execution identifier against which approval usage is debited [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
-3. **Effect Record**: The receipt or state confirmation emitted by the target service, correlated back to the execution identifier. Missing receipts signify unconfirmed operations rather than non-execution; conflicting service identifiers across retries remain explicitly flagged [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
-
-## Inter-Pattern Relationships
-- [Kill Switch](../patterns/kill-switch.md): High-risk dispatch queues act as an approval checkpoint holding actions, while compensating rollback relies on execution identifiers to reverse unconfirmed effects [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
-- [Human Approval Gate](../patterns/human-approval-gate.md): Supplies the interactive human workflow generating the decision record [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
-- [Hardware-Bound Human Authorization](../patterns/hardware-bound-human-authorization.md): Supplies hardware-backed approver identity and cryptographic attestations for the decision record [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
-- [Security and Privacy Design Patterns Catalog](../resources/security-and-privacy-design-patterns-catalog.md): Houses the catalog entry (SP-XXX) governing approval checkpoints within runtime governance [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
+## Telemetry and Observability During Approval Waits
+When an agent is parked waiting for approval, tracing systems must surface the pending wait state before turn spans close. Experimental implementations emit intermediate OpenTelemetry log records immediately upon entering the wait state, preventing observability gaps during long-polling or asynchronous human evaluation[^evt-wg-observability-and-traceability-pr-85].
 
 # Lifecycle History
-- **Draft 0.1 Candidate**: Initial candidate pattern (SP-XXX) specified in the Security & Privacy Working Group design patterns catalog [^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5].
+The pattern was initially drafted within the Security and Privacy Working Group's design patterns catalog. PR #63 refined the pattern specification by formalizing atomic one-step release and withdrawal semantics against validation test cases[^evt-wg-security-and-privacy-pr-63]. Concurrently, the Observability and Traceability Working Group developed worked examples detailing telemetry emission for agents in waiting states[^evt-wg-observability-and-traceability-pr-85].
 
-[^evt-wg-security-and-privacy-file-8fb7a6935b72-65c58be5]: https://github.com/aaif/wg-security-and-privacy/blob/22c3f9a2cdac4fcf092502fa06154b08b4df09b8/workstreams/design-patterns/DRAFT-approval_checkpoint_pattern.md
+[^evt-wg-observability-and-traceability-pr-85]: https://github.com/aaif/wg-observability-and-traceability/pull/85
+[^evt-wg-security-and-privacy-pr-63]: https://github.com/aaif/wg-security-and-privacy/pull/63

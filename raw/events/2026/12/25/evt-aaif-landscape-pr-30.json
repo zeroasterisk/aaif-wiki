@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-aaif-landscape-pr-30",
+  "source_type": "pull_request",
+  "lifecycle": "open",
+  "repository": "aaif/aaif-landscape",
+  "reference_id": "PR#30",
+  "title": "Add TeaQL to Agentic Development",
+  "timestamp": "2026-12-25T04:38:07Z",
+  "author": "philipgreat",
+  "url": "https://github.com/aaif/aaif-landscape/pull/30",
+  "summary": "Please add [TeaQL](https://teaql.io/) to **Agentic AI Momentum Watchlist → Agentic Development**.\n\n[TeaQL Agent Kit](https://github.com/teaql/teaql-agent-kit) gives coding agents a workflow for building business applications. For example, an agent can model customers and orders, ...",
+  "pointers": [],
+  "inline_text": "Please add [TeaQL](https://teaql.io/) to **Agentic AI Momentum Watchlist → Agentic Development**.\n\n[TeaQL Agent Kit](https://github.com/teaql/teaql-agent-kit) gives coding agents a workflow for building business applications. For example, an agent can model customers and orders, validate their relationships, generate typed APIs, and test the resulting application. The kit also provides controls for agent context and file access.\n\nThe open-source repository has over 2,800 GitHub stars. This PR adds one entry between tau2-bench and Warp and a transparent SVG with the TeaQL name below the project mark.\n\nI validated the updated YAML against the Landscape2 data schema, checked for duplicate entries, and verified that the SVG renders at small sizes.",
+  "labels": []
+}
